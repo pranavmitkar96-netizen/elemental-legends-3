@@ -1,0 +1,268 @@
+// ============================================================
+// heroes.js — 12 playable heroes: appearance build, stats,
+//              elemental kit, progression and voice lines
+// ============================================================
+// build fields are consumed by entities/characterBuilder.js
+// armor: plate|robe|leather|cloth|scale|royal|ranger|dark|bone|crystal
+// hair:  spiky|long|bob|bun|mohawk|bald|ponytail|helm|hood|crown|wild|braids|topknot|crest
+// weapon: greatsword|sword|twinDaggers|bow|staff|spear|dualBlades|scythe|katar|claws|hammer|orb|rapier|gunblade|chains|tome
+
+export const HEROES = [
+  {
+    id: 'kael', name: 'Kael', title: 'Fire Dragon Warrior', glyph: '🐉',
+    element: 'fire', element2: 'dragon', weapon: 'greatsword', ranged: false,
+    unlock: { level: 1 },
+    role: 'Balanced Bruiser',
+    stats: { hp: 210, mp: 70, stamina: 100, atk: 17, def: 12, spd: 6.5, crit: .12, critDmg: 1.8, mpRegen: 4.5, stamRegen: 22, reach: 1.0 },
+    growth: { hp: 26, atk: 2.4, def: 1.5, mp: 5 },
+    build: {
+      height: 1.03, bulk: 1.1, headScale: 1, skin: '#e6b088',
+      hair: 'spiky', hairColor: '#8e2113',
+      primary: '#a52a1e', secondary: '#26150f', accent: '#ff7a2f', trim: '#f0c674',
+      armor: 'plate', shoulders: 'pauldrons', cape: true, capeColor: '#7d1a12',
+      horns: true, glow: '#ff7a2f', wings: false,
+    },
+    quote: 'Fire answers to me. So does death.',
+    voice: { aggro: 'You picked the wrong flame to cross.', ult: 'Burn with me — INFERNO DRAGON!', victory: 'Still standing. Still burning.', low: 'I can… keep going.', idle: 'Another kingdom. Another god to break.' },
+    lore: 'Last scion of the Ashen Line, Kael carries a shard of the Ancient Fire Dragon in his chest. He seeks the eight seals not for glory, but to finish a war his ancestors started and lost.',
+    skills: ['fire_basic', 'fire_heavy', 'fire_s1', 'fire_s2', 'fire_s3', 'fire_ult'],
+  },
+  {
+    id: 'aether', name: 'Aether', title: 'Lightning Emperor', glyph: '⚡',
+    element: 'lightning', element2: 'plasma', weapon: 'spear', ranged: false,
+    unlock: { level: 3 },
+    role: 'Speed Duelist',
+    stats: { hp: 175, mp: 85, stamina: 110, atk: 15, def: 9, spd: 7.6, crit: .2, critDmg: 2.0, mpRegen: 6, stamRegen: 28, reach: 1.15 },
+    growth: { hp: 20, atk: 2.6, def: 1.1, mp: 7 },
+    build: {
+      height: 1.0, bulk: .95, headScale: .98, skin: '#f0c9a4',
+      hair: 'crown', hairColor: '#f7e27a',
+      primary: '#2b2f6b', secondary: '#0e1030', accent: '#ffe45c', trim: '#fff3b0',
+      armor: 'royal', shoulders: 'pauldrons', cape: true, capeColor: '#1b1e52',
+      horns: false, glow: '#ffe45c', wings: 'energy',
+    },
+    quote: 'Speed is a language. I am fluent.',
+    voice: { aggro: 'You are already too slow.', ult: 'KNEEL — JUDGMENT STORM!', victory: 'Lightning does not miss twice.', low: 'Faster… I need to be faster.', idle: 'The sky is impatient today.' },
+    lore: 'Crowned emperor of the Thunderstorm Kingdom at nineteen, Aether rules from a throne that never stops moving. He has never once touched the ground in public.',
+    skills: ['lightning_basic', 'lightning_heavy', 'lightning_s1', 'lightning_s2', 'lightning_s3', 'lightning_ult'],
+  },
+  {
+    id: 'lyra', name: 'Lyra', title: 'Ice Queen', glyph: '❄️',
+    element: 'ice', element2: 'water', weapon: 'staff', ranged: true,
+    unlock: { level: 5 },
+    role: 'Control Mage',
+    stats: { hp: 158, mp: 115, stamina: 85, atk: 14, def: 8, spd: 6.1, crit: .1, critDmg: 1.7, mpRegen: 9, stamRegen: 18, reach: 1.2 },
+    growth: { hp: 17, atk: 3.0, def: 1.0, mp: 10 },
+    build: {
+      height: .98, bulk: .86, headScale: 1.02, skin: '#f6dcd0',
+      hair: 'long', hairColor: '#dff5ff',
+      primary: '#dff3ff', secondary: '#2f6f9e', accent: '#8fe3ff', trim: '#ffffff',
+      armor: 'royal', shoulders: 'mantle', cape: true, capeColor: '#bfe9ff',
+      horns: false, glow: '#8fe3ff', wings: false,
+    },
+    quote: 'Winter remembers everything.',
+    voice: { aggro: 'The cold has been waiting for you.', ult: 'ABSOLUTE ZERO. Not one degree remains.', victory: 'Frozen. As promised.', low: 'The ice is… cracking.', idle: 'Snow always falls on the guilty.' },
+    lore: 'Lyra froze her own kingdom to preserve it, buying a thousand years against the Shadow Dimension. She has spent every one of those years regretting the order — and refusing to undo it.',
+    skills: ['ice_basic', 'ice_heavy', 'ice_s1', 'ice_s2', 'ice_s3', 'ice_ult'],
+  },
+  {
+    id: 'zephyr', name: 'Zephyr', title: 'Wind Assassin', glyph: '🌪️',
+    element: 'wind', element2: 'shadow', weapon: 'twinDaggers', ranged: false,
+    unlock: { level: 4 },
+    role: 'Skirmisher',
+    stats: { hp: 150, mp: 75, stamina: 130, atk: 16, def: 7, spd: 8.4, crit: .28, critDmg: 2.4, mpRegen: 5, stamRegen: 34, reach: .95 },
+    growth: { hp: 16, atk: 2.9, def: .9, mp: 5 },
+    build: {
+      height: .96, bulk: .82, headScale: .98, skin: '#d9a679',
+      hair: 'wild', hairColor: '#6fd6c0',
+      primary: '#20463f', secondary: '#0c1a18', accent: '#c9ffe6', trim: '#8fd8c4',
+      armor: 'leather', shoulders: 'none', cape: false, capeColor: '#123',
+      horns: false, glow: '#c9ffe6', wings: false,
+    },
+    quote: 'You heard the wind. You never listened to it.',
+    voice: { aggro: 'Hold still — this will be quick.', ult: 'Nowhere left to stand. TEMPEST GOD!', victory: 'Gone before you blinked.', low: 'Wind… running out…', idle: 'The breeze is gossiping again.' },
+    lore: 'A myth among the guilds: Zephyr has never been photographed, never been paid, and never missed. He joined the hunt for the seals to settle a debt older than his name.',
+    skills: ['wind_basic', 'wind_heavy', 'wind_s1', 'wind_s2', 'wind_s3', 'wind_ult'],
+  },
+  {
+    id: 'terra', name: 'Terra', title: 'Earth Guardian', glyph: '🪨',
+    element: 'earth', element2: 'nature', weapon: 'hammer', ranged: false,
+    unlock: { level: 6 },
+    role: 'Tank',
+    stats: { hp: 275, mp: 60, stamina: 95, atk: 15, def: 20, spd: 5.4, crit: .08, critDmg: 1.7, mpRegen: 4, stamRegen: 20, reach: 1.05 },
+    growth: { hp: 34, atk: 2.1, def: 2.6, mp: 4 },
+    build: {
+      height: 1.1, bulk: 1.3, headScale: .94, skin: '#b98154',
+      hair: 'bald', hairColor: '#3a2a1c',
+      primary: '#6b4a2a', secondary: '#2c1d10', accent: '#d2a46a', trim: '#c9a06a',
+      armor: 'plate', shoulders: 'pauldrons', cape: false, capeColor: '#3a2a1a',
+      horns: false, glow: '#d2a46a', wings: false,
+    },
+    quote: 'Everything eventually returns to me.',
+    voice: { aggro: 'Stand behind me. Or be part of the ground.', ult: "The mountain itself answers — MOUNTAIN'S WRATH!", victory: 'Stone outlasts steel.', low: 'The foundation… is shaking.', idle: 'Mountains do not hurry.' },
+    lore: 'Terra is less a person than a place that learned to walk. She was carved by the Worldroot to guard the Kingdom of Nature, and she has never taken a step she did not need to.',
+    skills: ['earth_basic', 'earth_heavy', 'earth_s1', 'earth_s2', 'earth_s3', 'earth_ult'],
+  },
+  {
+    id: 'nyx', name: 'Nyx', title: 'Shadow Princess', glyph: '🌑',
+    element: 'shadow', element2: 'bloodmoon', weapon: 'scythe', ranged: false,
+    unlock: { level: 7 },
+    role: 'Burst Assassin',
+    stats: { hp: 162, mp: 95, stamina: 115, atk: 19, def: 8, spd: 7.4, crit: .24, critDmg: 2.3, mpRegen: 6.5, stamRegen: 30, reach: 1.1 },
+    growth: { hp: 18, atk: 3.2, def: 1.0, mp: 7 },
+    build: {
+      height: .99, bulk: .88, headScale: 1.0, skin: '#e9d3ea',
+      hair: 'long', hairColor: '#3a2050',
+      primary: '#2a1440', secondary: '#0d0618', accent: '#b06cff', trim: '#d9b8ff',
+      armor: 'dark', shoulders: 'mantle', cape: true, capeColor: '#180a2c',
+      horns: true, glow: '#b06cff', wings: false,
+    },
+    quote: 'The dark is not empty. It is mine.',
+    voice: { aggro: 'Step into my court.', ult: 'SHADOW MONARCH — kneel.', victory: 'The shadow keeps what it takes.', low: 'Light… too much light…', idle: 'My father ruled a kingdom of nothing.' },
+    lore: 'Exiled from the Shadow Dimension for refusing to feed it, Nyx turned her inheritance into a weapon. She wants the seals destroyed — and she is the only one who knows why.',
+    skills: ['shadow_basic', 'shadow_heavy', 'shadow_s1', 'shadow_s2', 'shadow_s3', 'shadow_ult'],
+  },
+  {
+    id: 'solara', name: 'Solara', title: 'Goddess of Light', glyph: '✨',
+    element: 'light', element2: 'cosmic', weapon: 'orb', ranged: true,
+    unlock: { level: 8 },
+    role: 'Support Mage',
+    stats: { hp: 168, mp: 120, stamina: 90, atk: 13, def: 10, spd: 6.3, crit: .09, critDmg: 1.7, mpRegen: 10, stamRegen: 20, reach: 1.25 },
+    growth: { hp: 19, atk: 2.8, def: 1.3, mp: 11 },
+    build: {
+      height: 1.0, bulk: .9, headScale: 1.02, skin: '#ffe4c4',
+      hair: 'bun', hairColor: '#fff0c0',
+      primary: '#fff8e6', secondary: '#c9a44a', accent: '#fff4c2', trim: '#ffd97a',
+      armor: 'royal', shoulders: 'mantle', cape: true, capeColor: '#ffefc9',
+      horns: false, glow: '#fff4c2', wings: 'feathered',
+    },
+    quote: 'I do not burn. I reveal.',
+    voice: { aggro: 'Stand in the light, and be judged.', ult: 'JUDGMENT — descend!', victory: 'Nothing hidden now.', low: 'The light… flickering…', idle: 'Dawn is a promise I keep.' },
+    lore: 'Solara descended from the Celestial Sky Kingdom nine centuries ago and has been worshipped, hunted and forgotten ever since. She is tired of all three, and still answers every prayer.',
+    skills: ['light_basic', 'light_heavy', 'light_s1', 'light_s2', 'light_s3', 'light_ult'],
+  },
+  {
+    id: 'aqua', name: 'Aqua', title: 'Ocean Mage', glyph: '🌊',
+    element: 'water', element2: 'ice', weapon: 'tome', ranged: true,
+    unlock: { level: 5 },
+    role: 'Battlemage',
+    stats: { hp: 172, mp: 108, stamina: 95, atk: 15, def: 9, spd: 6.6, crit: .11, critDmg: 1.8, mpRegen: 8.5, stamRegen: 22, reach: 1.18 },
+    growth: { hp: 19, atk: 2.9, def: 1.2, mp: 9 },
+    build: {
+      height: .97, bulk: .9, headScale: 1.0, skin: '#cfe8e4',
+      hair: 'ponytail', hairColor: '#2fa8c9',
+      primary: '#0e6f8f', secondary: '#063547', accent: '#39c9ff', trim: '#a8ecff',
+      armor: 'robe', shoulders: 'none', cape: true, capeColor: '#0a5a78',
+      horns: false, glow: '#39c9ff', wings: false,
+    },
+    quote: 'The tide never asks permission.',
+    voice: { aggro: 'Come closer — the water wants you.', ult: 'MAELSTROM! DROWN!', victory: 'Washed away.', low: 'Running dry…', idle: 'The sea told me you would come.' },
+    lore: 'Aqua is the last Tidecaller able to speak to the Ocean Kingdom\'s sleeping leviathans. She has spent her life keeping them asleep — and knows exactly who is trying to wake them.',
+    skills: ['water_basic', 'water_heavy', 'water_s1', 'water_s2', 'water_s3', 'water_ult'],
+  },
+  {
+    id: 'sylva', name: 'Sylva', title: 'Nature Guardian', glyph: '🌿',
+    element: 'nature', element2: 'earth', weapon: 'spear', ranged: false,
+    unlock: { level: 6 },
+    role: 'Sustained Fighter',
+    stats: { hp: 198, mp: 90, stamina: 105, atk: 15, def: 13, spd: 6.7, crit: .13, critDmg: 1.8, mpRegen: 6.5, stamRegen: 26, reach: 1.2 },
+    growth: { hp: 23, atk: 2.4, def: 1.6, mp: 7 },
+    build: {
+      height: 1.0, bulk: .98, headScale: 1.0, skin: '#c98f63',
+      hair: 'braids', hairColor: '#2f6b3a',
+      primary: '#2f6b3a', secondary: '#14301c', accent: '#7dff9b', trim: '#c8e6a0',
+      armor: 'ranger', shoulders: 'mantle', cape: true, capeColor: '#245a30',
+      horns: false, glow: '#7dff9b', wings: false,
+    },
+    quote: 'Everything green remembers how to fight.',
+    voice: { aggro: 'The roots have already chosen your grave.', ult: 'ANCIENT FOREST — RISE!', victory: 'The grove grows again.', low: 'Wilting… just a little…', idle: 'Spring is only ever one seed away.' },
+    lore: 'Sylva was grown, not born — a seed of the Worldroot given a face and a spear. She protects the Kingdom of Nature from a rot that has been creeping in from beneath the soil.',
+    skills: ['nature_basic', 'nature_heavy', 'nature_s1', 'nature_s2', 'nature_s3', 'nature_ult'],
+  },
+  {
+    id: 'draven', name: 'Draven', title: 'Blood Moon Knight', glyph: '🌕',
+    element: 'bloodmoon', element2: 'shadow', weapon: 'greatsword', ranged: false,
+    unlock: { level: 9 },
+    role: 'Lifesteal Bruiser',
+    stats: { hp: 230, mp: 78, stamina: 100, atk: 19, def: 14, spd: 6.2, crit: .15, critDmg: 2.0, mpRegen: 5, stamRegen: 22, reach: 1.08 },
+    growth: { hp: 28, atk: 2.7, def: 1.7, mp: 5 },
+    build: {
+      height: 1.06, bulk: 1.16, headScale: .97, skin: '#c9b2a5',
+      hair: 'helm', hairColor: '#2b1218',
+      primary: '#5c1024', secondary: '#1a0710', accent: '#ff3b6b', trim: '#c05a72',
+      armor: 'plate', shoulders: 'spikes', cape: true, capeColor: '#3d0b1a',
+      horns: true, glow: '#ff3b6b', wings: false,
+    },
+    quote: 'Every wound I take, I return with interest.',
+    voice: { aggro: 'Bleed, and be remembered.', ult: 'BLOOD MOON ECLIPSE — the sky is red!', victory: 'Still thirsty.', low: 'More… I need more…', idle: 'The moon watches with my eyes.' },
+    lore: 'Draven served the Celestial Sky Kingdom until the day it executed his company for a battle they won. The Blood Moon answered his curse, and he has been collecting debts ever since.',
+    skills: ['bloodmoon_basic', 'bloodmoon_heavy', 'bloodmoon_s1', 'bloodmoon_s2', 'bloodmoon_s3', 'bloodmoon_ult'],
+  },
+  {
+    id: 'orion', name: 'Orion', title: 'Cosmic Warrior', glyph: '🌌',
+    element: 'cosmic', element2: 'gravity', weapon: 'rapier', ranged: false,
+    unlock: { level: 12 },
+    role: 'Arcane Duelist',
+    stats: { hp: 186, mp: 105, stamina: 110, atk: 18, def: 11, spd: 7.0, crit: .2, critDmg: 2.1, mpRegen: 7.5, stamRegen: 27, reach: 1.25 },
+    growth: { hp: 21, atk: 3.0, def: 1.3, mp: 8 },
+    build: {
+      height: 1.02, bulk: .94, headScale: .99, skin: '#b9a7e0',
+      hair: 'crest', hairColor: '#1c1740',
+      primary: '#1c1740', secondary: '#08061c', accent: '#9d7bff', trim: '#ffd9a0',
+      armor: 'crystal', shoulders: 'pauldrons', cape: false, capeColor: '#120e33',
+      horns: false, glow: '#9d7bff', wings: 'energy',
+    },
+    quote: 'I have seen stars die. You are not a star.',
+    voice: { aggro: 'Your constellation ends here.', ult: 'BIG BANG — the first moment, again!', victory: 'Catalogued and concluded.', low: 'Gravity… failing…', idle: 'Orbits never lie.' },
+    lore: 'Orion was charted into existence by the Celestial Sky Kingdom\'s observatories — a weapon given a name and a sky. He wants a soul, and believes the seals contain one for him.',
+    skills: ['cosmic_basic', 'cosmic_heavy', 'cosmic_s1', 'cosmic_s2', 'cosmic_s3', 'cosmic_ult'],
+  },
+  {
+    id: 'ignis', name: 'Ignis', title: 'Ancient Dragon Lord', glyph: '🐲',
+    element: 'dragon', element2: 'fire', weapon: 'claws', ranged: false,
+    unlock: { level: 15 },
+    role: 'Juggernaut',
+    stats: { hp: 265, mp: 88, stamina: 95, atk: 21, def: 16, spd: 6.4, crit: .14, critDmg: 2.0, mpRegen: 6, stamRegen: 22, reach: 1.15 },
+    growth: { hp: 32, atk: 3.1, def: 2.0, mp: 6 },
+    build: {
+      height: 1.14, bulk: 1.28, headScale: 1.0, skin: '#c14a2a',
+      hair: 'crest', hairColor: '#3a1206',
+      primary: '#8c2f18', secondary: '#2e0f07', accent: '#ff9a3c', trim: '#f2c14e',
+      armor: 'scale', shoulders: 'spikes', cape: false, capeColor: '#4a1a0c',
+      horns: true, glow: '#ff9a3c', wings: 'dragon',
+    },
+    quote: 'I was old when your gods were young.',
+    voice: { aggro: 'Little flame. Come and be extinguished.', ult: 'GOD DRAGON AWAKENING — ROAR!', victory: 'As it was written.', low: 'Even dragons tire.', idle: 'Ten thousand years of remembering.' },
+    lore: 'The last of the Ancient Dragon Kingdom\'s rulers, Ignis gave up his throne to guard the final seal himself. He is not protecting the world from the seals — he is protecting the seals from the world.',
+    skills: ['dragon_basic', 'dragon_heavy', 'dragon_s1', 'dragon_s2', 'dragon_s3', 'dragon_ult'],
+  },
+];
+
+export const HERO_BY_ID = Object.fromEntries(HEROES.map((h) => [h.id, h]));
+export const DEFAULT_HERO = 'kael';
+
+export function heroStatsAt(h, level) {
+  const g = h.growth;
+  const L = Math.max(1, level) - 1;
+  const s = h.stats;
+  return {
+    hp: Math.round(s.hp + g.hp * L),
+    mp: Math.round(s.mp + g.mp * L),
+    stamina: s.stamina,
+    atk: +(s.atk + g.atk * L).toFixed(1),
+    def: +(s.def + g.def * L).toFixed(1),
+    spd: s.spd,
+    crit: s.crit,
+    critDmg: s.critDmg,
+    mpRegen: s.mpRegen,
+    stamRegen: s.stamRegen,
+    reach: s.reach,
+  };
+}
+
+export function isHeroUnlocked(h, state) {
+  if (!h.unlock) return true;
+  if (state.unlockedHeroes && state.unlockedHeroes.includes(h.id)) return true;
+  if (h.unlock.level != null) return (state.level || 1) >= h.unlock.level;
+  return false;
+}

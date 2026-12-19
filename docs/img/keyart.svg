@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Key art illustration: a lone knight on a cliff facing eight elemental beacons beneath a blood moon">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#060714"/>
+      <stop offset="0.38" stop-color="#141033"/>
+      <stop offset="0.62" stop-color="#2a1541"/>
+      <stop offset="0.8" stop-color="#5a1f36"/>
+      <stop offset="0.92" stop-color="#8a3320"/>
+      <stop offset="1" stop-color="#1a0c12"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd9a0" stop-opacity="0.85"/>
+      <stop offset="0.35" stop-color="#ff6a4a" stop-opacity="0.45"/>
+      <stop offset="0.7" stop-color="#b92a5a" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#b92a5a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moonDisc" cx="0.38" cy="0.34" r="0.75">
+      <stop offset="0" stop-color="#fff3d6"/>
+      <stop offset="0.45" stop-color="#ffb066"/>
+      <stop offset="0.8" stop-color="#e2483f"/>
+      <stop offset="1" stop-color="#8f1d3a"/>
+    </radialGradient>
+    <linearGradient id="mtFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2358"/>
+      <stop offset="1" stop-color="#1a1230"/>
+    </linearGradient>
+    <linearGradient id="mtMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f1438"/>
+      <stop offset="1" stop-color="#0d0a1a"/>
+    </linearGradient>
+    <linearGradient id="mtNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c0a18"/>
+      <stop offset="1" stop-color="#04040a"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8a4a" stop-opacity="0.32"/>
+      <stop offset="0.5" stop-color="#b06cff" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#04040a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cliff" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#120d1c"/>
+      <stop offset="1" stop-color="#030308"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.48" r="0.75">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.62"/>
+    </radialGradient>
+    <filter id="blur6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="blur14" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="blur22" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- elemental beacons: beam gradient fades upward -->
+    <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.85"/>
+      <stop offset="0.25" stop-color="#fff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- sky -->
+  <rect width="1280" height="720" fill="url(#sky)"/>
+
+  <!-- stars -->
+  <g fill="#fff8e6">
+    <circle cx="64" cy="58" r="1.4" opacity="0.8"/><circle cx="150" cy="110" r="1" opacity="0.6"/>
+    <circle cx="236" cy="42" r="1.6" opacity="0.85"/><circle cx="318" cy="92" r="1" opacity="0.5"/>
+    <circle cx="404" cy="34" r="1.2" opacity="0.7"/><circle cx="486" cy="128" r="1.5" opacity="0.75"/>
+    <circle cx="560" cy="58" r="1" opacity="0.55"/><circle cx="648" cy="104" r="1.3" opacity="0.8"/>
+    <circle cx="726" cy="40" r="1.7" opacity="0.85"/><circle cx="802" cy="132" r="1" opacity="0.55"/>
+    <circle cx="1088" cy="66" r="1.5" opacity="0.8"/><circle cx="1166" cy="126" r="1.1" opacity="0.6"/>
+    <circle cx="1214" cy="48" r="1.6" opacity="0.8"/><circle cx="1068" cy="210" r="1" opacity="0.5"/>
+    <circle cx="118" cy="196" r="1" opacity="0.45"/><circle cx="372" cy="176" r="1.1" opacity="0.55"/>
+    <circle cx="608" cy="182" r="1.3" opacity="0.6"/><circle cx="688" cy="238" r="1" opacity="0.45"/>
+    <circle cx="896" cy="68" r="1.2" opacity="0.65"/><circle cx="1024" cy="108" r="1" opacity="0.5"/>
+    <circle cx="46" cy="146" r="1" opacity="0.5"/><circle cx="284" cy="160" r="1.2" opacity="0.55"/>
+  </g>
+
+  <!-- blood moon -->
+  <circle cx="930" cy="178" r="230" fill="url(#moonGlow)"/>
+  <circle cx="930" cy="178" r="82" fill="url(#moonDisc)"/>
+  <g opacity="0.22" fill="#5e1028">
+    <circle cx="906" cy="156" r="14"/><circle cx="954" cy="196" r="20"/><circle cx="938" cy="140" r="8"/>
+    <circle cx="892" cy="200" r="10"/><circle cx="962" cy="152" r="6"/>
+  </g>
+  <circle cx="930" cy="178" r="82" fill="none" stroke="#ffe0b0" stroke-opacity="0.35" stroke-width="1.5"/>
+
+  <!-- thin clouds over the moon -->
+  <g fill="#1a0f2e" opacity="0.55" filter="url(#blur6)">
+    <ellipse cx="880" cy="236" rx="180" ry="16"/>
+    <ellipse cx="1010" cy="268" rx="150" ry="12"/>
+    <ellipse cx="240" cy="250" rx="200" ry="14" opacity="0.6"/>
+    <ellipse cx="620" cy="286" rx="240" ry="12" opacity="0.5"/>
+  </g>
+
+  <!-- far mountain range -->
+  <path d="M0 520 L70 460 L140 492 L212 420 L290 478 L360 402 L436 470 L520 420 L600 476 L676 432 L760 488 L836 430 L916 474 L990 408 L1070 466 L1146 420 L1220 470 L1280 436 L1280 720 L0 720 Z" fill="url(#mtFar)" opacity="0.85"/>
+  <!-- snow / rim highlights -->
+  <g fill="#ffd9b0" opacity="0.22">
+    <path d="M212 420 L228 434 L214 442 L200 432 Z"/>
+    <path d="M360 402 L378 420 L362 428 L344 414 Z"/>
+    <path d="M520 420 L538 436 L522 444 L506 432 Z"/>
+    <path d="M676 432 L690 444 L678 450 L664 440 Z"/>
+    <path d="M836 430 L852 444 L838 450 L824 438 Z"/>
+    <path d="M990 408 L1008 426 L992 434 L974 420 Z"/>
+    <path d="M1146 420 L1160 432 L1148 440 L1132 428 Z"/>
+  </g>
+
+  <!-- valley mist -->
+  <rect x="0" y="430" width="1280" height="230" fill="url(#mist)"/>
+
+  <!-- eight elemental beacons -->
+  <g>
+    <!-- 1 fire -->
+    <g transform="translate(120 0)">
+      <ellipse cx="0" cy="520" rx="70" ry="22" fill="#ff7a2f" opacity="0.35" filter="url(#blur14)"/>
+      <rect x="-7" y="200" width="14" height="320" fill="#ff7a2f" opacity="0.75" filter="url(#blur6)"/>
+      <rect x="-2.5" y="220" width="5" height="300" fill="#ffd9b0" opacity="0.85"/>
+      <circle cx="0" cy="206" r="26" fill="#ff7a2f" opacity="0.5" filter="url(#blur14)"/>
+      <circle cx="0" cy="206" r="8" fill="#ffe1b8" filter="url(#glow)"/>
+    </g>
+    <!-- 2 ice -->
+    <g transform="translate(272 0)">
+      <ellipse cx="0" cy="522" rx="64" ry="20" fill="#8fe3ff" opacity="0.32" filter="url(#blur14)"/>
+      <rect x="-6" y="250" width="12" height="272" fill="#8fe3ff" opacity="0.7" filter="url(#blur6)"/>
+      <rect x="-2" y="266" width="4" height="256" fill="#e8fbff" opacity="0.85"/>
+      <circle cx="0" cy="256" r="24" fill="#8fe3ff" opacity="0.5" filter="url(#blur14)"/>
+      <circle cx="0" cy="256" r="7" fill="#f2fdff" filter="url(#glow)"/>
+    </g>
+    <!-- 3 thunder -->
+    <g transform="translate(420 0)">
+      <ellipse cx="0" cy="524" rx="66" ry="20" fill="#ffe45c" opacity="0.3" filter="url(#blur14)"/>
+      <rect x="-6" y="180" width="12" height="344" fill="#ffe45c" opacity="0.7" filter="url(#blur6)"/>
+      <rect x="-2" y="196" width="4" height="328" fill="#fffbe0" opacity="0.85"/>
+      <circle cx="0" cy="186" r="24" fill="#ffe45c" opacity="0.55" filter="url(#blur14)"/>
+      <circle cx="0" cy="186" r="7" fill="#fffde8" filter="url(#glow)"/>
+    </g>
+    <!-- 4 nature -->
+    <g transform="translate(566 0)">
+      <ellipse cx="0" cy="526" rx="66" ry="22" fill="#7dff9b" opacity="0.3" filter="url(#blur14)"/>
+      <rect x="-6" y="270" width="12" height="256" fill="#7dff9b" opacity="0.7" filter="url(#blur6)"/>
+      <rect x="-2" y="286" width="4" height="240" fill="#e9ffef" opacity="0.85"/>
+      <circle cx="0" cy="276" r="24" fill="#7dff9b" opacity="0.52" filter="url(#blur14)"/>
+      <circle cx="0" cy="276" r="7" fill="#f0fff4" filter="url(#glow)"/>
+    </g>
+    <!-- 5 ocean -->
+    <g transform="translate(712 0)">
+      <ellipse cx="0" cy="524" rx="68" ry="22" fill="#39c9ff" opacity="0.32" filter="url(#blur14)"/>
+      <rect x="-6" y="236" width="12" height="288" fill="#39c9ff" opacity="0.7" filter="url(#blur6)"/>
+      <rect x="-2" y="252" width="4" height="272" fill="#e2f8ff" opacity="0.85"/>
+      <circle cx="0" cy="242" r="24" fill="#39c9ff" opacity="0.52" filter="url(#blur14)"/>
+      <circle cx="0" cy="242" r="7" fill="#eefbff" filter="url(#glow)"/>
+    </g>
+    <!-- 6 shadow -->
+    <g transform="translate(858 0)">
+      <ellipse cx="0" cy="526" rx="68" ry="22" fill="#b06cff" opacity="0.34" filter="url(#blur14)"/>
+      <rect x="-7" y="214" width="14" height="312" fill="#b06cff" opacity="0.72" filter="url(#blur6)"/>
+      <rect x="-2.5" y="230" width="5" height="296" fill="#ecdfff" opacity="0.85"/>
+      <circle cx="0" cy="220" r="27" fill="#b06cff" opacity="0.55" filter="url(#blur14)"/>
+      <circle cx="0" cy="220" r="8" fill="#f6eeff" filter="url(#glow)"/>
+    </g>
+    <!-- 7 light -->
+    <g transform="translate(1006 0)">
+      <ellipse cx="0" cy="524" rx="66" ry="20" fill="#fff4c2" opacity="0.32" filter="url(#blur14)"/>
+      <rect x="-6" y="192" width="12" height="332" fill="#fff4c2" opacity="0.72" filter="url(#blur6)"/>
+      <rect x="-2" y="208" width="4" height="316" fill="#fffdf4" opacity="0.9"/>
+      <circle cx="0" cy="198" r="25" fill="#fff4c2" opacity="0.55" filter="url(#blur14)"/>
+      <circle cx="0" cy="198" r="7.5" fill="#ffffff" filter="url(#glow)"/>
+    </g>
+    <!-- 8 dragon -->
+    <g transform="translate(1150 0)">
+      <ellipse cx="0" cy="522" rx="72" ry="24" fill="#ff9a3c" opacity="0.36" filter="url(#blur14)"/>
+      <rect x="-8" y="170" width="16" height="352" fill="#ff9a3c" opacity="0.75" filter="url(#blur6)"/>
+      <rect x="-3" y="190" width="6" height="332" fill="#ffe6c4" opacity="0.9"/>
+      <circle cx="0" cy="176" r="30" fill="#ff9a3c" opacity="0.55" filter="url(#blur14)"/>
+      <circle cx="0" cy="176" r="9" fill="#fff0dc" filter="url(#glow)"/>
+    </g>
+  </g>
+
+  <!-- mid mountain range -->
+  <path d="M0 560 L90 512 L180 544 L270 486 L360 540 L450 498 L540 548 L640 506 L740 552 L840 500 L940 546 L1040 490 L1130 540 L1220 506 L1280 534 L1280 720 L0 720 Z" fill="url(#mtMid)"/>
+  <!-- near mountain range / shoreline -->
+  <path d="M0 598 L120 560 L250 590 L390 548 L520 588 L660 556 L800 592 L930 560 L1060 594 L1180 562 L1280 590 L1280 720 L0 720 Z" fill="url(#mtNear)"/>
+
+  <!-- beacon reflections on the valley floor -->
+  <g opacity="0.35" filter="url(#blur6)">
+    <rect x="112" y="590" width="16" height="46" fill="#ff7a2f"/>
+    <rect x="264" y="592" width="16" height="42" fill="#8fe3ff"/>
+    <rect x="412" y="594" width="16" height="44" fill="#ffe45c"/>
+    <rect x="558" y="594" width="16" height="40" fill="#7dff9b"/>
+    <rect x="704" y="594" width="16" height="40" fill="#39c9ff"/>
+    <rect x="850" y="594" width="16" height="40" fill="#b06cff"/>
+    <rect x="998" y="594" width="16" height="40" fill="#fff4c2"/>
+    <rect x="1142" y="594" width="16" height="42" fill="#ff9a3c"/>
+  </g>
+
+  <!-- foreground cliff -->
+  <path d="M0 720 L0 640 L90 618 L200 632 L300 604 L420 640 L520 626 L620 662 L700 650 L800 690 L900 676 L1010 700 L1100 688 L1280 706 L1280 720 Z" fill="url(#cliff)"/>
+  <path d="M0 640 L90 618 L200 632 L300 604 L420 640 L520 626 L620 662" fill="none" stroke="#3a2a52" stroke-width="1.5" opacity="0.7"/>
+
+  <!-- lone knight silhouette -->
+  <g transform="translate(300 604)">
+    <!-- cloak -->
+    <path d="M-22 0 L-14 -34 L-2 -44 L6 -44 L16 -34 L26 0 L10 4 L-4 4 Z" fill="#05040b"/>
+    <path d="M-14 -34 L-28 -14 L-24 -2 L-8 -16 Z" fill="#080614"/>
+    <!-- head -->
+    <circle cx="-2" cy="-52" r="7.5" fill="#05040b"/>
+    <path d="M-10 -54 L-2 -64 L6 -54 Z" fill="#0b0818"/>
+    <!-- legs -->
+    <path d="M-10 2 L-12 20 L-4 20 L-1 4 Z" fill="#05040b"/>
+    <path d="M8 2 L10 20 L2 20 L0 4 Z" fill="#05040b"/>
+    <!-- sword arm and glowing blade -->
+    <path d="M10 -32 L24 -22 L36 -30" stroke="#05040b" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <path d="M30 -34 L78 -90" stroke="#ffb35c" stroke-width="6" stroke-linecap="round" opacity="0.35" filter="url(#blur6)"/>
+    <path d="M30 -34 L78 -90" stroke="#ffe7b0" stroke-width="2.6" stroke-linecap="round" filter="url(#glow)"/>
+    <path d="M24 -30 L36 -38" stroke="#c99a3a" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- rim light -->
+    <path d="M6 -44 L16 -34 L26 0" fill="none" stroke="#ffb066" stroke-width="1.2" opacity="0.55"/>
+  </g>
+
+  <!-- floating embers -->
+  <g fill="#ffd27a">
+    <circle cx="180" cy="330" r="2.2" opacity="0.8"/><circle cx="240" cy="420" r="1.6" opacity="0.6"/>
+    <circle cx="330" cy="360" r="2.6" opacity="0.75"/><circle cx="392" cy="470" r="1.8" opacity="0.6"/>
+    <circle cx="470" cy="330" r="2" opacity="0.65"/><circle cx="540" cy="440" r="1.5" opacity="0.55"/>
+    <circle cx="620" cy="380" r="2.4" opacity="0.7"/><circle cx="700" cy="470" r="1.7" opacity="0.55"/>
+    <circle cx="760" cy="330" r="2.2" opacity="0.7"/><circle cx="830" cy="420" r="1.6" opacity="0.55"/>
+    <circle cx="900" cy="360" r="2.6" opacity="0.7"/><circle cx="980" cy="450" r="1.8" opacity="0.55"/>
+    <circle cx="1060" cy="340" r="2" opacity="0.65"/><circle cx="1120" cy="460" r="1.6" opacity="0.55"/>
+    <circle cx="1200" cy="380" r="2.4" opacity="0.7"/><circle cx="80" cy="420" r="1.8" opacity="0.55"/>
+    <circle cx="430" cy="290" r="1.4" opacity="0.5"/><circle cx="650" cy="300" r="1.5" opacity="0.5"/>
+    <circle cx="1010" cy="300" r="1.6" opacity="0.5"/><circle cx="300" cy="250" r="1.4" opacity="0.45"/>
+  </g>
+  <g fill="#ff7a2f">
+    <circle cx="210" cy="500" r="2" opacity="0.6"/><circle cx="480" cy="520" r="1.8" opacity="0.55"/>
+    <circle cx="742" cy="516" r="2.2" opacity="0.6"/><circle cx="1092" cy="520" r="1.8" opacity="0.55"/>
+    <circle cx="1220" cy="500" r="2" opacity="0.55"/><circle cx="58" cy="540" r="1.6" opacity="0.5"/>
+  </g>
+
+  <!-- vignette -->
+  <rect width="1280" height="720" fill="url(#vig)"/>
+</svg>

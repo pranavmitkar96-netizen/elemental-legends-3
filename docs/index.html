@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05060c">
+<title>Elemental Legends 3 — Rise of the Gods | Play Free Online &amp; Download for Android</title>
+<meta name="description" content="Elemental Legends 3: Rise of the Gods — a complete 3D dark-fantasy action RPG. Play instantly in your browser or download the signed Android APK (v1.0.0, 0.51 MB). Eight kingdoms, fifteen elemental powers, twelve heroes, ten bosses.">
+<meta name="author" content="Elemental Legends 3">
+<link rel="canonical" href="https://pranavmitkar96-netizen.github.io/elemental-legends-3/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Elemental Legends 3 — Rise of the Gods">
+<meta property="og:description" content="Play a complete 3D action RPG in your browser, or download the Android APK. Eight kingdoms. Fifteen elements. One legend.">
+<meta property="og:url" content="https://pranavmitkar96-netizen.github.io/elemental-legends-3/">
+<meta property="og:image" content="https://pranavmitkar96-netizen.github.io/elemental-legends-3/screenshots/menu.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="screenshots/menu.png">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ animated backdrop ============ -->
+<div class="bg-aurora" aria-hidden="true"></div>
+<canvas id="embers" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ============ SVG icon sprite ============ -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19.2 12z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4.5 20h15"/></symbol>
+    <symbol id="i-android" viewBox="0 0 24 24"><rect x="6" y="9.5" width="12" height="8.5" rx="2"/><path d="M8 9.5a4 4 0 0 1 8 0M7.2 9.2 5.6 6.6M16.8 9.2l1.6-2.6M10 13.5h.01M14 13.5h.01M9 18v2.2M15 18v2.2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1.5 3.5 5 5 5 9.5A5 5 0 0 1 7 12.5c0-2 .9-3.3 2-4.5.3 1.5 1 2.3 1.8 2.8C10.6 8 11 5.5 12 3z"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.3 12 6.6l2.5-2.3M9.5 19.7 12 17.4l2.5 2.3"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 5 13.5h6L10 22l8.5-11.5h-6z"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-13 0 9-5 14-13 14M5 19c3-4 6-6.5 10-8.5"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 9c2.25 0 2.25 2 4.5 2s2.25-2 4.5-2 2.25 2 4.5 2 2.25-2 4.5-2M3 15c2.25 0 2.25 2 4.5 2s2.25-2 4.5-2 2.25 2 4.5 2 2.25-2 4.5-2"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z"/></symbol>
+    <symbol id="i-sword" viewBox="0 0 24 24"><path d="M20 4 10 14M20 4l-1.2 4.2L14.6 9M7.5 12.5l4 4M5 15l4 4M4 20l2.5-2.5M3 21l1-1"/></symbol>
+    <symbol id="i-skull" viewBox="0 0 24 24"><path d="M12 3a7.5 7.5 0 0 0-7.5 7.5c0 2.5 1.2 4.2 3 5.4V19a1.5 1.5 0 0 0 1.5 1.5h6A1.5 1.5 0 0 0 16.5 19v-3.1c1.8-1.2 3-2.9 3-5.4A7.5 7.5 0 0 0 12 3z"/><circle cx="9" cy="11" r="1.4"/><circle cx="15" cy="11" r="1.4"/><path d="M11 17v2M13 17v2"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M8 4h10a2 2 0 0 1 2 2v2h-4V6H8a1.5 1.5 0 0 0 0 3h9v8a2 2 0 0 0 2 2H8a2.5 2.5 0 0 1-2.5-2.5V6.5A2.5 2.5 0 0 1 8 4zM10 11.5h5M10 15h5"/></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 4 4.2l-.6 3.9a2.3 2.3 0 0 1-4 1.1L14.6 15H9.4l-1.8 2.2a2.3 2.3 0 0 1-4-1.1L3 12.2A4 4 0 0 1 7 8z"/><path d="M8 10.5v3M6.5 12h3M15.4 11.2h.01M17.4 13.2h.01"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M10 6H5v13h13v-5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ header ============ -->
+<header class="site-header" id="site-header">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="#top" aria-label="Elemental Legends 3 — home">
+      <img src="img/icon.png" width="38" height="38" alt="">
+      <span class="brand-name">ELEMENTAL LEGENDS <b>3</b><span class="brand-sub">Rise of the Gods</span></span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="nav-links">
+      <a href="#world">World</a>
+      <a href="#features">Features</a>
+      <a href="#play">Play</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#download">Download</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-gold nav-cta" href="#play" data-launch><svg class="i"><use href="#i-play"/></svg>Play free</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ============ hero ============ -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="hero-badge"><i class="pulse-dot" aria-hidden="true"></i> Now playable in your browser · v1.0.0</span>
+      <h1 class="hero-title">
+        <span class="grad">Elemental</span>
+        <span class="l2"><span class="grad">Legends</span> <span class="num" aria-label="3">3</span></span>
+      </h1>
+      <p class="hero-sub">Rise of the Gods</p>
+      <p class="hero-lead">The realms are breaking. <b>Eight kingdoms</b>, <b>fifteen elemental powers</b> and a god-slaying arsenal await in a complete 3D action RPG — playable right here in your browser, or installable on Android in one tap.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold btn-xl" href="#play" id="btn-play-hero" data-launch><svg class="i"><use href="#i-play"/></svg>Play Online</a>
+        <a class="btn btn-ember btn-xl" href="#download" id="btn-download-hero"><svg class="i"><use href="#i-download"/></svg>Download APK</a>
+      </div>
+      <div class="hero-meta" aria-label="Game facts">
+        <span><svg class="i"><use href="#i-check"/></svg>Free to play · no ads</span>
+        <span><svg class="i"><use href="#i-android"/></svg>Android 6.0+ · 0.51 MB</span>
+        <span><svg class="i"><use href="#i-monitor"/></svg>Desktop &amp; mobile browsers</span>
+      </div>
+    </div>
+
+    <div class="hero-stage">
+      <div class="hero-ring" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="float-chip fc-1"><svg class="i"><use href="#i-android"/></svg><span><b>0.51 MB</b> APK</span></div>
+      <div class="float-chip fc-2"><svg class="i"><use href="#i-gamepad"/></svg><span>Touch + keyboard</span></div>
+      <div class="float-chip fc-3"><svg class="i"><use href="#i-star"/></svg><span><b>10</b> bosses</span></div>
+      <figure class="hero-shot">
+        <div class="shot-bar"><i aria-hidden="true"></i><span>Live build · v1.0.0 · real menu capture</span></div>
+        <img src="screenshots/menu.png" width="640" height="400" alt="Elemental Legends 3 main menu captured from the live game: gold ELEMENTAL LEGENDS title, RISE OF THE GODS subtitle and the Continue, New Game, Character Selection, World Map, Game Modes and Settings buttons.">
+        <a class="shot-cta" href="#play" data-launch><svg class="i"><use href="#i-play"/></svg>Play the live build</a>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ stats ============ -->
+<section class="stats-strip" aria-label="Game content at a glance">
+  <div class="container">
+    <div class="stats-grid" id="stats-grid">
+      <div class="stat"><b data-count="8">8</b><span>Kingdoms</span></div>
+      <div class="stat"><b data-count="15">15</b><span>Elements</span></div>
+      <div class="stat"><b data-count="12">12</b><span>Heroes</span></div>
+      <div class="stat"><b data-count="30">30</b><span>Enemies</span></div>
+      <div class="stat"><b data-count="10">10</b><span>Bosses</span></div>
+      <div class="stat"><b data-count="7">7</b><span>Game Modes</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ world ============ -->
+<section class="section" id="world">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Shattered Realms</span>
+      <h2 class="section-title">Eight Kingdoms. Eight Elements.</h2>
+      <div class="ornament" aria-hidden="true"><i></i></div>
+      <p class="section-sub">From the ember-choked crags of Eternal Fire to the ash throne of the First Wyrm, every kingdom is a hand-built 3D world with its own element, enemies, hazards and ruler.</p>
+    </div>
+    <div class="realms-grid">
+      <article class="realm reveal" style="--e:#ff7a2f; --e-rgb:255,122,47">
+        <div class="realm-icon"><svg class="i"><use href="#i-flame"/></svg></div>
+        <h3>Eternal Fire</h3>
+        <div class="realm-full">Kingdom of Eternal Fire</div>
+        <p>Where embers never die. Molten forges, ash storms and the first flame of creation.</p>
+      </article>
+      <article class="realm reveal" style="--e:#8fe3ff; --e-rgb:143,227,255; --d:60ms">
+        <div class="realm-icon"><svg class="i"><use href="#i-snow"/></svg></div>
+        <h3>Frozen Veil</h3>
+        <div class="realm-full">Kingdom of the Frozen Veil</div>
+        <p>Silence rules the pale snow. Glacial spires, whiteout blizzards and frozen titans.</p>
+      </article>
+      <article class="realm reveal" style="--e:#ffe45c; --e-rgb:255,228,92; --d:120ms">
+        <div class="realm-icon"><svg class="i"><use href="#i-bolt"/></svg></div>
+        <h3>Iron Thunder</h3>
+        <div class="realm-full">Kingdom of Iron Thunder</div>
+        <p>Where the storm never rests. Storm-hammered crags and skies that split with lightning.</p>
+      </article>
+      <article class="realm reveal" style="--e:#7dff9b; --e-rgb:125,255,155; --d:180ms">
+        <div class="realm-icon"><svg class="i"><use href="#i-leaf"/></svg></div>
+        <h3>Elder Grove</h3>
+        <div class="realm-full">Kingdom of the Elder Grove</div>
+        <p>Where every leaf remembers. Ancient woods alive with roots, spores and guardians.</p>
+      </article>
+      <article class="realm reveal" style="--e:#39c9ff; --e-rgb:57,201,255">
+        <div class="realm-icon"><svg class="i"><use href="#i-wave"/></svg></div>
+        <h3>Drowned Tide</h3>
+        <div class="realm-full">Kingdom of the Drowned Tide</div>
+        <p>Beneath the waves, a crown. Sunken temples, tidal hordes and abyssal leviathans.</p>
+      </article>
+      <article class="realm reveal" style="--e:#b06cff; --e-rgb:176,108,255; --d:60ms">
+        <div class="realm-icon"><svg class="i"><use href="#i-moon"/></svg></div>
+        <h3>Hollow Dusk</h3>
+        <div class="realm-full">Kingdom of the Hollow Dusk</div>
+        <p>Where light fears to tread. Twilight wastes stalked by shades and the deathless.</p>
+      </article>
+      <article class="realm reveal" style="--e:#fff4c2; --e-rgb:255,244,194; --d:120ms">
+        <div class="realm-icon"><svg class="i"><use href="#i-sun"/></svg></div>
+        <h3>Above the Clouds</h3>
+        <div class="realm-full">Kingdom Above the Clouds</div>
+        <p>The horizon has no end. Sky-citadels, radiant hosts and storms of pure light.</p>
+      </article>
+      <article class="realm reveal" style="--e:#ff9a3c; --e-rgb:255,154,60; --d:180ms">
+        <div class="realm-icon"><svg class="i"><use href="#i-star"/></svg></div>
+        <h3>First Wyrm</h3>
+        <div class="realm-full">Kingdom of the First Wyrm</div>
+        <p>Where dragons rule the ash. The oldest throne, guarded by the eldest flame.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ features ============ -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">A Complete Action RPG</span>
+      <h2 class="section-title">Forged in Code. Built to Be Played.</h2>
+      <div class="ornament" aria-hidden="true"><i></i></div>
+      <p class="section-sub">No demo, no stripped-down preview — the full game, every mode and every boss, running in WebGL or installed as a 0.51 MB Android app.</p>
+    </div>
+    <div class="features-grid">
+      <article class="feature reveal">
+        <div class="feature-icon"><svg class="i"><use href="#i-sword"/></svg></div>
+        <h3>Twelve Legendary Heroes</h3>
+        <p>Kael, Aether, Lyra, Zephyr, Terra, Nyx, Solara, Aqua, Sylva, Draven, Orion and Ignis — each with a distinct weapon, elemental affinity and ultimate. Switch heroes to fit your play style.</p>
+      </article>
+      <article class="feature reveal" style="--d:70ms">
+        <div class="feature-icon"><svg class="i"><use href="#i-flame"/></svg></div>
+        <h3>Fifteen Elemental Powers</h3>
+        <p>Fire, Ice, Lightning, Water, Wind, Earth, Nature, Shadow, Light, Plasma, Crystal, Gravity, Blood Moon, Cosmic and Dragon. Every hero wields two specials, a mobility skill and a charged ultimate.</p>
+      </article>
+      <article class="feature reveal" style="--d:140ms">
+        <div class="feature-icon"><svg class="i"><use href="#i-skull"/></svg></div>
+        <h3>A Living Bestiary</h3>
+        <p><b>30 enemy types</b> and <b>10 multi-phase bosses</b>, from Vharos at the gates of Eternal Fire to Aetherion at the end of all things. Lock-on targeting, i-frame dodges, combos and hit-stop make every fight feel weighty.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="feature-icon"><svg class="i"><use href="#i-target"/></svg></div>
+        <h3>Seven Ways to Play</h3>
+        <p>Story campaign, Arena, Training grounds, Dungeon runs, Challenge gauntlets, Survival and Boss Rush. Pick a mode, pick a kingdom and jump straight in.</p>
+      </article>
+      <article class="feature reveal" style="--d:70ms">
+        <div class="feature-icon"><svg class="i"><use href="#i-scroll"/></svg></div>
+        <h3>Quests, NPCs &amp; Loot</h3>
+        <p>Talk to NPCs, gather materials, complete quest objectives and claim rewards. Gold, gear and level-ups carry across kingdoms, and progress is saved automatically.</p>
+      </article>
+      <article class="feature reveal" style="--d:140ms">
+        <div class="feature-icon"><svg class="i"><use href="#i-gamepad"/></svg></div>
+        <h3>Touch, Keyboard &amp; Fullscreen</h3>
+        <p>Virtual joystick and action cluster on phones; WASD, mouse and hotkeys on desktop. Four graphics presets with adaptive resolution keep frame rates smooth on Android browsers. One tap goes fullscreen.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ play ============ -->
+<section class="section" id="play">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">No Install Required</span>
+      <h2 class="section-title">Play Elemental Legends 3 Online</h2>
+      <div class="ornament" aria-hidden="true"><i></i></div>
+      <p class="section-sub">The complete game runs below in real time. Press <b class="gold">Play Now</b>, then click the game once to capture keyboard input. On a phone, use the on-screen joystick and action buttons.</p>
+    </div>
+
+    <div class="play-wrap reveal">
+      <div class="play-shell" id="play-shell">
+        <button class="play-cinema-exit" id="btn-exit-cinema" type="button"><svg class="i"><use href="#i-close"/></svg>Exit fullscreen</button>
+        <div class="play-frame" id="play-frame">
+          <iframe id="game-iframe" title="Elemental Legends 3 — playable game" data-src="game/index.html" allow="fullscreen; autoplay; gamepad; accelerometer; gyroscope" allowfullscreen loading="lazy"></iframe>
+          <div class="play-poster" id="play-poster">
+            <div class="poster-title">The realms are waiting</div>
+            <button class="play-big" id="btn-launch" type="button" aria-label="Play Elemental Legends 3 now">
+              <span class="disc"><svg class="i"><use href="#i-play"/></svg></span><span>Play Now</span>
+            </button>
+            <p class="poster-note">Loads the full game right here — no download, no sign-up. First load takes a few seconds while the world is forged.</p>
+          </div>
+        </div>
+        <div class="play-bar">
+          <span class="play-status" id="play-status">Ready when you are.</span>
+          <div class="play-actions">
+            <button class="btn btn-ghost" id="btn-fullscreen" type="button"><svg class="i"><use href="#i-expand"/></svg>Fullscreen</button>
+            <a class="btn btn-ghost" id="link-newtab" href="game/index.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-external"/></svg>New tab</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="play-extras">
+        <div class="panel controls-card reveal">
+          <h3><svg class="i"><use href="#i-gamepad"/></svg>Controls</h3>
+          <div class="controls-cols">
+            <div>
+              <h4>Keyboard &amp; mouse</h4>
+              <ul>
+                <li><span>Move / look</span><span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> · mouse</span></li>
+                <li><span>Attack / heavy</span><span><kbd>J</kbd> · <kbd>K</kbd> / click</span></li>
+                <li><span>Specials</span><span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span></li>
+                <li><span>Ultimate</span><span><kbd>Q</kbd></span></li>
+                <li><span>Jump / dodge / block</span><span><kbd>Space</kbd> · <kbd>Shift</kbd> · <kbd>F</kbd></span></li>
+                <li><span>Lock-on / pause</span><span><kbd>E</kbd> · <kbd>Esc</kbd></span></li>
+              </ul>
+            </div>
+            <div>
+              <h4>Touchscreen</h4>
+              <ul>
+                <li><span>Move</span><span>Left joystick</span></li>
+                <li><span>Look</span><span>Drag right side</span></li>
+                <li><span>Attack / heavy</span><span>Action cluster</span></li>
+                <li><span>Specials / ultimate</span><span>Round buttons 1 2 3 ★</span></li>
+                <li><span>Jump / dodge / block</span><span>Action cluster</span></li>
+                <li><span>Talk / pause</span><span>Context button · ☰</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="panel modes-card reveal" style="--d:80ms">
+          <h3><svg class="i"><use href="#i-target"/></svg>Seven Game Modes</h3>
+          <div class="mode-chips">
+            <span>Story</span><span>Arena</span><span>Training</span><span>Dungeon</span><span>Challenge</span><span>Survival</span><span>Boss Rush</span>
+          </div>
+          <p class="modes-note">Saves live in your browser's local storage while playing online, and in the app's private storage after installing the APK. The game is fully self-contained: zero network requests after loading.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ screenshots ============ -->
+<section class="section" id="screenshots">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Look Inside</span>
+      <h2 class="section-title">Screenshots &amp; Art</h2>
+      <div class="ornament" aria-hidden="true"><i></i></div>
+      <p class="section-sub">The menu capture is taken straight from the v1.0.0 build. The illustration is original key art drawn in SVG for this site. Want to see gameplay? The live build is running in the <a href="#play">Play section</a>.</p>
+    </div>
+    <div class="shots-grid">
+      <button class="shot wide reveal" type="button" data-lightbox data-full="screenshots/menu.png" data-caption="Main menu — captured from the Elemental Legends 3 v1.0.0 web build.">
+        <span class="shot-img"><img src="screenshots/menu.png" width="640" height="400" loading="lazy" alt="Elemental Legends 3 main menu screenshot with gold title and menu buttons: Continue, New Game, Character Selection, World Map, Game Modes, Settings."></span>
+        <span class="shot-cap"><span><b>Main menu</b><small>In-game capture · v1.0.0 web build</small></span><span class="zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span></span>
+      </button>
+      <button class="shot tall reveal" style="--d:90ms" type="button" data-lightbox data-full="img/keyart.svg" data-caption="Key art — “The Eight Kingdoms”: a lone knight beneath the blood moon, facing the eight elemental beacons.">
+        <span class="shot-img"><img src="img/keyart.svg" width="1280" height="720" loading="lazy" alt="Key art illustration of a knight on a cliff facing eight glowing elemental light pillars under a blood moon."></span>
+        <span class="shot-cap"><span><b>Key art · The Eight Kingdoms</b><small>Original illustration drawn for this site</small></span><span class="zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span></span>
+      </button>
+    </div>
+    <p class="shots-note">Every asset in the game itself is generated procedurally at runtime — characters, terrain, effects, music and sound.</p>
+  </div>
+</section>
+
+<!-- ============ download ============ -->
+<section class="section" id="download">
+  <div class="container">
+    <div class="dl-grid">
+      <div class="dl-copy reveal">
+        <span class="eyebrow left">Take It Anywhere</span>
+        <h2>Download for <span class="gold">Android</span></h2>
+        <p class="lead">The complete game packaged as a single signed APK. No internet needed after install, no account, no store — just tap, install and play.</p>
+        <ul class="ticks">
+          <li><span class="tick"><svg class="i"><use href="#i-check"/></svg></span><span><b>Fully offline</b> — all 42 game files are bundled inside the APK.</span></li>
+          <li><span class="tick"><svg class="i"><use href="#i-check"/></svg></span><span><b>Touch-first controls</b>, fullscreen support and automatic saving.</span></li>
+          <li><span class="tick"><svg class="i"><use href="#i-check"/></svg></span><span><b>Release-signed</b> — verified with signature schemes v1, v2 and v3.</span></li>
+          <li><span class="tick"><svg class="i"><use href="#i-check"/></svg></span><span><b>Free forever</b> — no ads, no in-app purchases, no trackers.</span></li>
+        </ul>
+        <dl class="specs">
+          <div><dt>Version</dt><dd id="apk-version">1.0.0 <small>(versionCode 1)</small></dd></div>
+          <div><dt>File size</dt><dd id="apk-size">0.51 MB <small>(532,405 bytes)</small></dd></div>
+          <div><dt>Package ID</dt><dd><code>com.elementallegends.game</code></dd></div>
+          <div><dt>Requires</dt><dd>Android 6.0+ <small>(API 23)</small></dd></div>
+          <div><dt>Signing</dt><dd>v1 + v2 + v3 <small>verified</small></dd></div>
+          <div><dt>Format</dt><dd>APK <small>(arm64 / armv7 / x86, universal)</small></dd></div>
+        </dl>
+        <details class="hash-full">
+          <summary>Show full SHA-256 checksum</summary>
+          <code id="apk-sha">52f817cdc6cc72a40cee52d47e89465579c7ab5e28f2f461c19bcedff99ef5f3</code>
+        </details>
+      </div>
+
+      <div class="dl-card reveal" id="dl-card" style="--d:80ms">
+        <div class="dl-card-head">
+          <img class="dl-icon" src="img/icon.png" width="68" height="68" alt="Elemental Legends 3 app icon">
+          <div>
+            <h3>Elemental Legends 3</h3>
+            <p>Android APK · v1.0.0 · 0.51 MB · Android 6.0+</p>
+          </div>
+        </div>
+
+        <button class="btn btn-gold btn-xl btn-block" id="btn-download" type="button" data-apk="ElementalLegends3.apk" data-size="532405">
+          <svg class="i"><use href="#i-download"/></svg><span class="btn-label" id="dl-btn-label">DOWNLOAD FOR ANDROID</span>
+        </button>
+
+        <div class="dl-progress" id="dl-progress" hidden aria-live="polite">
+          <div class="dl-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="dl-track"><i id="dl-bar"></i></div>
+          <div class="dl-meta"><span id="dl-status">Starting download…</span><b id="dl-pct">0%</b></div>
+        </div>
+
+        <p class="dl-note" id="dl-note">Direct download · 0.51 MB · starts immediately</p>
+        <p class="dl-error" id="dl-error" role="alert" hidden></p>
+        <p class="dl-success" id="dl-success" role="status" hidden></p>
+
+        <div class="dl-alt">
+          <a href="ElementalLegends3.apk" download="ElementalLegends3.apk" id="dl-direct">Direct link</a>
+          <span aria-hidden="true">·</span>
+          <a href="ElementalLegends3-Debug.apk" download="ElementalLegends3-Debug.apk" id="dl-debug">Debug APK (testing)</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/pranavmitkar96-netizen/elemental-legends-3/releases/download/v1.0.0/ElementalLegends3.apk" id="dl-release" rel="noopener">GitHub Release mirror</a>
+        </div>
+
+        <ol class="install-steps">
+          <li><b>Download</b> the APK with the button above. Your browser shows progress, then saves <code>ElementalLegends3.apk</code> to Downloads.</li>
+          <li><b>Open</b> the file from your Downloads or Files app.</li>
+          <li><b>Allow</b> “Install unknown apps” for your browser or file manager if Android asks — this is normal for apps installed outside Google Play.</li>
+          <li><b>Install</b>, then launch <b>Elemental Legends 3</b> from your home screen or app drawer.</li>
+        </ol>
+        <p class="dl-foot">Already have an older or debug build installed? Uninstall it first if Android reports a signature conflict. Debug APK SHA-256: <code>cd7372c7…51d06e</code></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ faq ============ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Good to Know</span>
+      <h2 class="section-title">Questions &amp; Answers</h2>
+      <div class="ornament" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item reveal" open>
+        <summary>Is Elemental Legends 3 really free?<span class="plus" aria-hidden="true"></span></summary>
+        <div class="faq-body">Yes. The browser version and the APK are both completely free. There are no ads, no in-app purchases, no accounts and no trackers. The entire game — every hero, kingdom, enemy, boss and mode — is included.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Do I need to install anything to play online?<span class="plus" aria-hidden="true"></span></summary>
+        <div class="faq-body">No. Press <b>Play Online</b>, wait a few seconds while the world loads, and play. It runs on WebGL 2 in current versions of Chrome, Edge, Firefox, Safari and on Android browsers. Keyboard and mouse work on desktop; touch controls appear automatically on phones and tablets.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Does the APK work offline?<span class="plus" aria-hidden="true"></span></summary>
+        <div class="faq-body">Yes. The APK is a self-contained Android app: the full game (~0.51 MB) ships inside it, so no connection is required after installation. The browser version also loads no external game assets — only the initial page load needs the internet.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Where is my progress saved?<span class="plus" aria-hidden="true"></span></summary>
+        <div class="faq-body">When you play in the browser, saves are stored in your browser's local storage for this site. In the installed app, saves live in the app's private on-device storage. Clearing site data or app data resets your save. Level, gold, gear, quests and unlocked kingdoms are all kept automatically.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Why does Android warn about “unknown apps”?<span class="plus" aria-hidden="true"></span></summary>
+        <div class="faq-body">Because the APK is distributed directly from this site and GitHub rather than through Google Play, Android asks you to allow installs from your browser or file manager. The release APK is signed (schemes v1, v2 and v3) with package ID <code>com.elementallegends.game</code>; its SHA-256 is published above so you can verify the file you downloaded.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Is this the full game or a preview?<span class="plus" aria-hidden="true"></span></summary>
+        <div class="faq-body">It is the full game. Both the online version and the APK run the same build: <b>8 kingdoms, 15 elements, 12 heroes, 30 enemy types, 10 bosses, 7 game modes</b>, plus quests, NPC dialogue, dungeons, survival and boss rush. The site's <a href="#play">Play section</a> embeds that build directly — nothing is simulated.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ footer ============ -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="f-col f-brand-col">
+      <div class="f-brand"><img src="img/icon.png" width="40" height="40" alt=""><b>ELEMENTAL LEGENDS 3</b></div>
+      <p>A complete 3D dark-fantasy action RPG that runs in your browser and installs on Android in seconds. Built with three.js and WebGL, with every asset generated in code.</p>
+    </div>
+    <div class="f-col">
+      <h4>Game</h4>
+      <ul>
+        <li><a href="#play">Play online</a></li>
+        <li><a href="#screenshots">Screenshots</a></li>
+        <li><a href="#download">Download APK</a></li>
+        <li><a href="ElementalLegends3-Debug.apk" download>Debug APK</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Project</h4>
+      <ul>
+        <li><a href="https://github.com/pranavmitkar96-netizen/elemental-legends-3" rel="noopener">Source on GitHub</a></li>
+        <li><a href="https://github.com/pranavmitkar96-netizen/elemental-legends-3/releases/tag/v1.0.0" rel="noopener">Release v1.0.0</a></li>
+        <li><a href="https://github.com/pranavmitkar96-netizen/elemental-legends-3/issues" rel="noopener">Report an issue</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="f-col f-tech">
+      <h4>Under the Hood</h4>
+      <ul>
+        <li>three.js · WebGL 2 · ES modules</li>
+        <li>100% procedural characters, terrain, VFX &amp; audio</li>
+        <li>Godot 4 project track included in the source</li>
+        <li>Android WebView shell · package <code>com.elementallegends.game</code></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 Elemental Legends 3 · v1.0.0 · Rise of the Gods</span>
+    <span>No ads · No trackers · No accounts</span>
+  </div>
+</footer>
+
+<!-- ============ lightbox ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image viewer"><svg class="i"><use href="#i-close"/></svg></button>
+  <img id="lightbox-img" src="" alt="">
+  <p class="lightbox-cap" id="lightbox-cap"></p>
+</div>
+
+<script src="js/site.js" defer></script>
+</body>
+</html>
