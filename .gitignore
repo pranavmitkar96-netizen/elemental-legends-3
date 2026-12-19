@@ -1,0 +1,12 @@
+# Build output
+node_modules/
+.godot/
+godot/.godot/
+android-app/build/
+android-app/assets/
+*.idsig
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*.log

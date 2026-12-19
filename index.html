@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#05060c">
+<title>Elemental Legends: Rise of the Gods</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="gl"></canvas>
+
+<!-- ======================= LOADING ======================= -->
+<div id="screen-loading" class="screen active">
+  <div class="load-inner">
+    <div class="load-rune"></div>
+    <h1 class="load-title">ELEMENTAL LEGENDS</h1>
+    <div class="load-sub">RISE OF THE GODS</div>
+    <div class="load-bar"><i id="load-fill"></i></div>
+    <div class="load-msg" id="load-msg">Kindling the eternal flame…</div>
+  </div>
+</div>
+
+<!-- ======================= MAIN MENU ======================= -->
+<div id="screen-menu" class="screen">
+  <div class="menu-bg-veil"></div>
+  <div class="menu-particles" id="menu-particles"></div>
+  <div class="menu-wrap">
+    <div class="title-block">
+      <div class="title-crest"><span></span><span></span><span></span></div>
+      <h1 class="game-title">ELEMENTAL<span>LEGENDS</span></h1>
+      <div class="game-subtitle">RISE OF THE GODS</div>
+      <div class="title-rule"><i></i><b>✦</b><i></i></div>
+    </div>
+    <nav class="menu-list" id="menu-list">
+      <button class="menu-btn primary" data-act="continue"><em>▶</em><span>Continue</span><small id="menu-continue-hint">No save found</small></button>
+      <button class="menu-btn" data-act="new"><em>✦</em><span>New Game</span><small>Begin the saga</small></button>
+      <button class="menu-btn" data-act="chars"><em>❖</em><span>Character Selection</span><small>12 legendary heroes</small></button>
+      <button class="menu-btn" data-act="map"><em>◈</em><span>World Map</span><small>8 kingdoms await</small></button>
+      <button class="menu-btn" data-act="modes"><em>⚔</em><span>Game Modes</span><small>Story · Rush · Arena</small></button>
+      <button class="menu-btn" data-act="settings"><em>⚙</em><span>Settings</span><small>Graphics · Controls · Audio</small></button>
+      <button class="menu-btn" data-act="credits"><em>✧</em><span>Credits</span></button>
+    </nav>
+    <div class="menu-foot">v1.0 · Offline play · Auto-save enabled</div>
+  </div>
+</div>
+
+<!-- ======================= CHARACTER SELECT ======================= -->
+<div id="screen-chars" class="screen">
+  <header class="panel-head">
+    <button class="back-btn" data-back="menu">‹ Back</button>
+    <h2>CHOOSE YOUR HERO</h2>
+    <div class="head-right" id="char-progress"></div>
+  </header>
+  <div class="chars-body">
+    <div class="char-grid" id="char-grid"></div>
+    <div class="char-detail" id="char-detail"></div>
+  </div>
+</div>
+
+<!-- ======================= WORLD MAP ======================= -->
+<div id="screen-map" class="screen">
+  <header class="panel-head">
+    <button class="back-btn" data-back="menu">‹ Back</button>
+    <h2>WORLD MAP</h2>
+    <div class="head-right" id="map-progress"></div>
+  </header>
+  <div class="map-body">
+    <div class="map-canvas" id="map-canvas"></div>
+    <aside class="map-side" id="map-side"></aside>
+  </div>
+</div>
+
+<!-- ======================= GAME MODES ======================= -->
+<div id="screen-modes" class="screen">
+  <header class="panel-head">
+    <button class="back-btn" data-back="menu">‹ Back</button>
+    <h2>GAME MODES</h2>
+    <div class="head-right"></div>
+  </header>
+  <div class="modes-grid" id="modes-grid"></div>
+</div>
+
+<!-- ======================= IN-GAME ======================= -->
+<div id="screen-game" class="screen">
+
+  <!-- HUD -->
+  <div class="hud" id="hud">
+    <div class="hud-top-left">
+      <div class="hero-chip">
+        <div class="hero-portrait" id="hud-portrait"></div>
+        <div class="hero-meta">
+          <div class="hero-name-row"><b id="hud-name">Kael</b><span id="hud-level" class="lvl-pill">Lv 1</span></div>
+          <div class="bar hp"><i id="hud-hp"></i><span id="hud-hp-txt">100/100</span></div>
+          <div class="bar mp"><i id="hud-mp"></i><span id="hud-mp-txt">60/60</span></div>
+          <div class="bar xp"><i id="hud-xp"></i></div>
+        </div>
+      </div>
+      <div class="quest-tracker" id="quest-tracker"></div>
+    </div>
+
+    <div class="hud-top-right">
+      <div class="hud-btns">
+        <button class="mini-btn" id="btn-lock" title="Lock-on">◎</button>
+        <button class="mini-btn" id="btn-switch" title="Switch hero">⇄</button>
+        <button class="mini-btn" id="btn-map" title="Map">◈</button>
+        <button class="mini-btn" id="btn-pause" title="Pause">☰</button>
+      </div>
+      <div class="minimap"><canvas id="minimap" width="180" height="180"></canvas><span id="minimap-zone">Kingdom</span></div>
+      <div class="fps" id="fps">60</div>
+    </div>
+
+    <div class="combo" id="combo"><b id="combo-x">0</b><span>HITS</span></div>
+    <div class="target-info" id="target-info">
+      <div class="ti-name" id="target-name">—</div>
+      <div class="bar boss"><i id="target-hp"></i></div>
+    </div>
+    <div class="boss-bar" id="boss-bar">
+      <div class="boss-name" id="boss-name">BOSS</div>
+      <div class="bar boss"><i id="boss-hp"></i></div>
+      <div class="boss-phase" id="boss-phase">Phase I</div>
+    </div>
+    <div class="announce" id="announce"><b id="announce-title"></b><span id="announce-sub"></span></div>
+    <div class="dmg-layer" id="dmg-layer"></div>
+    <div class="status-row" id="status-row"></div>
+    <div class="crosshair" id="crosshair"></div>
+    <div class="hint-bar" id="hint-bar"></div>
+  </div>
+
+  <!-- TOUCH CONTROLS -->
+  <div class="controls" id="controls">
+    <div class="joystick" id="joystick"><div class="joy-base"></div><div class="joy-knob" id="joy-knob"></div></div>
+    <div class="look-zone" id="look-zone"></div>
+    <div class="action-cluster" id="action-cluster">
+      <button class="ab ab-atk" data-key="attack"><i>⚔</i><span>ATK</span></button>
+      <button class="ab ab-heavy" data-key="heavy"><i>✦</i><span>HEAVY</span></button>
+      <button class="ab ab-dodge" data-key="dodge"><i>»</i><span>DODGE</span></button>
+      <button class="ab ab-jump" data-key="jump"><i>▲</i><span>JUMP</span></button>
+      <button class="ab ab-s1" data-key="skill1"><b>1</b></button>
+      <button class="ab ab-s2" data-key="skill2"><b>2</b></button>
+      <button class="ab ab-s3" data-key="skill3"><b>3</b></button>
+      <button class="ab ab-ult" data-key="ultimate"><b>★</b></button>
+      <button class="ab ab-talk" id="btn-talk" data-key="interact"><i>💬</i><span>TALK</span></button>
+      <div class="cd-sweep" id="cd-layer"></div>
+    </div>
+    <button class="lock-btn" id="btn-lock2">◎</button>
+  </div>
+
+</div>
+
+<!-- ======================= PAUSE / MODALS (shared) ======================= -->
+<div class="modal" id="modal">
+  <div class="modal-card" id="modal-card">
+    <header class="modal-head"><h3 id="modal-title">PAUSED</h3><button class="x-btn" id="modal-close">✕</button></header>
+    <nav class="modal-tabs" id="modal-tabs"></nav>
+    <div class="modal-body" id="modal-body"></div>
+    <footer class="modal-foot" id="modal-foot"></footer>
+  </div>
+</div>
+
+<!-- ======================= TRANSITION / TOASTS ======================= -->
+<div class="wipe" id="wipe"><div class="wipe-core"><div class="wipe-rune"></div><span id="wipe-text">Traveling…</span></div></div>
+<div class="toasts" id="toasts"></div>
+<div class="kill-flash" id="kill-flash"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

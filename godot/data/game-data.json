@@ -1,0 +1,7544 @@
+{
+ "meta": {
+  "game": "ELEMENTAL LEGENDS: RISE OF THE GODS",
+  "exported": "2026-12-19",
+  "counts": {
+   "elements": 15,
+   "abilities": 90,
+   "heroes": 12,
+   "enemies": 30,
+   "bosses": 10,
+   "kingdoms": 8,
+   "quests": 24,
+   "npcs": 5
+  }
+ },
+ "elements": {
+  "fire": {
+   "id": "fire",
+   "name": "Fire",
+   "color": "#ff7a2f",
+   "color2": "#ffd76a",
+   "icon": "🔥",
+   "desc": "Raw combustion. Burns, explodes and engulfs.",
+   "passive": "Burn: damaging hits apply a damage-over-time scorch.",
+   "comboWith": {
+    "wind": "Firestorm",
+    "earth": "Magma Rupture",
+    "ice": "Steam Burst",
+    "plasma": "Solar Flare"
+   },
+   "abilities": {
+    "basic": {
+     "id": "fire_basic",
+     "name": "Flame Slash",
+     "type": "melee",
+     "dmg": 1,
+     "cost": 0,
+     "cd": 0,
+     "range": 2.5,
+     "arc": 1.9,
+     "windup": 0.1,
+     "dur": 0.2,
+     "recover": 0.16,
+     "stagger": 0.4,
+     "sfx": "swing",
+     "desc": "A burning horizontal sweep."
+    },
+    "heavy": {
+     "id": "fire_heavy",
+     "name": "Ember Cleave",
+     "type": "meleeDash",
+     "dmg": 2.1,
+     "cost": 0,
+     "cd": 1.6,
+     "range": 3.2,
+     "arc": 2.2,
+     "dash": 3.4,
+     "windup": 0.26,
+     "dur": 0.3,
+     "recover": 0.3,
+     "stagger": 1.3,
+     "knock": 7,
+     "sfx": "swingHeavy",
+     "desc": "Lunge forward and split the ground with fire."
+    },
+    "s1": {
+     "id": "fire_s1",
+     "name": "Fireball",
+     "type": "projectile",
+     "dmg": 1.5,
+     "cost": 14,
+     "cd": 3.5,
+     "speed": 30,
+     "radius": 2.6,
+     "pierce": false,
+     "homing": 0,
+     "count": 1,
+     "sfx": "cast",
+     "desc": "Hurl a rolling ball of flame that detonates."
+    },
+    "s2": {
+     "id": "fire_s2",
+     "name": "Flame Tornado",
+     "type": "field",
+     "dmg": 0.55,
+     "tick": 0.35,
+     "cost": 24,
+     "cd": 8,
+     "radius": 5,
+     "duration": 5,
+     "move": 5,
+     "pull": 3.2,
+     "sfx": "cast",
+     "desc": "A spinning column of fire that drags enemies in and burns."
+    },
+    "s3": {
+     "id": "fire_s3",
+     "name": "Meteor Shower",
+     "type": "meteor",
+     "dmg": 2.4,
+     "cost": 34,
+     "cd": 11,
+     "radius": 3.4,
+     "count": 6,
+     "delay": 0.55,
+     "spread": 9,
+     "sfx": "meteor",
+     "desc": "Call down six meteors around your target area."
+    },
+    "ult": {
+     "id": "fire_ult",
+     "name": "Inferno Dragon",
+     "type": "transform",
+     "dmg": 3.6,
+     "cost": 100,
+     "cd": 40,
+     "duration": 10,
+     "radius": 7,
+     "speed": 1.6,
+     "atkMul": 1.75,
+     "sfx": "ultimate",
+     "desc": "Become an avatar of flame. Melee strikes explode and you gain immense power."
+    }
+   }
+  },
+  "ice": {
+   "id": "ice",
+   "name": "Ice",
+   "color": "#8fe3ff",
+   "color2": "#e8fbff",
+   "icon": "❄️",
+   "desc": "Absolute cold. Shatters, slows and entombs.",
+   "passive": "Frostbite: every 3rd hit freezes the enemy briefly.",
+   "comboWith": {
+    "lightning": "Stormcry",
+    "wind": "Whiteout",
+    "water": "Glacier",
+    "shadow": "Frost Void"
+   },
+   "abilities": {
+    "basic": {
+     "id": "ice_basic",
+     "name": "Frost Bite",
+     "type": "melee",
+     "dmg": 0.95,
+     "cost": 0,
+     "cd": 0,
+     "range": 2.4,
+     "arc": 1.7,
+     "windup": 0.1,
+     "dur": 0.19,
+     "recover": 0.15,
+     "stagger": 0.4,
+     "sfx": "swing",
+     "desc": "A cutting arc of razor ice."
+    },
+    "heavy": {
+     "id": "ice_heavy",
+     "name": "Glacial Smash",
+     "type": "melee",
+     "dmg": 2,
+     "cost": 0,
+     "cd": 1.7,
+     "range": 3,
+     "arc": 2.4,
+     "windup": 0.3,
+     "dur": 0.32,
+     "recover": 0.34,
+     "stagger": 1.5,
+     "knock": 5,
+     "sfx": "swingHeavy",
+     "desc": "Slam the ground and erupt a shelf of ice."
+    },
+    "s1": {
+     "id": "ice_s1",
+     "name": "Ice Spear",
+     "type": "projectile",
+     "dmg": 1.6,
+     "cost": 12,
+     "cd": 3,
+     "speed": 44,
+     "radius": 1.1,
+     "pierce": true,
+     "homing": 0,
+     "count": 1,
+     "freeze": 0.3,
+     "sfx": "cast",
+     "desc": "A piercing lance of condensed frost."
+    },
+    "s2": {
+     "id": "ice_s2",
+     "name": "Frozen Wall",
+     "type": "wall",
+     "dmg": 0.8,
+     "cost": 20,
+     "cd": 9,
+     "width": 7,
+     "height": 4.5,
+     "duration": 6,
+     "sfx": "cast",
+     "desc": "Raise a wall of ice that blocks and damages on contact."
+    },
+    "s3": {
+     "id": "ice_s3",
+     "name": "Blizzard",
+     "type": "field",
+     "dmg": 0.5,
+     "tick": 0.4,
+     "cost": 26,
+     "cd": 9,
+     "radius": 8,
+     "duration": 6,
+     "slow": 0.45,
+     "sfx": "cast",
+     "desc": "A swirling storm that slows and shreds everything inside."
+    },
+    "ult": {
+     "id": "ice_ult",
+     "name": "Absolute Zero",
+     "type": "aoe",
+     "dmg": 4.2,
+     "cost": 100,
+     "cd": 42,
+     "radius": 14,
+     "freeze": 2.5,
+     "sfx": "ultimate",
+     "desc": "Collapse all heat into a single point — everything nearby is frozen solid."
+    }
+   }
+  },
+  "lightning": {
+   "id": "lightning",
+   "name": "Lightning",
+   "color": "#ffe45c",
+   "color2": "#fffbe0",
+   "icon": "⚡",
+   "desc": "Instant fury. Speed, chains and paralytic strikes.",
+   "passive": "Overcharge: dodging perfectly restores 6 mana.",
+   "comboWith": {
+    "ice": "Stormcry",
+    "water": "Voltaic Tide",
+    "wind": "Tempest",
+    "plasma": "Supernova"
+   },
+   "abilities": {
+    "basic": {
+     "id": "lightning_basic",
+     "name": "Spark Jab",
+     "type": "melee",
+     "dmg": 0.85,
+     "cost": 0,
+     "cd": 0,
+     "range": 2.4,
+     "arc": 1.5,
+     "windup": 0.07,
+     "dur": 0.15,
+     "recover": 0.11,
+     "stagger": 0.3,
+     "sfx": "swing",
+     "desc": "A blistering electrified thrust."
+    },
+    "heavy": {
+     "id": "lightning_heavy",
+     "name": "Thunder Break",
+     "type": "meleeDash",
+     "dmg": 2,
+     "cost": 0,
+     "cd": 1.4,
+     "range": 3.4,
+     "arc": 2,
+     "dash": 6,
+     "windup": 0.2,
+     "dur": 0.26,
+     "recover": 0.28,
+     "stagger": 1.2,
+     "knock": 6,
+     "sfx": "swingHeavy",
+     "desc": "Dash through the enemy in a crack of thunder."
+    },
+    "s1": {
+     "id": "lightning_s1",
+     "name": "Thunder Strike",
+     "type": "groundAoe",
+     "dmg": 2.2,
+     "cost": 18,
+     "cd": 5,
+     "radius": 4.5,
+     "delay": 0.5,
+     "range": 26,
+     "sfx": "thunder",
+     "desc": "Mark the ground and call a bolt from the sky."
+    },
+    "s2": {
+     "id": "lightning_s2",
+     "name": "Chain Lightning",
+     "type": "chain",
+     "dmg": 1.4,
+     "cost": 20,
+     "cd": 6,
+     "bounces": 5,
+     "range": 12,
+     "falloff": 0.82,
+     "sfx": "cast",
+     "desc": "Lightning arcs between up to five foes."
+    },
+    "s3": {
+     "id": "lightning_s3",
+     "name": "Lightning Dash",
+     "type": "dash",
+     "dmg": 1.3,
+     "cost": 14,
+     "cd": 4.5,
+     "distance": 14,
+     "radius": 2.6,
+     "iFrames": 0.45,
+     "sfx": "dodge",
+     "desc": "Become lightning and reappear far ahead, shocking everything crossed."
+    },
+    "ult": {
+     "id": "lightning_ult",
+     "name": "Judgment Storm",
+     "type": "field",
+     "dmg": 1.15,
+     "tick": 0.3,
+     "cost": 100,
+     "cd": 45,
+     "radius": 13,
+     "duration": 8,
+     "bolts": 3,
+     "sfx": "ultimate",
+     "desc": "The sky opens. Bolts fall continuously on every foe in range."
+    }
+   }
+  },
+  "water": {
+   "id": "water",
+   "name": "Water",
+   "color": "#39c9ff",
+   "color2": "#d6f6ff",
+   "icon": "🌊",
+   "desc": "The endless tide. Flowing strikes, surges and restoration.",
+   "passive": "Tidecalling: healing effects are 20% stronger.",
+   "comboWith": {
+    "ice": "Glacier",
+    "lightning": "Voltaic Tide",
+    "nature": "Tsunami",
+    "shadow": "Abyss"
+   },
+   "abilities": {
+    "basic": {
+     "id": "water_basic",
+     "name": "Tide Slash",
+     "type": "melee",
+     "dmg": 0.95,
+     "cost": 0,
+     "cd": 0,
+     "range": 2.6,
+     "arc": 1.8,
+     "windup": 0.09,
+     "dur": 0.19,
+     "recover": 0.14,
+     "stagger": 0.35,
+     "sfx": "swing",
+     "desc": "A flowing crescent of pressurised water."
+    },
+    "heavy": {
+     "id": "water_heavy",
+     "name": "Riptide",
+     "type": "meleeDash",
+     "dmg": 2,
+     "cost": 0,
+     "cd": 1.5,
+     "range": 3.2,
+     "arc": 2.1,
+     "dash": 4.5,
+     "windup": 0.22,
+     "dur": 0.3,
+     "recover": 0.3,
+     "stagger": 1.2,
+     "knock": 6,
+     "sfx": "swingHeavy",
+     "desc": "Surge forward like a breaking wave."
+    },
+    "s1": {
+     "id": "water_s1",
+     "name": "Water Dragon",
+     "type": "projectile",
+     "dmg": 1.9,
+     "cost": 20,
+     "cd": 6,
+     "speed": 24,
+     "radius": 3.2,
+     "pierce": true,
+     "homing": 3.4,
+     "count": 1,
+     "sfx": "cast",
+     "desc": "A coiling dragon of water seeks the nearest foe."
+    },
+    "s2": {
+     "id": "water_s2",
+     "name": "Tidal Wave",
+     "type": "field",
+     "dmg": 0.8,
+     "tick": 0.4,
+     "cost": 24,
+     "cd": 8,
+     "radius": 5,
+     "duration": 3.5,
+     "move": 14,
+     "push": 8,
+     "sfx": "cast",
+     "desc": "A wall of water surges forward, hurling enemies back."
+    },
+    "s3": {
+     "id": "water_s3",
+     "name": "Healing Rain",
+     "type": "heal",
+     "dmg": 0,
+     "heal": 34,
+     "tick": 1,
+     "cost": 30,
+     "cd": 12,
+     "radius": 8,
+     "duration": 6,
+     "sfx": "heal",
+     "desc": "Rain falls on you and allies, mending wounds over time."
+    },
+    "ult": {
+     "id": "water_ult",
+     "name": "Maelstrom",
+     "type": "field",
+     "dmg": 1.3,
+     "tick": 0.35,
+     "cost": 100,
+     "cd": 44,
+     "radius": 12,
+     "duration": 7,
+     "pull": 9,
+     "sfx": "ultimate",
+     "desc": "Tear the sea into a vortex that drags every foe to the centre."
+    }
+   }
+  },
+  "wind": {
+   "id": "wind",
+   "name": "Wind",
+   "color": "#c9ffe6",
+   "color2": "#ffffff",
+   "icon": "🌪️",
+   "desc": "Unseen blades. Unmatched speed and air control.",
+   "passive": "Tailwind: movement speed +8%, dodge costs less stamina.",
+   "comboWith": {
+    "fire": "Firestorm",
+    "ice": "Whiteout",
+    "lightning": "Tempest",
+    "nature": "Pollen Storm"
+   },
+   "abilities": {
+    "basic": {
+     "id": "wind_basic",
+     "name": "Gale Cut",
+     "type": "melee",
+     "dmg": 0.8,
+     "cost": 0,
+     "cd": 0,
+     "range": 2.7,
+     "arc": 2,
+     "windup": 0.07,
+     "dur": 0.14,
+     "recover": 0.1,
+     "stagger": 0.3,
+     "sfx": "swing",
+     "desc": "Three near-invisible slashes in one breath."
+    },
+    "heavy": {
+     "id": "wind_heavy",
+     "name": "Cyclone Kick",
+     "type": "melee",
+     "dmg": 1.9,
+     "cost": 0,
+     "cd": 1.3,
+     "range": 3,
+     "arc": 3,
+     "windup": 0.2,
+     "dur": 0.28,
+     "recover": 0.26,
+     "stagger": 1.1,
+     "knock": 8,
+     "sfx": "swingHeavy",
+     "desc": "A spinning kick that releases a shockwave."
+    },
+    "s1": {
+     "id": "wind_s1",
+     "name": "Air Blades",
+     "type": "spread",
+     "dmg": 1.15,
+     "cost": 12,
+     "cd": 3.2,
+     "count": 4,
+     "spread": 0.34,
+     "speed": 38,
+     "radius": 1.4,
+     "pierce": true,
+     "sfx": "cast",
+     "desc": "Fan of crescent blades scything forward."
+    },
+    "s2": {
+     "id": "wind_s2",
+     "name": "Tornado",
+     "type": "field",
+     "dmg": 0.6,
+     "tick": 0.3,
+     "cost": 20,
+     "cd": 7.5,
+     "radius": 5,
+     "duration": 5,
+     "move": 8,
+     "pull": 4.5,
+     "lift": 3,
+     "sfx": "cast",
+     "desc": "A travelling tornado that lifts foes off their feet."
+    },
+    "s3": {
+     "id": "wind_s3",
+     "name": "Aerial Step",
+     "type": "dash",
+     "dmg": 0.9,
+     "cost": 10,
+     "cd": 3.5,
+     "distance": 16,
+     "radius": 1.8,
+     "iFrames": 0.4,
+     "air": true,
+     "sfx": "dodge",
+     "desc": "Ride the wind — a long dash that can cross gaps."
+    },
+    "ult": {
+     "id": "wind_ult",
+     "name": "Tempest God",
+     "type": "transform",
+     "dmg": 3,
+     "cost": 100,
+     "cd": 40,
+     "duration": 11,
+     "radius": 6,
+     "speed": 1.9,
+     "atkMul": 1.6,
+     "sfx": "ultimate",
+     "desc": "Ascend into living wind — extreme speed and cutting aura."
+    }
+   }
+  },
+  "earth": {
+   "id": "earth",
+   "name": "Earth",
+   "color": "#d2a46a",
+   "color2": "#ffe6c4",
+   "icon": "🪨",
+   "desc": "Unbreakable stone. Pillars, quakes and living armour.",
+   "passive": "Bedrock: +15% defence while standing still.",
+   "comboWith": {
+    "fire": "Magma Rupture",
+    "nature": "Overgrowth",
+    "ice": "Permafrost",
+    "shadow": "Canyon"
+   },
+   "abilities": {
+    "basic": {
+     "id": "earth_basic",
+     "name": "Stone Fist",
+     "type": "melee",
+     "dmg": 1.1,
+     "cost": 0,
+     "cd": 0,
+     "range": 2.3,
+     "arc": 1.6,
+     "windup": 0.12,
+     "dur": 0.22,
+     "recover": 0.18,
+     "stagger": 0.6,
+     "sfx": "swing",
+     "desc": "A weighty haymaker of compacted rock."
+    },
+    "heavy": {
+     "id": "earth_heavy",
+     "name": "Fissure",
+     "type": "groundAoe",
+     "dmg": 2.2,
+     "cost": 0,
+     "cd": 2.2,
+     "radius": 2.4,
+     "delay": 0.35,
+     "range": 16,
+     "line": true,
+     "stagger": 1.4,
+     "sfx": "swingHeavy",
+     "desc": "A crack races outward and erupts beneath the foe."
+    },
+    "s1": {
+     "id": "earth_s1",
+     "name": "Rock Pillar",
+     "type": "groundAoe",
+     "dmg": 2,
+     "cost": 16,
+     "cd": 5.5,
+     "radius": 3.4,
+     "delay": 0.45,
+     "range": 20,
+     "launch": 9,
+     "sfx": "cast",
+     "desc": "A monolith bursts from the earth, launching foes."
+    },
+    "s2": {
+     "id": "earth_s2",
+     "name": "Stone Armour",
+     "type": "shield",
+     "dmg": 0,
+     "absorb": 120,
+     "cost": 22,
+     "cd": 12,
+     "duration": 8,
+     "reflect": 0.25,
+     "sfx": "cast",
+     "desc": "Encase yourself in living granite that absorbs damage."
+    },
+    "s3": {
+     "id": "earth_s3",
+     "name": "Earthquake",
+     "type": "aoe",
+     "dmg": 1.7,
+     "cost": 26,
+     "cd": 9,
+     "radius": 11,
+     "stagger": 1.6,
+     "knock": 6,
+     "sfx": "cast",
+     "desc": "The ground rejects everything standing on it."
+    },
+    "ult": {
+     "id": "earth_ult",
+     "name": "Mountain's Wrath",
+     "type": "meteor",
+     "dmg": 3.4,
+     "cost": 100,
+     "cd": 46,
+     "radius": 4.5,
+     "count": 7,
+     "delay": 0.4,
+     "spread": 12,
+     "launch": 7,
+     "sfx": "ultimate",
+     "desc": "Seven continent-shards rain down and shatter the battlefield."
+    }
+   }
+  },
+  "nature": {
+   "id": "nature",
+   "name": "Nature",
+   "color": "#7dff9b",
+   "color2": "#e5ffe9",
+   "icon": "🌿",
+   "desc": "Wild growth. Roots, thorns and relentless renewal.",
+   "passive": "Verdant: regenerate 1.5% HP every 5 seconds.",
+   "comboWith": {
+    "earth": "Overgrowth",
+    "water": "Tsunami",
+    "wind": "Pollen Storm",
+    "light": "Sanctuary"
+   },
+   "abilities": {
+    "basic": {
+     "id": "nature_basic",
+     "name": "Vine Whip",
+     "type": "melee",
+     "dmg": 0.9,
+     "cost": 0,
+     "cd": 0,
+     "range": 3.2,
+     "arc": 1.7,
+     "windup": 0.1,
+     "dur": 0.2,
+     "recover": 0.15,
+     "stagger": 0.4,
+     "sfx": "swing",
+     "desc": "A barbed vine lashes out from range."
+    },
+    "heavy": {
+     "id": "nature_heavy",
+     "name": "Thorn Slam",
+     "type": "melee",
+     "dmg": 2.05,
+     "cost": 0,
+     "cd": 1.7,
+     "range": 3,
+     "arc": 2.3,
+     "windup": 0.28,
+     "dur": 0.3,
+     "recover": 0.32,
+     "stagger": 1.4,
+     "knock": 5,
+     "dot": {
+      "dmg": 6,
+      "dur": 4
+     },
+     "sfx": "swingHeavy",
+     "desc": "Drive a fistful of thorns into the ground."
+    },
+    "s1": {
+     "id": "nature_s1",
+     "name": "Root Snare",
+     "type": "groundAoe",
+     "dmg": 1.1,
+     "cost": 16,
+     "cd": 6,
+     "radius": 5,
+     "delay": 0.4,
+     "range": 22,
+     "root": 2.4,
+     "sfx": "cast",
+     "desc": "Roots erupt and hold the enemy in place."
+    },
+    "s2": {
+     "id": "nature_s2",
+     "name": "Plant Monster",
+     "type": "summon",
+     "dmg": 1.4,
+     "cost": 26,
+     "cd": 14,
+     "duration": 14,
+     "count": 1,
+     "kind": "treant",
+     "hp": 120,
+     "sfx": "cast",
+     "desc": "Awaken a ferocious guardian from the soil."
+    },
+    "s3": {
+     "id": "nature_s3",
+     "name": "Healing Bloom",
+     "type": "heal",
+     "heal": 42,
+     "tick": 1,
+     "cost": 24,
+     "cd": 11,
+     "radius": 7,
+     "duration": 4,
+     "sfx": "heal",
+     "desc": "A flower opens at your feet and knits you whole."
+    },
+    "ult": {
+     "id": "nature_ult",
+     "name": "Ancient Forest",
+     "type": "field",
+     "dmg": 1.1,
+     "tick": 0.5,
+     "cost": 100,
+     "cd": 46,
+     "radius": 13,
+     "duration": 9,
+     "root": 1.2,
+     "heal": 3,
+     "sfx": "ultimate",
+     "desc": "A primordial grove erupts, rooting and reclaiming the land."
+    }
+   }
+  },
+  "shadow": {
+   "id": "shadow",
+   "name": "Shadow",
+   "color": "#b06cff",
+   "color2": "#f0dcff",
+   "icon": "🌑",
+   "desc": "The space between light. Clones, portals and the void.",
+   "passive": "Umbral: +12% damage when striking from behind.",
+   "comboWith": {
+    "ice": "Frost Void",
+    "water": "Abyss",
+    "light": "Eclipse",
+    "bloodmoon": "Nightshade"
+   },
+   "abilities": {
+    "basic": {
+     "id": "shadow_basic",
+     "name": "Dark Slash",
+     "type": "melee",
+     "dmg": 1,
+     "cost": 0,
+     "cd": 0,
+     "range": 2.5,
+     "arc": 1.8,
+     "windup": 0.09,
+     "dur": 0.18,
+     "recover": 0.13,
+     "stagger": 0.4,
+     "sfx": "swing",
+     "desc": "A cut that leaves no light behind it."
+    },
+    "heavy": {
+     "id": "shadow_heavy",
+     "name": "Void Cut",
+     "type": "meleeDash",
+     "dmg": 2.15,
+     "cost": 0,
+     "cd": 1.5,
+     "range": 3.6,
+     "arc": 2,
+     "dash": 5.5,
+     "windup": 0.2,
+     "dur": 0.26,
+     "recover": 0.3,
+     "stagger": 1.3,
+     "knock": 6,
+     "sfx": "swingHeavy",
+     "desc": "Step through shadow and emerge mid-swing."
+    },
+    "s1": {
+     "id": "shadow_s1",
+     "name": "Shadow Clone",
+     "type": "clone",
+     "dmg": 1.25,
+     "cost": 22,
+     "cd": 9,
+     "duration": 8,
+     "count": 2,
+     "hp": 60,
+     "sfx": "cast",
+     "desc": "Two copies of you fight alongside you."
+    },
+    "s2": {
+     "id": "shadow_s2",
+     "name": "Dark Portal",
+     "type": "blink",
+     "dmg": 1.5,
+     "cost": 16,
+     "cd": 6,
+     "distance": 18,
+     "radius": 3.2,
+     "sfx": "portal",
+     "desc": "Fold space — reappear behind your prey with a void burst."
+    },
+    "s3": {
+     "id": "shadow_s3",
+     "name": "Void Rip",
+     "type": "aoe",
+     "dmg": 2.3,
+     "cost": 24,
+     "cd": 8,
+     "radius": 8,
+     "sfx": "cast",
+     "desc": "Tear a hole in the world around you."
+    },
+    "ult": {
+     "id": "shadow_ult",
+     "name": "Shadow Monarch",
+     "type": "transform",
+     "dmg": 3.8,
+     "cost": 100,
+     "cd": 44,
+     "duration": 12,
+     "radius": 7,
+     "speed": 1.5,
+     "atkMul": 1.85,
+     "sfx": "ultimate",
+     "desc": "Rule the dark. Every strike is a domain expansion."
+    }
+   }
+  },
+  "light": {
+   "id": "light",
+   "name": "Light",
+   "color": "#fff4c2",
+   "color2": "#ffffff",
+   "icon": "✨",
+   "desc": "Judgement made visible. Shields, beams and divine fire.",
+   "passive": "Radiance: healing received +15%, XP +5%.",
+   "comboWith": {
+    "nature": "Sanctuary",
+    "shadow": "Eclipse",
+    "plasma": "Corona",
+    "cosmic": "Ascension"
+   },
+   "abilities": {
+    "basic": {
+     "id": "light_basic",
+     "name": "Holy Strike",
+     "type": "melee",
+     "dmg": 1.05,
+     "cost": 0,
+     "cd": 0,
+     "range": 2.6,
+     "arc": 1.8,
+     "windup": 0.1,
+     "dur": 0.2,
+     "recover": 0.16,
+     "stagger": 0.5,
+     "sfx": "swing",
+     "desc": "A radiant arc that sears the wicked."
+    },
+    "heavy": {
+     "id": "light_heavy",
+     "name": "Radiant Smash",
+     "type": "melee",
+     "dmg": 2.2,
+     "cost": 0,
+     "cd": 1.8,
+     "range": 3.1,
+     "arc": 2.3,
+     "windup": 0.3,
+     "dur": 0.3,
+     "recover": 0.34,
+     "stagger": 1.5,
+     "knock": 7,
+     "sfx": "swingHeavy",
+     "desc": "Bring down a pillar of daylight."
+    },
+    "s1": {
+     "id": "light_s1",
+     "name": "Holy Beam",
+     "type": "beam",
+     "dmg": 2,
+     "cost": 20,
+     "cd": 6,
+     "range": 40,
+     "radius": 1.6,
+     "charge": 0.45,
+     "sfx": "cast",
+     "desc": "A searing lance of light fires straight ahead."
+    },
+    "s2": {
+     "id": "light_s2",
+     "name": "Light Shield",
+     "type": "shield",
+     "dmg": 0,
+     "absorb": 140,
+     "cost": 20,
+     "cd": 11,
+     "duration": 7,
+     "reflect": 0.4,
+     "sfx": "cast",
+     "desc": "A dome of daylight absorbs harm and returns it."
+    },
+    "s3": {
+     "id": "light_s3",
+     "name": "Divine Explosion",
+     "type": "aoe",
+     "dmg": 2.5,
+     "cost": 26,
+     "cd": 9,
+     "radius": 10,
+     "sfx": "cast",
+     "desc": "Purity detonates outward in every direction."
+    },
+    "ult": {
+     "id": "light_ult",
+     "name": "Judgment",
+     "type": "beam",
+     "dmg": 4.6,
+     "cost": 100,
+     "cd": 45,
+     "range": 70,
+     "radius": 4.5,
+     "charge": 0.9,
+     "pierce": true,
+     "sfx": "ultimate",
+     "desc": "A column of judgement falls and sweeps the horizon."
+    }
+   }
+  },
+  "plasma": {
+   "id": "plasma",
+   "name": "Plasma",
+   "color": "#ff5cf0",
+   "color2": "#ffd9fb",
+   "icon": "💥",
+   "desc": "Ionised matter. Cannons, arcs and annihilation.",
+   "passive": "Superconductor: skill cooldowns -6%.",
+   "comboWith": {
+    "lightning": "Supernova",
+    "light": "Corona",
+    "fire": "Solar Flare",
+    "crystal": "Prism"
+   },
+   "abilities": {
+    "basic": {
+     "id": "plasma_basic",
+     "name": "Plasma Whip",
+     "type": "melee",
+     "dmg": 0.95,
+     "cost": 0,
+     "cd": 0,
+     "range": 3,
+     "arc": 1.9,
+     "windup": 0.09,
+     "dur": 0.18,
+     "recover": 0.13,
+     "stagger": 0.4,
+     "sfx": "swing",
+     "desc": "A lash of superheated ionised gas."
+    },
+    "heavy": {
+     "id": "plasma_heavy",
+     "name": "Energy Cannon",
+     "type": "charge",
+     "dmg": 3,
+     "cost": 0,
+     "cd": 2.6,
+     "range": 45,
+     "radius": 2.4,
+     "charge": 0.55,
+     "sfx": "swingHeavy",
+     "desc": "Charge and release a searing plasma lance."
+    },
+    "s1": {
+     "id": "plasma_s1",
+     "name": "Plasma Bolt",
+     "type": "projectile",
+     "dmg": 1.5,
+     "cost": 12,
+     "cd": 2.8,
+     "speed": 40,
+     "radius": 2.2,
+     "count": 2,
+     "spread": 0.12,
+     "sfx": "cast",
+     "desc": "Twin bolts of compressed plasma."
+    },
+    "s2": {
+     "id": "plasma_s2",
+     "name": "Plasma Explosion",
+     "type": "aoe",
+     "dmg": 2.4,
+     "cost": 24,
+     "cd": 8,
+     "radius": 9,
+     "sfx": "cast",
+     "desc": "Your aura destabilises into a spherical blast."
+    },
+    "s3": {
+     "id": "plasma_s3",
+     "name": "Overcharge",
+     "type": "buff",
+     "dmg": 0,
+     "cost": 18,
+     "cd": 13,
+     "duration": 8,
+     "atkMul": 1.5,
+     "speedMul": 1.2,
+     "sfx": "cast",
+     "desc": "Run hot: attack and speed surge, defence drops."
+    },
+    "ult": {
+     "id": "plasma_ult",
+     "name": "Stellar Ray",
+     "type": "beam",
+     "dmg": 4.4,
+     "cost": 100,
+     "cd": 44,
+     "range": 80,
+     "radius": 3.6,
+     "charge": 0.8,
+     "pierce": true,
+     "sweep": true,
+     "sfx": "ultimate",
+     "desc": "A stellar-scale beam that sweeps the entire battlefield."
+    }
+   }
+  },
+  "crystal": {
+   "id": "crystal",
+   "name": "Crystal",
+   "color": "#7ffff2",
+   "color2": "#ffffff",
+   "icon": "💎",
+   "desc": "Living mineral. Spears, prisms and mirrored wards.",
+   "passive": "Resonance: 20% chance to reflect 15% of blocked damage.",
+   "comboWith": {
+    "plasma": "Prism",
+    "earth": "Geode",
+    "ice": "Shatterpoint",
+    "light": "Aurora"
+   },
+   "abilities": {
+    "basic": {
+     "id": "crystal_basic",
+     "name": "Crystal Edge",
+     "type": "melee",
+     "dmg": 1,
+     "cost": 0,
+     "cd": 0,
+     "range": 2.5,
+     "arc": 1.7,
+     "windup": 0.1,
+     "dur": 0.2,
+     "recover": 0.16,
+     "stagger": 0.5,
+     "sfx": "swing",
+     "desc": "A shard of grown crystal used like a blade."
+    },
+    "heavy": {
+     "id": "crystal_heavy",
+     "name": "Shard Burst",
+     "type": "spread",
+     "dmg": 1.7,
+     "cost": 0,
+     "cd": 2,
+     "count": 7,
+     "spread": 0.8,
+     "speed": 32,
+     "radius": 1.3,
+     "pierce": true,
+     "sfx": "swingHeavy",
+     "desc": "Detonate your armour into a shotgun of shards."
+    },
+    "s1": {
+     "id": "crystal_s1",
+     "name": "Crystal Spikes",
+     "type": "groundAoe",
+     "dmg": 2.1,
+     "cost": 18,
+     "cd": 6,
+     "radius": 4.2,
+     "delay": 0.4,
+     "range": 22,
+     "launch": 7,
+     "sfx": "cast",
+     "desc": "A ridge of spikes erupts along the ground."
+    },
+    "s2": {
+     "id": "crystal_s2",
+     "name": "Reflective Barrier",
+     "type": "shield",
+     "dmg": 0,
+     "absorb": 110,
+     "cost": 20,
+     "cd": 11,
+     "duration": 7,
+     "reflect": 0.6,
+     "sfx": "cast",
+     "desc": "A faceted ward that bounces projectiles back."
+    },
+    "s3": {
+     "id": "crystal_s3",
+     "name": "Prism Beam",
+     "type": "beam",
+     "dmg": 2.2,
+     "cost": 22,
+     "cd": 7,
+     "range": 36,
+     "radius": 1.4,
+     "charge": 0.35,
+     "split": 3,
+     "sfx": "cast",
+     "desc": "A beam that refracts into three lances."
+    },
+    "ult": {
+     "id": "crystal_ult",
+     "name": "Crystal Cataclysm",
+     "type": "aoe",
+     "dmg": 4,
+     "cost": 100,
+     "cd": 45,
+     "radius": 15,
+     "launch": 10,
+     "sfx": "ultimate",
+     "desc": "The battlefield itself crystallises and detonates."
+    }
+   }
+  },
+  "gravity": {
+   "id": "gravity",
+   "name": "Gravity",
+   "color": "#a78bfa",
+   "color2": "#efe9ff",
+   "icon": "🌀",
+   "desc": "The weight of worlds. Wells, crush and weightlessness.",
+   "passive": "Mass: knockback taken -30%.",
+   "comboWith": {
+    "cosmic": "Event Horizon",
+    "shadow": "Singularity",
+    "earth": "Falling Star",
+    "plasma": "Collapse"
+   },
+   "abilities": {
+    "basic": {
+     "id": "gravity_basic",
+     "name": "Gravity Punch",
+     "type": "melee",
+     "dmg": 1.15,
+     "cost": 0,
+     "cd": 0,
+     "range": 2.6,
+     "arc": 1.6,
+     "windup": 0.13,
+     "dur": 0.23,
+     "recover": 0.19,
+     "stagger": 0.7,
+     "sfx": "swing",
+     "desc": "A blow that carries ten times its weight."
+    },
+    "heavy": {
+     "id": "gravity_heavy",
+     "name": "Crush",
+     "type": "aoe",
+     "dmg": 2.3,
+     "cost": 0,
+     "cd": 2.4,
+     "radius": 8,
+     "stagger": 1.6,
+     "sfx": "swingHeavy",
+     "desc": "Double the local gravity in an instant."
+    },
+    "s1": {
+     "id": "gravity_s1",
+     "name": "Gravity Field",
+     "type": "field",
+     "dmg": 0.7,
+     "tick": 0.5,
+     "cost": 22,
+     "cd": 9,
+     "radius": 9,
+     "duration": 6,
+     "pull": 7,
+     "slow": 0.35,
+     "sfx": "cast",
+     "desc": "A well that drags everything toward its centre."
+    },
+    "s2": {
+     "id": "gravity_s2",
+     "name": "Float",
+     "type": "pull",
+     "dmg": 1.2,
+     "cost": 16,
+     "cd": 6,
+     "radius": 12,
+     "lift": 7,
+     "duration": 2.6,
+     "sfx": "cast",
+     "desc": "Strip the ground from beneath every foe nearby."
+    },
+    "s3": {
+     "id": "gravity_s3",
+     "name": "Gravity Well",
+     "type": "groundAoe",
+     "dmg": 2.6,
+     "cost": 26,
+     "cd": 10,
+     "radius": 6,
+     "delay": 0.5,
+     "range": 26,
+     "pull": 12,
+     "sfx": "cast",
+     "desc": "Collapse space at range and implode anything caught."
+    },
+    "ult": {
+     "id": "gravity_ult",
+     "name": "Singularity",
+     "type": "field",
+     "dmg": 1.8,
+     "tick": 0.3,
+     "cost": 100,
+     "cd": 48,
+     "radius": 14,
+     "duration": 7,
+     "pull": 16,
+     "sfx": "ultimate",
+     "desc": "Create a black hole. Nothing escapes, nothing survives."
+    }
+   }
+  },
+  "bloodmoon": {
+   "id": "bloodmoon",
+   "name": "Blood Moon",
+   "color": "#ff3b6b",
+   "color2": "#ffd0da",
+   "icon": "🌕",
+   "desc": "Crimson omen. Curse, drain and sacrificial power.",
+   "passive": "Bloodletter: 8% of damage dealt returns as health.",
+   "comboWith": {
+    "shadow": "Nightshade",
+    "fire": "Crimson Pyre",
+    "light": "Heretic Sun",
+    "cosmic": "Red Shift"
+   },
+   "abilities": {
+    "basic": {
+     "id": "bloodmoon_basic",
+     "name": "Blood Slash",
+     "type": "melee",
+     "dmg": 1.05,
+     "cost": 0,
+     "cd": 0,
+     "range": 2.5,
+     "arc": 1.8,
+     "windup": 0.1,
+     "dur": 0.2,
+     "recover": 0.15,
+     "stagger": 0.5,
+     "sfx": "swing",
+     "desc": "A crescent of condensed blood."
+    },
+    "heavy": {
+     "id": "bloodmoon_heavy",
+     "name": "Crimson Rend",
+     "type": "meleeDash",
+     "dmg": 2.3,
+     "cost": 0,
+     "cd": 1.7,
+     "range": 3.5,
+     "arc": 2.2,
+     "dash": 5,
+     "windup": 0.24,
+     "dur": 0.3,
+     "recover": 0.32,
+     "stagger": 1.5,
+     "knock": 6,
+     "dot": {
+      "dmg": 9,
+      "dur": 5
+     },
+     "sfx": "swingHeavy",
+     "desc": "Tear open a wound that will not close."
+    },
+    "s1": {
+     "id": "bloodmoon_s1",
+     "name": "Curse Mark",
+     "type": "groundAoe",
+     "dmg": 0.9,
+     "cost": 16,
+     "cd": 6,
+     "radius": 7,
+     "delay": 0.4,
+     "range": 24,
+     "dot": {
+      "dmg": 12,
+      "dur": 6
+     },
+     "sfx": "cast",
+     "desc": "Brand the ground — cursed foes take rising damage."
+    },
+    "s2": {
+     "id": "bloodmoon_s2",
+     "name": "Blood Drain",
+     "type": "projectile",
+     "dmg": 1.7,
+     "heal": 60,
+     "cost": 20,
+     "cd": 7,
+     "speed": 28,
+     "radius": 1.8,
+     "homing": 4,
+     "sfx": "cast",
+     "desc": "A crimson tendril drinks from your victim and feeds you."
+    },
+    "s3": {
+     "id": "bloodmoon_s3",
+     "name": "Red Moon Pulse",
+     "type": "aoe",
+     "dmg": 2.4,
+     "cost": 24,
+     "cd": 9,
+     "radius": 11,
+     "sfx": "cast",
+     "desc": "The moon answers with a pulse of crimson."
+    },
+    "ult": {
+     "id": "bloodmoon_ult",
+     "name": "Blood Moon Eclipse",
+     "type": "transform",
+     "dmg": 3.7,
+     "cost": 100,
+     "cd": 46,
+     "duration": 12,
+     "radius": 9,
+     "speed": 1.4,
+     "atkMul": 1.8,
+     "healOnHit": 0.12,
+     "sfx": "ultimate",
+     "desc": "The sky turns red. Every wound you deal becomes a wound you heal."
+    }
+   }
+  },
+  "cosmic": {
+   "id": "cosmic",
+   "name": "Cosmic",
+   "color": "#9d7bff",
+   "color2": "#ffe9c7",
+   "icon": "🌌",
+   "desc": "Starfire from the void. Novae, orbits and extinction.",
+   "passive": "Stardust: ultimate charges 10% faster.",
+   "comboWith": {
+    "gravity": "Event Horizon",
+    "light": "Ascension",
+    "bloodmoon": "Red Shift",
+    "dragon": "World Serpent"
+   },
+   "abilities": {
+    "basic": {
+     "id": "cosmic_basic",
+     "name": "Star Edge",
+     "type": "melee",
+     "dmg": 1.1,
+     "cost": 0,
+     "cd": 0,
+     "range": 2.7,
+     "arc": 1.8,
+     "windup": 0.1,
+     "dur": 0.2,
+     "recover": 0.16,
+     "stagger": 0.5,
+     "sfx": "swing",
+     "desc": "A blade condensed from a dying star."
+    },
+    "heavy": {
+     "id": "cosmic_heavy",
+     "name": "Nebula Crash",
+     "type": "groundAoe",
+     "dmg": 2.5,
+     "cost": 0,
+     "cd": 2.4,
+     "radius": 6,
+     "delay": 0.45,
+     "range": 20,
+     "sfx": "swingHeavy",
+     "desc": "Drop a fragment of nebula on their position."
+    },
+    "s1": {
+     "id": "cosmic_s1",
+     "name": "Star Explosion",
+     "type": "aoe",
+     "dmg": 2.6,
+     "cost": 24,
+     "cd": 8.5,
+     "radius": 11,
+     "sfx": "cast",
+     "desc": "Ignite a pocket supernova around you."
+    },
+    "s2": {
+     "id": "cosmic_s2",
+     "name": "Cosmic Beam",
+     "type": "beam",
+     "dmg": 2.3,
+     "cost": 22,
+     "cd": 7,
+     "range": 50,
+     "radius": 1.8,
+     "charge": 0.4,
+     "pierce": true,
+     "sfx": "cast",
+     "desc": "A beam of pure background radiation."
+    },
+    "s3": {
+     "id": "cosmic_s3",
+     "name": "Orbit Shards",
+     "type": "turret",
+     "dmg": 1.4,
+     "cost": 20,
+     "cd": 10,
+     "duration": 8,
+     "count": 4,
+     "interval": 0.8,
+     "range": 26,
+     "sfx": "cast",
+     "desc": "Four stellar shards orbit you and fire on sight."
+    },
+    "ult": {
+     "id": "cosmic_ult",
+     "name": "Big Bang",
+     "type": "aoe",
+     "dmg": 5,
+     "cost": 100,
+     "cd": 50,
+     "radius": 20,
+     "sfx": "ultimate",
+     "desc": "Recreate the first moment. Everything within range is unmade."
+    }
+   }
+  },
+  "dragon": {
+   "id": "dragon",
+   "name": "Dragon",
+   "color": "#ff9a3c",
+   "color2": "#ffe0b8",
+   "icon": "🐉",
+   "desc": "The oldest blood. Claws, breath and godhood.",
+   "passive": "Wyrmhide: damage taken -8%, stagger immunity while transformed.",
+   "comboWith": {
+    "fire": "Eternal Flame",
+    "cosmic": "World Serpent",
+    "bloodmoon": "Ancient Hunger",
+    "earth": "Worldbreaker"
+   },
+   "abilities": {
+    "basic": {
+     "id": "dragon_basic",
+     "name": "Dragon Claw",
+     "type": "melee",
+     "dmg": 1.2,
+     "cost": 0,
+     "cd": 0,
+     "range": 2.9,
+     "arc": 2,
+     "windup": 0.12,
+     "dur": 0.22,
+     "recover": 0.17,
+     "stagger": 0.6,
+     "sfx": "swing",
+     "desc": "Rake with talons that split steel."
+    },
+    "heavy": {
+     "id": "dragon_heavy",
+     "name": "Tail Sweep",
+     "type": "melee",
+     "dmg": 2.4,
+     "cost": 0,
+     "cd": 1.9,
+     "range": 4.2,
+     "arc": 3,
+     "windup": 0.3,
+     "dur": 0.34,
+     "recover": 0.34,
+     "stagger": 1.7,
+     "knock": 10,
+     "sfx": "swingHeavy",
+     "desc": "A sweeping tail that clears an entire ring."
+    },
+    "s1": {
+     "id": "dragon_s1",
+     "name": "Dragon Breath",
+     "type": "beam",
+     "dmg": 2.4,
+     "cost": 24,
+     "cd": 7,
+     "range": 32,
+     "radius": 3.4,
+     "charge": 0.4,
+     "cone": true,
+     "sfx": "cast",
+     "desc": "A cone of annihilating wyrmfire."
+    },
+    "s2": {
+     "id": "dragon_s2",
+     "name": "Wyrm Transformation",
+     "type": "transform",
+     "dmg": 3.2,
+     "cost": 30,
+     "cd": 18,
+     "duration": 7,
+     "radius": 6,
+     "speed": 1.5,
+     "atkMul": 1.7,
+     "sfx": "cast",
+     "desc": "Take your true form for a short, devastating time."
+    },
+    "s3": {
+     "id": "dragon_s3",
+     "name": "Wing Gust",
+     "type": "field",
+     "dmg": 1,
+     "tick": 0.4,
+     "cost": 18,
+     "cd": 8,
+     "radius": 8,
+     "duration": 3,
+     "push": 14,
+     "lift": 5,
+     "sfx": "cast",
+     "desc": "One beat of the wings and the world is thrown back."
+    },
+    "ult": {
+     "id": "dragon_ult",
+     "name": "God Dragon Awakening",
+     "type": "transform",
+     "dmg": 4.6,
+     "cost": 100,
+     "cd": 52,
+     "duration": 14,
+     "radius": 10,
+     "speed": 1.7,
+     "atkMul": 2.1,
+     "sfx": "ultimate",
+     "desc": "Awaken the god-blood. The sky itself bows to your roar."
+    }
+   }
+  }
+ },
+ "reactions": {
+  "fire+ice": {
+   "name": "Steam Burst",
+   "elements": [
+    "fire",
+    "ice"
+   ]
+  },
+  "fire+wind": {
+   "name": "Firestorm",
+   "elements": [
+    "fire",
+    "wind"
+   ]
+  },
+  "fire+plasma": {
+   "name": "Solar Flare",
+   "elements": [
+    "fire",
+    "plasma"
+   ]
+  },
+  "ice+lightning": {
+   "name": "Stormcry",
+   "elements": [
+    "ice",
+    "lightning"
+   ]
+  },
+  "ice+water": {
+   "name": "Glacier",
+   "elements": [
+    "ice",
+    "water"
+   ]
+  },
+  "ice+wind": {
+   "name": "Whiteout",
+   "elements": [
+    "ice",
+    "wind"
+   ]
+  },
+  "ice+shadow": {
+   "name": "Frost Void",
+   "elements": [
+    "ice",
+    "shadow"
+   ]
+  },
+  "lightning+water": {
+   "name": "Voltaic Tide",
+   "elements": [
+    "lightning",
+    "water"
+   ]
+  },
+  "lightning+wind": {
+   "name": "Tempest",
+   "elements": [
+    "lightning",
+    "wind"
+   ]
+  },
+  "lightning+plasma": {
+   "name": "Supernova",
+   "elements": [
+    "lightning",
+    "plasma"
+   ]
+  },
+  "earth+fire": {
+   "name": "Magma Rupture",
+   "elements": [
+    "earth",
+    "fire"
+   ]
+  },
+  "earth+ice": {
+   "name": "Permafrost",
+   "elements": [
+    "earth",
+    "ice"
+   ]
+  },
+  "earth+nature": {
+   "name": "Overgrowth",
+   "elements": [
+    "earth",
+    "nature"
+   ]
+  },
+  "earth+shadow": {
+   "name": "Canyon",
+   "elements": [
+    "earth",
+    "shadow"
+   ]
+  },
+  "earth+gravity": {
+   "name": "Falling Star",
+   "elements": [
+    "earth",
+    "gravity"
+   ]
+  },
+  "nature+water": {
+   "name": "Tsunami",
+   "elements": [
+    "nature",
+    "water"
+   ]
+  },
+  "nature+wind": {
+   "name": "Pollen Storm",
+   "elements": [
+    "nature",
+    "wind"
+   ]
+  },
+  "shadow+water": {
+   "name": "Abyss",
+   "elements": [
+    "shadow",
+    "water"
+   ]
+  },
+  "light+nature": {
+   "name": "Sanctuary",
+   "elements": [
+    "light",
+    "nature"
+   ]
+  },
+  "light+shadow": {
+   "name": "Eclipse",
+   "elements": [
+    "light",
+    "shadow"
+   ]
+  },
+  "light+plasma": {
+   "name": "Corona",
+   "elements": [
+    "light",
+    "plasma"
+   ]
+  },
+  "crystal+ice": {
+   "name": "Shatterpoint",
+   "elements": [
+    "crystal",
+    "ice"
+   ]
+  },
+  "crystal+earth": {
+   "name": "Geode",
+   "elements": [
+    "crystal",
+    "earth"
+   ]
+  },
+  "crystal+light": {
+   "name": "Aurora",
+   "elements": [
+    "crystal",
+    "light"
+   ]
+  },
+  "crystal+plasma": {
+   "name": "Prism",
+   "elements": [
+    "crystal",
+    "plasma"
+   ]
+  },
+  "gravity+shadow": {
+   "name": "Singularity",
+   "elements": [
+    "gravity",
+    "shadow"
+   ]
+  },
+  "gravity+plasma": {
+   "name": "Collapse",
+   "elements": [
+    "gravity",
+    "plasma"
+   ]
+  },
+  "bloodmoon+fire": {
+   "name": "Crimson Pyre",
+   "elements": [
+    "bloodmoon",
+    "fire"
+   ]
+  },
+  "bloodmoon+shadow": {
+   "name": "Nightshade",
+   "elements": [
+    "bloodmoon",
+    "shadow"
+   ]
+  },
+  "bloodmoon+light": {
+   "name": "Heretic Sun",
+   "elements": [
+    "bloodmoon",
+    "light"
+   ]
+  },
+  "bloodmoon+cosmic": {
+   "name": "Red Shift",
+   "elements": [
+    "bloodmoon",
+    "cosmic"
+   ]
+  },
+  "bloodmoon+dragon": {
+   "name": "Ancient Hunger",
+   "elements": [
+    "bloodmoon",
+    "dragon"
+   ]
+  },
+  "cosmic+light": {
+   "name": "Ascension",
+   "elements": [
+    "cosmic",
+    "light"
+   ]
+  },
+  "cosmic+gravity": {
+   "name": "Event Horizon",
+   "elements": [
+    "cosmic",
+    "gravity"
+   ]
+  },
+  "cosmic+dragon": {
+   "name": "World Serpent",
+   "elements": [
+    "cosmic",
+    "dragon"
+   ]
+  },
+  "dragon+fire": {
+   "name": "Eternal Flame",
+   "elements": [
+    "dragon",
+    "fire"
+   ]
+  },
+  "dragon+earth": {
+   "name": "Worldbreaker",
+   "elements": [
+    "dragon",
+    "earth"
+   ]
+  }
+ },
+ "heroes": [
+  {
+   "id": "kael",
+   "name": "Kael",
+   "title": "Fire Dragon Warrior",
+   "glyph": "🐉",
+   "element": "fire",
+   "element2": "dragon",
+   "weapon": "greatsword",
+   "ranged": false,
+   "unlock": {
+    "level": 1
+   },
+   "role": "Balanced Bruiser",
+   "stats": {
+    "hp": 210,
+    "mp": 70,
+    "stamina": 100,
+    "atk": 17,
+    "def": 12,
+    "spd": 6.5,
+    "crit": 0.12,
+    "critDmg": 1.8,
+    "mpRegen": 4.5,
+    "stamRegen": 22,
+    "reach": 1
+   },
+   "growth": {
+    "hp": 26,
+    "atk": 2.4,
+    "def": 1.5,
+    "mp": 5
+   },
+   "build": {
+    "height": 1.03,
+    "bulk": 1.1,
+    "headScale": 1,
+    "skin": "#e6b088",
+    "hair": "spiky",
+    "hairColor": "#8e2113",
+    "primary": "#a52a1e",
+    "secondary": "#26150f",
+    "accent": "#ff7a2f",
+    "trim": "#f0c674",
+    "armor": "plate",
+    "shoulders": "pauldrons",
+    "cape": true,
+    "capeColor": "#7d1a12",
+    "horns": true,
+    "glow": "#ff7a2f",
+    "wings": false
+   },
+   "quote": "Fire answers to me. So does death.",
+   "voice": {
+    "aggro": "You picked the wrong flame to cross.",
+    "ult": "Burn with me — INFERNO DRAGON!",
+    "victory": "Still standing. Still burning.",
+    "low": "I can… keep going.",
+    "idle": "Another kingdom. Another god to break."
+   },
+   "lore": "Last scion of the Ashen Line, Kael carries a shard of the Ancient Fire Dragon in his chest. He seeks the eight seals not for glory, but to finish a war his ancestors started and lost.",
+   "skills": [
+    "fire_basic",
+    "fire_heavy",
+    "fire_s1",
+    "fire_s2",
+    "fire_s3",
+    "fire_ult"
+   ]
+  },
+  {
+   "id": "aether",
+   "name": "Aether",
+   "title": "Lightning Emperor",
+   "glyph": "⚡",
+   "element": "lightning",
+   "element2": "plasma",
+   "weapon": "spear",
+   "ranged": false,
+   "unlock": {
+    "level": 3
+   },
+   "role": "Speed Duelist",
+   "stats": {
+    "hp": 175,
+    "mp": 85,
+    "stamina": 110,
+    "atk": 15,
+    "def": 9,
+    "spd": 7.6,
+    "crit": 0.2,
+    "critDmg": 2,
+    "mpRegen": 6,
+    "stamRegen": 28,
+    "reach": 1.15
+   },
+   "growth": {
+    "hp": 20,
+    "atk": 2.6,
+    "def": 1.1,
+    "mp": 7
+   },
+   "build": {
+    "height": 1,
+    "bulk": 0.95,
+    "headScale": 0.98,
+    "skin": "#f0c9a4",
+    "hair": "crown",
+    "hairColor": "#f7e27a",
+    "primary": "#2b2f6b",
+    "secondary": "#0e1030",
+    "accent": "#ffe45c",
+    "trim": "#fff3b0",
+    "armor": "royal",
+    "shoulders": "pauldrons",
+    "cape": true,
+    "capeColor": "#1b1e52",
+    "horns": false,
+    "glow": "#ffe45c",
+    "wings": "energy"
+   },
+   "quote": "Speed is a language. I am fluent.",
+   "voice": {
+    "aggro": "You are already too slow.",
+    "ult": "KNEEL — JUDGMENT STORM!",
+    "victory": "Lightning does not miss twice.",
+    "low": "Faster… I need to be faster.",
+    "idle": "The sky is impatient today."
+   },
+   "lore": "Crowned emperor of the Thunderstorm Kingdom at nineteen, Aether rules from a throne that never stops moving. He has never once touched the ground in public.",
+   "skills": [
+    "lightning_basic",
+    "lightning_heavy",
+    "lightning_s1",
+    "lightning_s2",
+    "lightning_s3",
+    "lightning_ult"
+   ]
+  },
+  {
+   "id": "lyra",
+   "name": "Lyra",
+   "title": "Ice Queen",
+   "glyph": "❄️",
+   "element": "ice",
+   "element2": "water",
+   "weapon": "staff",
+   "ranged": true,
+   "unlock": {
+    "level": 5
+   },
+   "role": "Control Mage",
+   "stats": {
+    "hp": 158,
+    "mp": 115,
+    "stamina": 85,
+    "atk": 14,
+    "def": 8,
+    "spd": 6.1,
+    "crit": 0.1,
+    "critDmg": 1.7,
+    "mpRegen": 9,
+    "stamRegen": 18,
+    "reach": 1.2
+   },
+   "growth": {
+    "hp": 17,
+    "atk": 3,
+    "def": 1,
+    "mp": 10
+   },
+   "build": {
+    "height": 0.98,
+    "bulk": 0.86,
+    "headScale": 1.02,
+    "skin": "#f6dcd0",
+    "hair": "long",
+    "hairColor": "#dff5ff",
+    "primary": "#dff3ff",
+    "secondary": "#2f6f9e",
+    "accent": "#8fe3ff",
+    "trim": "#ffffff",
+    "armor": "royal",
+    "shoulders": "mantle",
+    "cape": true,
+    "capeColor": "#bfe9ff",
+    "horns": false,
+    "glow": "#8fe3ff",
+    "wings": false
+   },
+   "quote": "Winter remembers everything.",
+   "voice": {
+    "aggro": "The cold has been waiting for you.",
+    "ult": "ABSOLUTE ZERO. Not one degree remains.",
+    "victory": "Frozen. As promised.",
+    "low": "The ice is… cracking.",
+    "idle": "Snow always falls on the guilty."
+   },
+   "lore": "Lyra froze her own kingdom to preserve it, buying a thousand years against the Shadow Dimension. She has spent every one of those years regretting the order — and refusing to undo it.",
+   "skills": [
+    "ice_basic",
+    "ice_heavy",
+    "ice_s1",
+    "ice_s2",
+    "ice_s3",
+    "ice_ult"
+   ]
+  },
+  {
+   "id": "zephyr",
+   "name": "Zephyr",
+   "title": "Wind Assassin",
+   "glyph": "🌪️",
+   "element": "wind",
+   "element2": "shadow",
+   "weapon": "twinDaggers",
+   "ranged": false,
+   "unlock": {
+    "level": 4
+   },
+   "role": "Skirmisher",
+   "stats": {
+    "hp": 150,
+    "mp": 75,
+    "stamina": 130,
+    "atk": 16,
+    "def": 7,
+    "spd": 8.4,
+    "crit": 0.28,
+    "critDmg": 2.4,
+    "mpRegen": 5,
+    "stamRegen": 34,
+    "reach": 0.95
+   },
+   "growth": {
+    "hp": 16,
+    "atk": 2.9,
+    "def": 0.9,
+    "mp": 5
+   },
+   "build": {
+    "height": 0.96,
+    "bulk": 0.82,
+    "headScale": 0.98,
+    "skin": "#d9a679",
+    "hair": "wild",
+    "hairColor": "#6fd6c0",
+    "primary": "#20463f",
+    "secondary": "#0c1a18",
+    "accent": "#c9ffe6",
+    "trim": "#8fd8c4",
+    "armor": "leather",
+    "shoulders": "none",
+    "cape": false,
+    "capeColor": "#123",
+    "horns": false,
+    "glow": "#c9ffe6",
+    "wings": false
+   },
+   "quote": "You heard the wind. You never listened to it.",
+   "voice": {
+    "aggro": "Hold still — this will be quick.",
+    "ult": "Nowhere left to stand. TEMPEST GOD!",
+    "victory": "Gone before you blinked.",
+    "low": "Wind… running out…",
+    "idle": "The breeze is gossiping again."
+   },
+   "lore": "A myth among the guilds: Zephyr has never been photographed, never been paid, and never missed. He joined the hunt for the seals to settle a debt older than his name.",
+   "skills": [
+    "wind_basic",
+    "wind_heavy",
+    "wind_s1",
+    "wind_s2",
+    "wind_s3",
+    "wind_ult"
+   ]
+  },
+  {
+   "id": "terra",
+   "name": "Terra",
+   "title": "Earth Guardian",
+   "glyph": "🪨",
+   "element": "earth",
+   "element2": "nature",
+   "weapon": "hammer",
+   "ranged": false,
+   "unlock": {
+    "level": 6
+   },
+   "role": "Tank",
+   "stats": {
+    "hp": 275,
+    "mp": 60,
+    "stamina": 95,
+    "atk": 15,
+    "def": 20,
+    "spd": 5.4,
+    "crit": 0.08,
+    "critDmg": 1.7,
+    "mpRegen": 4,
+    "stamRegen": 20,
+    "reach": 1.05
+   },
+   "growth": {
+    "hp": 34,
+    "atk": 2.1,
+    "def": 2.6,
+    "mp": 4
+   },
+   "build": {
+    "height": 1.1,
+    "bulk": 1.3,
+    "headScale": 0.94,
+    "skin": "#b98154",
+    "hair": "bald",
+    "hairColor": "#3a2a1c",
+    "primary": "#6b4a2a",
+    "secondary": "#2c1d10",
+    "accent": "#d2a46a",
+    "trim": "#c9a06a",
+    "armor": "plate",
+    "shoulders": "pauldrons",
+    "cape": false,
+    "capeColor": "#3a2a1a",
+    "horns": false,
+    "glow": "#d2a46a",
+    "wings": false
+   },
+   "quote": "Everything eventually returns to me.",
+   "voice": {
+    "aggro": "Stand behind me. Or be part of the ground.",
+    "ult": "The mountain itself answers — MOUNTAIN'S WRATH!",
+    "victory": "Stone outlasts steel.",
+    "low": "The foundation… is shaking.",
+    "idle": "Mountains do not hurry."
+   },
+   "lore": "Terra is less a person than a place that learned to walk. She was carved by the Worldroot to guard the Kingdom of Nature, and she has never taken a step she did not need to.",
+   "skills": [
+    "earth_basic",
+    "earth_heavy",
+    "earth_s1",
+    "earth_s2",
+    "earth_s3",
+    "earth_ult"
+   ]
+  },
+  {
+   "id": "nyx",
+   "name": "Nyx",
+   "title": "Shadow Princess",
+   "glyph": "🌑",
+   "element": "shadow",
+   "element2": "bloodmoon",
+   "weapon": "scythe",
+   "ranged": false,
+   "unlock": {
+    "level": 7
+   },
+   "role": "Burst Assassin",
+   "stats": {
+    "hp": 162,
+    "mp": 95,
+    "stamina": 115,
+    "atk": 19,
+    "def": 8,
+    "spd": 7.4,
+    "crit": 0.24,
+    "critDmg": 2.3,
+    "mpRegen": 6.5,
+    "stamRegen": 30,
+    "reach": 1.1
+   },
+   "growth": {
+    "hp": 18,
+    "atk": 3.2,
+    "def": 1,
+    "mp": 7
+   },
+   "build": {
+    "height": 0.99,
+    "bulk": 0.88,
+    "headScale": 1,
+    "skin": "#e9d3ea",
+    "hair": "long",
+    "hairColor": "#3a2050",
+    "primary": "#2a1440",
+    "secondary": "#0d0618",
+    "accent": "#b06cff",
+    "trim": "#d9b8ff",
+    "armor": "dark",
+    "shoulders": "mantle",
+    "cape": true,
+    "capeColor": "#180a2c",
+    "horns": true,
+    "glow": "#b06cff",
+    "wings": false
+   },
+   "quote": "The dark is not empty. It is mine.",
+   "voice": {
+    "aggro": "Step into my court.",
+    "ult": "SHADOW MONARCH — kneel.",
+    "victory": "The shadow keeps what it takes.",
+    "low": "Light… too much light…",
+    "idle": "My father ruled a kingdom of nothing."
+   },
+   "lore": "Exiled from the Shadow Dimension for refusing to feed it, Nyx turned her inheritance into a weapon. She wants the seals destroyed — and she is the only one who knows why.",
+   "skills": [
+    "shadow_basic",
+    "shadow_heavy",
+    "shadow_s1",
+    "shadow_s2",
+    "shadow_s3",
+    "shadow_ult"
+   ]
+  },
+  {
+   "id": "solara",
+   "name": "Solara",
+   "title": "Goddess of Light",
+   "glyph": "✨",
+   "element": "light",
+   "element2": "cosmic",
+   "weapon": "orb",
+   "ranged": true,
+   "unlock": {
+    "level": 8
+   },
+   "role": "Support Mage",
+   "stats": {
+    "hp": 168,
+    "mp": 120,
+    "stamina": 90,
+    "atk": 13,
+    "def": 10,
+    "spd": 6.3,
+    "crit": 0.09,
+    "critDmg": 1.7,
+    "mpRegen": 10,
+    "stamRegen": 20,
+    "reach": 1.25
+   },
+   "growth": {
+    "hp": 19,
+    "atk": 2.8,
+    "def": 1.3,
+    "mp": 11
+   },
+   "build": {
+    "height": 1,
+    "bulk": 0.9,
+    "headScale": 1.02,
+    "skin": "#ffe4c4",
+    "hair": "bun",
+    "hairColor": "#fff0c0",
+    "primary": "#fff8e6",
+    "secondary": "#c9a44a",
+    "accent": "#fff4c2",
+    "trim": "#ffd97a",
+    "armor": "royal",
+    "shoulders": "mantle",
+    "cape": true,
+    "capeColor": "#ffefc9",
+    "horns": false,
+    "glow": "#fff4c2",
+    "wings": "feathered"
+   },
+   "quote": "I do not burn. I reveal.",
+   "voice": {
+    "aggro": "Stand in the light, and be judged.",
+    "ult": "JUDGMENT — descend!",
+    "victory": "Nothing hidden now.",
+    "low": "The light… flickering…",
+    "idle": "Dawn is a promise I keep."
+   },
+   "lore": "Solara descended from the Celestial Sky Kingdom nine centuries ago and has been worshipped, hunted and forgotten ever since. She is tired of all three, and still answers every prayer.",
+   "skills": [
+    "light_basic",
+    "light_heavy",
+    "light_s1",
+    "light_s2",
+    "light_s3",
+    "light_ult"
+   ]
+  },
+  {
+   "id": "aqua",
+   "name": "Aqua",
+   "title": "Ocean Mage",
+   "glyph": "🌊",
+   "element": "water",
+   "element2": "ice",
+   "weapon": "tome",
+   "ranged": true,
+   "unlock": {
+    "level": 5
+   },
+   "role": "Battlemage",
+   "stats": {
+    "hp": 172,
+    "mp": 108,
+    "stamina": 95,
+    "atk": 15,
+    "def": 9,
+    "spd": 6.6,
+    "crit": 0.11,
+    "critDmg": 1.8,
+    "mpRegen": 8.5,
+    "stamRegen": 22,
+    "reach": 1.18
+   },
+   "growth": {
+    "hp": 19,
+    "atk": 2.9,
+    "def": 1.2,
+    "mp": 9
+   },
+   "build": {
+    "height": 0.97,
+    "bulk": 0.9,
+    "headScale": 1,
+    "skin": "#cfe8e4",
+    "hair": "ponytail",
+    "hairColor": "#2fa8c9",
+    "primary": "#0e6f8f",
+    "secondary": "#063547",
+    "accent": "#39c9ff",
+    "trim": "#a8ecff",
+    "armor": "robe",
+    "shoulders": "none",
+    "cape": true,
+    "capeColor": "#0a5a78",
+    "horns": false,
+    "glow": "#39c9ff",
+    "wings": false
+   },
+   "quote": "The tide never asks permission.",
+   "voice": {
+    "aggro": "Come closer — the water wants you.",
+    "ult": "MAELSTROM! DROWN!",
+    "victory": "Washed away.",
+    "low": "Running dry…",
+    "idle": "The sea told me you would come."
+   },
+   "lore": "Aqua is the last Tidecaller able to speak to the Ocean Kingdom's sleeping leviathans. She has spent her life keeping them asleep — and knows exactly who is trying to wake them.",
+   "skills": [
+    "water_basic",
+    "water_heavy",
+    "water_s1",
+    "water_s2",
+    "water_s3",
+    "water_ult"
+   ]
+  },
+  {
+   "id": "sylva",
+   "name": "Sylva",
+   "title": "Nature Guardian",
+   "glyph": "🌿",
+   "element": "nature",
+   "element2": "earth",
+   "weapon": "spear",
+   "ranged": false,
+   "unlock": {
+    "level": 6
+   },
+   "role": "Sustained Fighter",
+   "stats": {
+    "hp": 198,
+    "mp": 90,
+    "stamina": 105,
+    "atk": 15,
+    "def": 13,
+    "spd": 6.7,
+    "crit": 0.13,
+    "critDmg": 1.8,
+    "mpRegen": 6.5,
+    "stamRegen": 26,
+    "reach": 1.2
+   },
+   "growth": {
+    "hp": 23,
+    "atk": 2.4,
+    "def": 1.6,
+    "mp": 7
+   },
+   "build": {
+    "height": 1,
+    "bulk": 0.98,
+    "headScale": 1,
+    "skin": "#c98f63",
+    "hair": "braids",
+    "hairColor": "#2f6b3a",
+    "primary": "#2f6b3a",
+    "secondary": "#14301c",
+    "accent": "#7dff9b",
+    "trim": "#c8e6a0",
+    "armor": "ranger",
+    "shoulders": "mantle",
+    "cape": true,
+    "capeColor": "#245a30",
+    "horns": false,
+    "glow": "#7dff9b",
+    "wings": false
+   },
+   "quote": "Everything green remembers how to fight.",
+   "voice": {
+    "aggro": "The roots have already chosen your grave.",
+    "ult": "ANCIENT FOREST — RISE!",
+    "victory": "The grove grows again.",
+    "low": "Wilting… just a little…",
+    "idle": "Spring is only ever one seed away."
+   },
+   "lore": "Sylva was grown, not born — a seed of the Worldroot given a face and a spear. She protects the Kingdom of Nature from a rot that has been creeping in from beneath the soil.",
+   "skills": [
+    "nature_basic",
+    "nature_heavy",
+    "nature_s1",
+    "nature_s2",
+    "nature_s3",
+    "nature_ult"
+   ]
+  },
+  {
+   "id": "draven",
+   "name": "Draven",
+   "title": "Blood Moon Knight",
+   "glyph": "🌕",
+   "element": "bloodmoon",
+   "element2": "shadow",
+   "weapon": "greatsword",
+   "ranged": false,
+   "unlock": {
+    "level": 9
+   },
+   "role": "Lifesteal Bruiser",
+   "stats": {
+    "hp": 230,
+    "mp": 78,
+    "stamina": 100,
+    "atk": 19,
+    "def": 14,
+    "spd": 6.2,
+    "crit": 0.15,
+    "critDmg": 2,
+    "mpRegen": 5,
+    "stamRegen": 22,
+    "reach": 1.08
+   },
+   "growth": {
+    "hp": 28,
+    "atk": 2.7,
+    "def": 1.7,
+    "mp": 5
+   },
+   "build": {
+    "height": 1.06,
+    "bulk": 1.16,
+    "headScale": 0.97,
+    "skin": "#c9b2a5",
+    "hair": "helm",
+    "hairColor": "#2b1218",
+    "primary": "#5c1024",
+    "secondary": "#1a0710",
+    "accent": "#ff3b6b",
+    "trim": "#c05a72",
+    "armor": "plate",
+    "shoulders": "spikes",
+    "cape": true,
+    "capeColor": "#3d0b1a",
+    "horns": true,
+    "glow": "#ff3b6b",
+    "wings": false
+   },
+   "quote": "Every wound I take, I return with interest.",
+   "voice": {
+    "aggro": "Bleed, and be remembered.",
+    "ult": "BLOOD MOON ECLIPSE — the sky is red!",
+    "victory": "Still thirsty.",
+    "low": "More… I need more…",
+    "idle": "The moon watches with my eyes."
+   },
+   "lore": "Draven served the Celestial Sky Kingdom until the day it executed his company for a battle they won. The Blood Moon answered his curse, and he has been collecting debts ever since.",
+   "skills": [
+    "bloodmoon_basic",
+    "bloodmoon_heavy",
+    "bloodmoon_s1",
+    "bloodmoon_s2",
+    "bloodmoon_s3",
+    "bloodmoon_ult"
+   ]
+  },
+  {
+   "id": "orion",
+   "name": "Orion",
+   "title": "Cosmic Warrior",
+   "glyph": "🌌",
+   "element": "cosmic",
+   "element2": "gravity",
+   "weapon": "rapier",
+   "ranged": false,
+   "unlock": {
+    "level": 12
+   },
+   "role": "Arcane Duelist",
+   "stats": {
+    "hp": 186,
+    "mp": 105,
+    "stamina": 110,
+    "atk": 18,
+    "def": 11,
+    "spd": 7,
+    "crit": 0.2,
+    "critDmg": 2.1,
+    "mpRegen": 7.5,
+    "stamRegen": 27,
+    "reach": 1.25
+   },
+   "growth": {
+    "hp": 21,
+    "atk": 3,
+    "def": 1.3,
+    "mp": 8
+   },
+   "build": {
+    "height": 1.02,
+    "bulk": 0.94,
+    "headScale": 0.99,
+    "skin": "#b9a7e0",
+    "hair": "crest",
+    "hairColor": "#1c1740",
+    "primary": "#1c1740",
+    "secondary": "#08061c",
+    "accent": "#9d7bff",
+    "trim": "#ffd9a0",
+    "armor": "crystal",
+    "shoulders": "pauldrons",
+    "cape": false,
+    "capeColor": "#120e33",
+    "horns": false,
+    "glow": "#9d7bff",
+    "wings": "energy"
+   },
+   "quote": "I have seen stars die. You are not a star.",
+   "voice": {
+    "aggro": "Your constellation ends here.",
+    "ult": "BIG BANG — the first moment, again!",
+    "victory": "Catalogued and concluded.",
+    "low": "Gravity… failing…",
+    "idle": "Orbits never lie."
+   },
+   "lore": "Orion was charted into existence by the Celestial Sky Kingdom's observatories — a weapon given a name and a sky. He wants a soul, and believes the seals contain one for him.",
+   "skills": [
+    "cosmic_basic",
+    "cosmic_heavy",
+    "cosmic_s1",
+    "cosmic_s2",
+    "cosmic_s3",
+    "cosmic_ult"
+   ]
+  },
+  {
+   "id": "ignis",
+   "name": "Ignis",
+   "title": "Ancient Dragon Lord",
+   "glyph": "🐲",
+   "element": "dragon",
+   "element2": "fire",
+   "weapon": "claws",
+   "ranged": false,
+   "unlock": {
+    "level": 15
+   },
+   "role": "Juggernaut",
+   "stats": {
+    "hp": 265,
+    "mp": 88,
+    "stamina": 95,
+    "atk": 21,
+    "def": 16,
+    "spd": 6.4,
+    "crit": 0.14,
+    "critDmg": 2,
+    "mpRegen": 6,
+    "stamRegen": 22,
+    "reach": 1.15
+   },
+   "growth": {
+    "hp": 32,
+    "atk": 3.1,
+    "def": 2,
+    "mp": 6
+   },
+   "build": {
+    "height": 1.14,
+    "bulk": 1.28,
+    "headScale": 1,
+    "skin": "#c14a2a",
+    "hair": "crest",
+    "hairColor": "#3a1206",
+    "primary": "#8c2f18",
+    "secondary": "#2e0f07",
+    "accent": "#ff9a3c",
+    "trim": "#f2c14e",
+    "armor": "scale",
+    "shoulders": "spikes",
+    "cape": false,
+    "capeColor": "#4a1a0c",
+    "horns": true,
+    "glow": "#ff9a3c",
+    "wings": "dragon"
+   },
+   "quote": "I was old when your gods were young.",
+   "voice": {
+    "aggro": "Little flame. Come and be extinguished.",
+    "ult": "GOD DRAGON AWAKENING — ROAR!",
+    "victory": "As it was written.",
+    "low": "Even dragons tire.",
+    "idle": "Ten thousand years of remembering."
+   },
+   "lore": "The last of the Ancient Dragon Kingdom's rulers, Ignis gave up his throne to guard the final seal himself. He is not protecting the world from the seals — he is protecting the seals from the world.",
+   "skills": [
+    "dragon_basic",
+    "dragon_heavy",
+    "dragon_s1",
+    "dragon_s2",
+    "dragon_s3",
+    "dragon_ult"
+   ]
+  }
+ ],
+ "defaultHero": "kael",
+ "enemies": {
+  "emberImp": {
+   "id": "emberImp",
+   "name": "Ember Imp",
+   "kingdom": "fire",
+   "tier": "common",
+   "element": "fire",
+   "stats": {
+    "hp": 60,
+    "dmg": 9,
+    "speed": 4.2,
+    "attackRange": 1.9,
+    "aggroRange": 16,
+    "xp": 22,
+    "gold": 6
+   },
+   "ai": "rusher",
+   "model": {
+    "scale": 0.85,
+    "body": "imp",
+    "color1": "#ff6a2b",
+    "color2": "#2b1008",
+    "glow": "#ffb054",
+    "horns": true,
+    "wings": false,
+    "tail": true,
+    "weapon": "claw"
+   },
+   "vfx": {
+    "tint": "#ff7a2f",
+    "projectile": "fire"
+   },
+   "loot": {
+    "materials": {
+     "fireEssence": 1
+    },
+    "chance": 0.35
+   },
+   "voice": {
+    "aggro": "screech",
+    "hit": "yelp",
+    "death": "wail"
+   },
+   "desc": "A fist-sized terror that hurls itself at anything warmer than the ash it was born in."
+  },
+  "ashenMauler": {
+   "id": "ashenMauler",
+   "name": "Ashen Mauler",
+   "kingdom": "fire",
+   "tier": "elite",
+   "element": "fire",
+   "stats": {
+    "hp": 235,
+    "dmg": 31,
+    "speed": 2.6,
+    "attackRange": 2.6,
+    "aggroRange": 18,
+    "xp": 95,
+    "gold": 34
+   },
+   "ai": "brute",
+   "model": {
+    "scale": 2.2,
+    "body": "golem",
+    "color1": "#a33a1f",
+    "color2": "#2a120a",
+    "glow": "#ffd08a",
+    "horns": true,
+    "wings": false,
+    "tail": false,
+    "weapon": "axe"
+   },
+   "vfx": {
+    "tint": "#ff8a3c",
+    "projectile": "fire"
+   },
+   "loot": {
+    "materials": {
+     "fireEssence": 2,
+     "crystalShard": 1
+    },
+    "chance": 0.55
+   },
+   "voice": {
+    "aggro": "bellow",
+    "hit": "grunt",
+    "death": "crumble"
+   },
+   "desc": "Slag and bone fused into a hunched executioner that swings a furnace door on a chain."
+  },
+  "emberveilOracle": {
+   "id": "emberveilOracle",
+   "name": "Emberveil Oracle",
+   "kingdom": "fire",
+   "tier": "elite",
+   "element": "plasma",
+   "stats": {
+    "hp": 132,
+    "dmg": 22,
+    "speed": 4.6,
+    "attackRange": 14,
+    "aggroRange": 26,
+    "xp": 80,
+    "gold": 28
+   },
+   "ai": "caster",
+   "model": {
+    "scale": 1.4,
+    "body": "priest",
+    "color1": "#e8a33d",
+    "color2": "#3a1c08",
+    "glow": "#fff0c2",
+    "horns": false,
+    "wings": false,
+    "tail": false,
+    "weapon": "staff"
+   },
+   "vfx": {
+    "tint": "#ffcf66",
+    "projectile": "plasma"
+   },
+   "loot": {
+    "materials": {
+     "fireEssence": 2,
+     "starFragment": 1
+    },
+    "chance": 0.5
+   },
+   "voice": {
+    "aggro": "chant",
+    "hit": "gasp",
+    "death": "fizzle"
+   },
+   "desc": "It reads the future in veins of molten glass and answers every question with a plasma bolt."
+  },
+  "moltenWarden": {
+   "id": "moltenWarden",
+   "name": "Molten Warden",
+   "kingdom": "fire",
+   "tier": "miniboss",
+   "element": "fire",
+   "stats": {
+    "hp": 430,
+    "dmg": 62,
+    "speed": 3,
+    "attackRange": 3,
+    "aggroRange": 22,
+    "xp": 300,
+    "gold": 90
+   },
+   "ai": "shielded",
+   "model": {
+    "scale": 4.6,
+    "body": "knight",
+    "color1": "#7b1e12",
+    "color2": "#160a07",
+    "glow": "#ff9a3c",
+    "horns": true,
+    "wings": false,
+    "tail": false,
+    "weapon": "mace"
+   },
+   "vfx": {
+    "tint": "#ff6b1a",
+    "projectile": "fire"
+   },
+   "loot": {
+    "materials": {
+     "fireEssence": 3,
+     "crystalShard": 2,
+     "shadowDust": 1
+    },
+    "chance": 0.85
+   },
+   "voice": {
+    "aggro": "roar",
+    "hit": "clang",
+    "death": "boom"
+   },
+   "desc": "The last knight of a buried foundry, its shield still glowing with the heat of its making."
+  },
+  "frostbiteWraith": {
+   "id": "frostbiteWraith",
+   "name": "Frostbite Wraith",
+   "kingdom": "ice",
+   "tier": "common",
+   "element": "ice",
+   "stats": {
+    "hp": 55,
+    "dmg": 11,
+    "speed": 5.6,
+    "attackRange": 2.2,
+    "aggroRange": 22,
+    "xp": 30,
+    "gold": 8
+   },
+   "ai": "flyer",
+   "model": {
+    "scale": 1.1,
+    "body": "wraith",
+    "color1": "#7fb9d6",
+    "color2": "#12242e",
+    "glow": "#cff4ff",
+    "horns": false,
+    "wings": true,
+    "tail": false,
+    "weapon": "claw"
+   },
+   "vfx": {
+    "tint": "#a8e6ff",
+    "projectile": "ice"
+   },
+   "loot": {
+    "materials": {
+     "frostShard": 1
+    },
+    "chance": 0.4
+   },
+   "voice": {
+    "aggro": "howl",
+    "hit": "hiss",
+    "death": "shatter"
+   },
+   "desc": "A drift of hungry cold with claws, it dive-bites travelers and leaves footprints that never melt."
+  },
+  "glacierspineYeti": {
+   "id": "glacierspineYeti",
+   "name": "Glacierspine Yeti",
+   "kingdom": "ice",
+   "tier": "elite",
+   "element": "ice",
+   "stats": {
+    "hp": 262,
+    "dmg": 34,
+    "speed": 2.8,
+    "attackRange": 2.8,
+    "aggroRange": 16,
+    "xp": 110,
+    "gold": 40
+   },
+   "ai": "brute",
+   "model": {
+    "scale": 2.6,
+    "body": "yeti",
+    "color1": "#9fb8cc",
+    "color2": "#22303c",
+    "glow": "#7fe0ff",
+    "horns": false,
+    "wings": false,
+    "tail": false,
+    "weapon": "fist"
+   },
+   "vfx": {
+    "tint": "#cfefff",
+    "projectile": "ice"
+   },
+   "loot": {
+    "materials": {
+     "frostShard": 2,
+     "vineFiber": 1
+    },
+    "chance": 0.6
+   },
+   "voice": {
+    "aggro": "bellow",
+    "hit": "grunt",
+    "death": "thud"
+   },
+   "desc": "Jagged ice grows along its spine, and it slams the ground hard enough to crack a glacier."
+  },
+  "rimeglassSentinel": {
+   "id": "rimeglassSentinel",
+   "name": "Rimeglass Sentinel",
+   "kingdom": "ice",
+   "tier": "common",
+   "element": "crystal",
+   "stats": {
+    "hp": 120,
+    "dmg": 14,
+    "speed": 3.2,
+    "attackRange": 2.4,
+    "aggroRange": 14,
+    "xp": 45,
+    "gold": 14
+   },
+   "ai": "shielded",
+   "model": {
+    "scale": 1.7,
+    "body": "golem",
+    "color1": "#7fe0d0",
+    "color2": "#17343a",
+    "glow": "#d8fffb",
+    "horns": false,
+    "wings": false,
+    "tail": false,
+    "weapon": "fist"
+   },
+   "vfx": {
+    "tint": "#8ff5e8",
+    "projectile": "crystal"
+   },
+   "loot": {
+    "materials": {
+     "crystalShard": 2,
+     "frostShard": 1
+    },
+    "chance": 0.45
+   },
+   "voice": {
+    "aggro": "chime",
+    "hit": "clink",
+    "death": "tinkle"
+   },
+   "desc": "A shard-built guard that turns to face every blow, its faceted arm catching arrows like sunlight."
+  },
+  "paleAuroraSorceress": {
+   "id": "paleAuroraSorceress",
+   "name": "Pale Aurora Sorceress",
+   "kingdom": "ice",
+   "tier": "common",
+   "element": "light",
+   "stats": {
+    "hp": 70,
+    "dmg": 18,
+    "speed": 4.4,
+    "attackRange": 22,
+    "aggroRange": 34,
+    "xp": 55,
+    "gold": 18
+   },
+   "ai": "sniper",
+   "model": {
+    "scale": 1.3,
+    "body": "mage",
+    "color1": "#cfd9ef",
+    "color2": "#1b2340",
+    "glow": "#ffffff",
+    "horns": false,
+    "wings": false,
+    "tail": false,
+    "weapon": "wand"
+   },
+   "vfx": {
+    "tint": "#e8f0ff",
+    "projectile": "light"
+   },
+   "loot": {
+    "materials": {
+     "frostShard": 2,
+     "starFragment": 1
+    },
+    "chance": 0.5
+   },
+   "voice": {
+    "aggro": "whisper",
+    "hit": "gasp",
+    "death": "sigh"
+   },
+   "desc": "She paints ribbons of light across the sky that condense into a single searing lance."
+  },
+  "stormcrownHarrier": {
+   "id": "stormcrownHarrier",
+   "name": "Stormcrown Harrier",
+   "kingdom": "thunder",
+   "tier": "common",
+   "element": "lightning",
+   "stats": {
+    "hp": 48,
+    "dmg": 13,
+    "speed": 6.8,
+    "attackRange": 12,
+    "aggroRange": 30,
+    "xp": 34,
+    "gold": 9
+   },
+   "ai": "flyer",
+   "model": {
+    "scale": 1,
+    "body": "bird",
+    "color1": "#f2c53d",
+    "color2": "#1d1a08",
+    "glow": "#fff3a0",
+    "horns": false,
+    "wings": true,
+    "tail": true,
+    "weapon": "claw"
+   },
+   "vfx": {
+    "tint": "#ffe96b",
+    "projectile": "lightning"
+   },
+   "loot": {
+    "materials": {
+     "stormCore": 1,
+     "vineFiber": 1
+    },
+    "chance": 0.4
+   },
+   "voice": {
+    "aggro": "shriek",
+    "hit": "chirp",
+    "death": "trill"
+   },
+   "desc": "It rides its own thunderhead, folding its wings to stoop as a bolt of yellow lightning."
+  },
+  "stormmaneWolf": {
+   "id": "stormmaneWolf",
+   "name": "Stormmane Wolf",
+   "kingdom": "thunder",
+   "tier": "elite",
+   "element": "lightning",
+   "stats": {
+    "hp": 190,
+    "dmg": 30,
+    "speed": 6.2,
+    "attackRange": 2.6,
+    "aggroRange": 24,
+    "xp": 100,
+    "gold": 36
+   },
+   "ai": "rusher",
+   "model": {
+    "scale": 1.9,
+    "body": "wolf",
+    "color1": "#4f7fd9",
+    "color2": "#101a33",
+    "glow": "#8fd8ff",
+    "horns": true,
+    "wings": false,
+    "tail": true,
+    "weapon": "bite"
+   },
+   "vfx": {
+    "tint": "#7fc4ff",
+    "projectile": "lightning"
+   },
+   "loot": {
+    "materials": {
+     "stormCore": 2,
+     "shadowDust": 1
+    },
+    "chance": 0.55
+   },
+   "voice": {
+    "aggro": "snarl",
+    "hit": "yip",
+    "death": "howl"
+   },
+   "desc": "Static crackles through its mane, and every bite it lands leaves the victim twitching on the ground."
+  },
+  "arcwispSkimmer": {
+   "id": "arcwispSkimmer",
+   "name": "Arcwisp Skimmer",
+   "kingdom": "thunder",
+   "tier": "common",
+   "element": "plasma",
+   "stats": {
+    "hp": 52,
+    "dmg": 12,
+    "speed": 5.4,
+    "attackRange": 11,
+    "aggroRange": 28,
+    "xp": 38,
+    "gold": 11
+   },
+   "ai": "ranged",
+   "model": {
+    "scale": 0.95,
+    "body": "spirit",
+    "color1": "#a86ee8",
+    "color2": "#1c1030",
+    "glow": "#e6b3ff",
+    "horns": false,
+    "wings": true,
+    "tail": false,
+    "weapon": "none"
+   },
+   "vfx": {
+    "tint": "#d3a6ff",
+    "projectile": "plasma"
+   },
+   "loot": {
+    "materials": {
+     "stormCore": 1,
+     "starFragment": 1
+    },
+    "chance": 0.4
+   },
+   "voice": {
+    "aggro": "buzz",
+    "hit": "zap",
+    "death": "pop"
+   },
+   "desc": "A drifting mote of raw charge that keeps its distance and spits globes of violet plasma."
+  },
+  "skyforgedJusticar": {
+   "id": "skyforgedJusticar",
+   "name": "Skyforged Justicar",
+   "kingdom": "thunder",
+   "tier": "miniboss",
+   "element": "lightning",
+   "stats": {
+    "hp": 460,
+    "dmg": 66,
+    "speed": 3.4,
+    "attackRange": 3,
+    "aggroRange": 20,
+    "xp": 320,
+    "gold": 95
+   },
+   "ai": "shielded",
+   "model": {
+    "scale": 4.2,
+    "body": "knight",
+    "color1": "#a9b4d6",
+    "color2": "#131a2e",
+    "glow": "#ffe27a",
+    "horns": false,
+    "wings": true,
+    "tail": false,
+    "weapon": "spear"
+   },
+   "vfx": {
+    "tint": "#ffe9a0",
+    "projectile": "lightning"
+   },
+   "loot": {
+    "materials": {
+     "stormCore": 3,
+     "crystalShard": 2,
+     "starFragment": 1
+    },
+    "chance": 0.9
+   },
+   "voice": {
+    "aggro": "boom",
+    "hit": "clang",
+    "death": "peal"
+   },
+   "desc": "A winged judge of the upper skies whose spear calls down the storm it stands beneath."
+  },
+  "brambleStalker": {
+   "id": "brambleStalker",
+   "name": "Bramble Stalker",
+   "kingdom": "nature",
+   "tier": "common",
+   "element": "nature",
+   "stats": {
+    "hp": 58,
+    "dmg": 10,
+    "speed": 5,
+    "attackRange": 2,
+    "aggroRange": 18,
+    "xp": 26,
+    "gold": 7
+   },
+   "ai": "rusher",
+   "model": {
+    "scale": 1.05,
+    "body": "plant",
+    "color1": "#4f9d3a",
+    "color2": "#17310f",
+    "glow": "#a8ff6a",
+    "horns": false,
+    "wings": false,
+    "tail": true,
+    "weapon": "claw"
+   },
+   "vfx": {
+    "tint": "#8dff5c",
+    "projectile": "nature"
+   },
+   "loot": {
+    "materials": {
+     "vineFiber": 1
+    },
+    "chance": 0.35
+   },
+   "voice": {
+    "aggro": "rustle",
+    "hit": "snap",
+    "death": "wither"
+   },
+   "desc": "A tangle of thorns that skitters on root-legs and sheds spores wherever it charges."
+  },
+  "mossbackGrizzly": {
+   "id": "mossbackGrizzly",
+   "name": "Mossback Grizzly",
+   "kingdom": "nature",
+   "tier": "elite",
+   "element": "earth",
+   "stats": {
+    "hp": 250,
+    "dmg": 33,
+    "speed": 2.7,
+    "attackRange": 2.8,
+    "aggroRange": 15,
+    "xp": 105,
+    "gold": 38
+   },
+   "ai": "brute",
+   "model": {
+    "scale": 2.4,
+    "body": "wolf",
+    "color1": "#6b7a2e",
+    "color2": "#202a10",
+    "glow": "#d3e86a",
+    "horns": true,
+    "wings": false,
+    "tail": true,
+    "weapon": "bite"
+   },
+   "vfx": {
+    "tint": "#b8d95a",
+    "projectile": "earth"
+   },
+   "loot": {
+    "materials": {
+     "vineFiber": 2,
+     "crystalShard": 1
+    },
+    "chance": 0.55
+   },
+   "voice": {
+    "aggro": "roar",
+    "hit": "grunt",
+    "death": "groan"
+   },
+   "desc": "Stone plates and living moss armor its back, and it charges like a landslide with teeth."
+  },
+  "sporebellWitch": {
+   "id": "sporebellWitch",
+   "name": "Sporebell Witch",
+   "kingdom": "nature",
+   "tier": "common",
+   "element": "nature",
+   "stats": {
+    "hp": 66,
+    "dmg": 16,
+    "speed": 4,
+    "attackRange": 13,
+    "aggroRange": 26,
+    "xp": 52,
+    "gold": 16
+   },
+   "ai": "caster",
+   "model": {
+    "scale": 1.25,
+    "body": "plant",
+    "color1": "#b06fd8",
+    "color2": "#2a1236",
+    "glow": "#f0c2ff",
+    "horns": false,
+    "wings": false,
+    "tail": false,
+    "weapon": "staff"
+   },
+   "vfx": {
+    "tint": "#d99aff",
+    "projectile": "nature"
+   },
+   "loot": {
+    "materials": {
+     "vineFiber": 2,
+     "shadowDust": 1
+    },
+    "chance": 0.45
+   },
+   "voice": {
+    "aggro": "giggle",
+    "hit": "cough",
+    "death": "puff"
+   },
+   "desc": "Her cap rings like a bell, and each note releases a cloud of sleepy violet spores."
+  },
+  "elderrootColossus": {
+   "id": "elderrootColossus",
+   "name": "Elderroot Colossus",
+   "kingdom": "nature",
+   "tier": "miniboss",
+   "element": "earth",
+   "stats": {
+    "hp": 500,
+    "dmg": 70,
+    "speed": 2.2,
+    "attackRange": 3,
+    "aggroRange": 18,
+    "xp": 380,
+    "gold": 105
+   },
+   "ai": "brute",
+   "model": {
+    "scale": 5.2,
+    "body": "treant",
+    "color1": "#7a4b22",
+    "color2": "#1d1206",
+    "glow": "#8fff5a",
+    "horns": false,
+    "wings": false,
+    "tail": false,
+    "weapon": "fist"
+   },
+   "vfx": {
+    "tint": "#9ee86a",
+    "projectile": "earth"
+   },
+   "loot": {
+    "materials": {
+     "vineFiber": 3,
+     "crystalShard": 2,
+     "fireEssence": 1
+    },
+    "chance": 0.85
+   },
+   "voice": {
+    "aggro": "creak",
+    "hit": "thump",
+    "death": "timber"
+   },
+   "desc": "A walking forest floor whose every step sinks into the earth and leaves sap bleeding from the stone."
+  },
+  "abyssalLantern": {
+   "id": "abyssalLantern",
+   "name": "Abyssal Lantern",
+   "kingdom": "ocean",
+   "tier": "common",
+   "element": "water",
+   "stats": {
+    "hp": 62,
+    "dmg": 14,
+    "speed": 4.4,
+    "attackRange": 12,
+    "aggroRange": 26,
+    "xp": 40,
+    "gold": 12
+   },
+   "ai": "caster",
+   "model": {
+    "scale": 1.1,
+    "body": "jelly",
+    "color1": "#2f7fa8",
+    "color2": "#08202e",
+    "glow": "#6ef0ff",
+    "horns": false,
+    "wings": false,
+    "tail": true,
+    "weapon": "none"
+   },
+   "vfx": {
+    "tint": "#63e8ff",
+    "projectile": "water"
+   },
+   "loot": {
+    "materials": {
+     "abyssPearl": 1,
+     "crystalShard": 1
+    },
+    "chance": 0.4
+   },
+   "voice": {
+    "aggro": "bloop",
+    "hit": "squelch",
+    "death": "drip"
+   },
+   "desc": "Its lure pulses in the dark, luring the curious close before it whips them with pressurized water."
+  },
+  "tidecrushBrute": {
+   "id": "tidecrushBrute",
+   "name": "Tidecrush Brute",
+   "kingdom": "ocean",
+   "tier": "elite",
+   "element": "water",
+   "stats": {
+    "hp": 265,
+    "dmg": 35,
+    "speed": 2.5,
+    "attackRange": 2.7,
+    "aggroRange": 15,
+    "xp": 110,
+    "gold": 40
+   },
+   "ai": "brute",
+   "model": {
+    "scale": 2.1,
+    "body": "crab",
+    "color1": "#c23b22",
+    "color2": "#2b0f0a",
+    "glow": "#ff9d5c",
+    "horns": false,
+    "wings": false,
+    "tail": false,
+    "weapon": "claw"
+   },
+   "vfx": {
+    "tint": "#ff8a5c",
+    "projectile": "water"
+   },
+   "loot": {
+    "materials": {
+     "abyssPearl": 2,
+     "crystalShard": 1
+    },
+    "chance": 0.6
+   },
+   "voice": {
+    "aggro": "click",
+    "hit": "clack",
+    "death": "crack"
+   },
+   "desc": "Its claws can shear a mast in half, and it waits in the surf until something worth crushing walks in."
+  },
+  "coralRipper": {
+   "id": "coralRipper",
+   "name": "Coral Ripper",
+   "kingdom": "ocean",
+   "tier": "common",
+   "element": "water",
+   "stats": {
+    "hp": 30,
+    "dmg": 7,
+    "speed": 7,
+    "attackRange": 1.8,
+    "aggroRange": 24,
+    "xp": 16,
+    "gold": 4
+   },
+   "ai": "swarm",
+   "model": {
+    "scale": 0.75,
+    "body": "shark",
+    "color1": "#e2597f",
+    "color2": "#33101c",
+    "glow": "#ffb3c9",
+    "horns": false,
+    "wings": false,
+    "tail": true,
+    "weapon": "bite"
+   },
+   "vfx": {
+    "tint": "#ff8fb0",
+    "projectile": "water"
+   },
+   "loot": {
+    "materials": {
+     "abyssPearl": 1
+    },
+    "chance": 0.25
+   },
+   "voice": {
+    "aggro": "gurgle",
+    "hit": "squeak",
+    "death": "blub"
+   },
+   "desc": "A palm-sized reef predator that travels in shrieking schools and nibbles heroes down to the bone."
+  },
+  "drownedCantor": {
+   "id": "drownedCantor",
+   "name": "Drowned Cantor",
+   "kingdom": "ocean",
+   "tier": "common",
+   "element": "gravity",
+   "stats": {
+    "hp": 74,
+    "dmg": 20,
+    "speed": 3.8,
+    "attackRange": 24,
+    "aggroRange": 36,
+    "xp": 58,
+    "gold": 20
+   },
+   "ai": "sniper",
+   "model": {
+    "scale": 1.35,
+    "body": "priest",
+    "color1": "#46558f",
+    "color2": "#0d1430",
+    "glow": "#9fd8ff",
+    "horns": false,
+    "wings": false,
+    "tail": false,
+    "weapon": "wand"
+   },
+   "vfx": {
+    "tint": "#7fa8ff",
+    "projectile": "gravity"
+   },
+   "loot": {
+    "materials": {
+     "abyssPearl": 2,
+     "shadowDust": 1
+    },
+    "chance": 0.5
+   },
+   "voice": {
+    "aggro": "hymn",
+    "hit": "gurgle",
+    "death": "gasp"
+   },
+   "desc": "His sunken hymn bends the water into a falling weight that pins prey to the seabed."
+  },
+  "umbralRavager": {
+   "id": "umbralRavager",
+   "name": "Umbral Ravager",
+   "kingdom": "shadow",
+   "tier": "common",
+   "element": "shadow",
+   "stats": {
+    "hp": 54,
+    "dmg": 12,
+    "speed": 5.8,
+    "attackRange": 2.1,
+    "aggroRange": 22,
+    "xp": 30,
+    "gold": 8
+   },
+   "ai": "rusher",
+   "model": {
+    "scale": 1.1,
+    "body": "demon",
+    "color1": "#53306e",
+    "color2": "#120a1a",
+    "glow": "#b06bff",
+    "horns": true,
+    "wings": false,
+    "tail": true,
+    "weapon": "claw"
+   },
+   "vfx": {
+    "tint": "#9b5cff",
+    "projectile": "shadow"
+   },
+   "loot": {
+    "materials": {
+     "shadowDust": 1
+    },
+    "chance": 0.35
+   },
+   "voice": {
+    "aggro": "snarl",
+    "hit": "hiss",
+    "death": "fade"
+   },
+   "desc": "It steps out of any shadow it pleases and is already swinging before you see it arrive."
+  },
+  "bloodmoonHuntress": {
+   "id": "bloodmoonHuntress",
+   "name": "Bloodmoon Huntress",
+   "kingdom": "shadow",
+   "tier": "elite",
+   "element": "bloodmoon",
+   "stats": {
+    "hp": 170,
+    "dmg": 30,
+    "speed": 5.2,
+    "attackRange": 16,
+    "aggroRange": 32,
+    "xp": 95,
+    "gold": 35
+   },
+   "ai": "ranged",
+   "model": {
+    "scale": 1.6,
+    "body": "phantom",
+    "color1": "#8e1533",
+    "color2": "#22060f",
+    "glow": "#ff5c7a",
+    "horns": false,
+    "wings": true,
+    "tail": false,
+    "weapon": "bow"
+   },
+   "vfx": {
+    "tint": "#ff4d6d",
+    "projectile": "bloodmoon"
+   },
+   "loot": {
+    "materials": {
+     "bloodStone": 2,
+     "shadowDust": 1
+    },
+    "chance": 0.6
+   },
+   "voice": {
+    "aggro": "howl",
+    "hit": "snarl",
+    "death": "wail"
+   },
+   "desc": "She only hunts under a red moon, and her arrows curve toward the heartbeat of whatever they strike."
+  },
+  "gravemarrowGhoul": {
+   "id": "gravemarrowGhoul",
+   "name": "Gravemarrow Ghoul",
+   "kingdom": "shadow",
+   "tier": "common",
+   "element": "shadow",
+   "stats": {
+    "hp": 34,
+    "dmg": 8,
+    "speed": 6.4,
+    "attackRange": 1.7,
+    "aggroRange": 24,
+    "xp": 18,
+    "gold": 5
+   },
+   "ai": "swarm",
+   "model": {
+    "scale": 0.9,
+    "body": "skeleton",
+    "color1": "#8a9464",
+    "color2": "#1c2013",
+    "glow": "#c8ff7a",
+    "horns": false,
+    "wings": false,
+    "tail": false,
+    "weapon": "claw"
+   },
+   "vfx": {
+    "tint": "#a8d97a",
+    "projectile": "shadow"
+   },
+   "loot": {
+    "materials": {
+     "shadowDust": 1,
+     "bloodStone": 1
+    },
+    "chance": 0.3
+   },
+   "voice": {
+    "aggro": "rattle",
+    "hit": "click",
+    "death": "clatter"
+   },
+   "desc": "Bones stitched with grave dirt, they pour out of barrows in packs and never stop climbing over each other."
+  },
+  "nocturneVeilweaver": {
+   "id": "nocturneVeilweaver",
+   "name": "Nocturne Veilweaver",
+   "kingdom": "shadow",
+   "tier": "miniboss",
+   "element": "shadow",
+   "stats": {
+    "hp": 440,
+    "dmg": 58,
+    "speed": 3.6,
+    "attackRange": 18,
+    "aggroRange": 30,
+    "xp": 340,
+    "gold": 100
+   },
+   "ai": "caster",
+   "model": {
+    "scale": 4,
+    "body": "mage",
+    "color1": "#2f2a55",
+    "color2": "#0a0916",
+    "glow": "#7a6bff",
+    "horns": true,
+    "wings": true,
+    "tail": false,
+    "weapon": "staff"
+   },
+   "vfx": {
+    "tint": "#8a7bff",
+    "projectile": "shadow"
+   },
+   "loot": {
+    "materials": {
+     "shadowDust": 3,
+     "bloodStone": 2,
+     "starFragment": 1
+    },
+    "chance": 0.9
+   },
+   "voice": {
+    "aggro": "chant",
+    "hit": "hiss",
+    "death": "dissolve"
+   },
+   "desc": "She weaves the dark between her fingers into doors, and sends screaming things through them."
+  },
+  "nimbusSylph": {
+   "id": "nimbusSylph",
+   "name": "Nimbus Sylph",
+   "kingdom": "sky",
+   "tier": "common",
+   "element": "wind",
+   "stats": {
+    "hp": 50,
+    "dmg": 13,
+    "speed": 6,
+    "attackRange": 10,
+    "aggroRange": 28,
+    "xp": 36,
+    "gold": 10
+   },
+   "ai": "caster",
+   "model": {
+    "scale": 1,
+    "body": "spirit",
+    "color1": "#9fdcf0",
+    "color2": "#123040",
+    "glow": "#ffffff",
+    "horns": false,
+    "wings": true,
+    "tail": false,
+    "weapon": "none"
+   },
+   "vfx": {
+    "tint": "#d6f6ff",
+    "projectile": "wind"
+   },
+   "loot": {
+    "materials": {
+     "starFragment": 1,
+     "vineFiber": 1
+    },
+    "chance": 0.4
+   },
+   "voice": {
+    "aggro": "gust",
+    "hit": "whistle",
+    "death": "breeze"
+   },
+   "desc": "A laughing pocket of weather that hurls compressed gales and refuses to hold still."
+  },
+  "aetherstormManta": {
+   "id": "aetherstormManta",
+   "name": "Aetherstorm Manta",
+   "kingdom": "sky",
+   "tier": "elite",
+   "element": "plasma",
+   "stats": {
+    "hp": 150,
+    "dmg": 26,
+    "speed": 6.6,
+    "attackRange": 9,
+    "aggroRange": 30,
+    "xp": 85,
+    "gold": 30
+   },
+   "ai": "flyer",
+   "model": {
+    "scale": 2,
+    "body": "ray",
+    "color1": "#5ec8e8",
+    "color2": "#0b2436",
+    "glow": "#c9f6ff",
+    "horns": false,
+    "wings": true,
+    "tail": true,
+    "weapon": "none"
+   },
+   "vfx": {
+    "tint": "#8fe6ff",
+    "projectile": "plasma"
+   },
+   "loot": {
+    "materials": {
+     "stormCore": 2,
+     "starFragment": 1
+    },
+    "chance": 0.55
+   },
+   "voice": {
+    "aggro": "hum",
+    "hit": "zap",
+    "death": "fizz"
+   },
+   "desc": "It glides on thermal winds and rolls over to drop crackling plasma blisters on the ground below."
+  },
+  "sunpiercerSentinel": {
+   "id": "sunpiercerSentinel",
+   "name": "Sunpiercer Sentinel",
+   "kingdom": "sky",
+   "tier": "elite",
+   "element": "light",
+   "stats": {
+    "hp": 120,
+    "dmg": 28,
+    "speed": 4,
+    "attackRange": 26,
+    "aggroRange": 38,
+    "xp": 75,
+    "gold": 26
+   },
+   "ai": "sniper",
+   "model": {
+    "scale": 1.8,
+    "body": "guardian",
+    "color1": "#e8d47a",
+    "color2": "#3a2f0d",
+    "glow": "#fffbe0",
+    "horns": false,
+    "wings": true,
+    "tail": false,
+    "weapon": "spear"
+   },
+   "vfx": {
+    "tint": "#fff2b0",
+    "projectile": "light"
+   },
+   "loot": {
+    "materials": {
+     "starFragment": 2,
+     "crystalShard": 1
+    },
+    "chance": 0.55
+   },
+   "voice": {
+    "aggro": "peal",
+    "hit": "ring",
+    "death": "fade"
+   },
+   "desc": "Perched on the highest cloud bank, it holds a charge for a long breath, then threads it through a keyhole at two miles."
+  },
+  "voidwingSeraph": {
+   "id": "voidwingSeraph",
+   "name": "Voidwing Seraph",
+   "kingdom": "sky",
+   "tier": "miniboss",
+   "element": "cosmic",
+   "stats": {
+    "hp": 430,
+    "dmg": 60,
+    "speed": 5.4,
+    "attackRange": 8.5,
+    "aggroRange": 34,
+    "xp": 350,
+    "gold": 100
+   },
+   "ai": "flyer",
+   "model": {
+    "scale": 4.4,
+    "body": "demon",
+    "color1": "#1b1f4d",
+    "color2": "#070714",
+    "glow": "#9b8bff",
+    "horns": true,
+    "wings": true,
+    "tail": false,
+    "weapon": "staff"
+   },
+   "vfx": {
+    "tint": "#a99bff",
+    "projectile": "cosmic"
+   },
+   "loot": {
+    "materials": {
+     "starFragment": 3,
+     "shadowDust": 2,
+     "crystalShard": 1
+    },
+    "chance": 0.9
+   },
+   "voice": {
+    "aggro": "chorus",
+    "hit": "wince",
+    "death": "collapse"
+   },
+   "desc": "Six wings of starless night beat in silence while it hurls slow, beautiful fragments of the void."
+  },
+  "ridgeclawDrake": {
+   "id": "ridgeclawDrake",
+   "name": "Ridgeclaw Drake",
+   "kingdom": "dragon",
+   "tier": "elite",
+   "element": "dragon",
+   "stats": {
+    "hp": 300,
+    "dmg": 45,
+    "speed": 5.6,
+    "attackRange": 2.8,
+    "aggroRange": 26,
+    "xp": 180,
+    "gold": 60
+   },
+   "ai": "rusher",
+   "model": {
+    "scale": 2.8,
+    "body": "drake",
+    "color1": "#b8451f",
+    "color2": "#2a0f08",
+    "glow": "#ffc46b",
+    "horns": true,
+    "wings": true,
+    "tail": true,
+    "weapon": "bite"
+   },
+   "vfx": {
+    "tint": "#ff9a4d",
+    "projectile": "dragon"
+   },
+   "loot": {
+    "materials": {
+     "dragonScale": 2,
+     "fireEssence": 1
+    },
+    "chance": 0.65
+   },
+   "voice": {
+    "aggro": "hiss",
+    "hit": "roar",
+    "death": "rattle"
+   },
+   "desc": "A ridge-backed hunter that sprints along cliff faces and snaps at anything that outpaces it."
+  },
+  "astralWyrmSovereign": {
+   "id": "astralWyrmSovereign",
+   "name": "Astral Wyrm Sovereign",
+   "kingdom": "dragon",
+   "tier": "miniboss",
+   "element": "dragon",
+   "stats": {
+    "hp": 550,
+    "dmg": 78,
+    "speed": 4,
+    "attackRange": 20,
+    "aggroRange": 38,
+    "xp": 520,
+    "gold": 118
+   },
+   "ai": "caster",
+   "model": {
+    "scale": 6,
+    "body": "serpent",
+    "color1": "#3b2f8f",
+    "color2": "#0d0a24",
+    "glow": "#7ef0ff",
+    "horns": true,
+    "wings": true,
+    "tail": true,
+    "weapon": "none"
+   },
+   "vfx": {
+    "tint": "#8fd8ff",
+    "projectile": "dragon"
+   },
+   "loot": {
+    "materials": {
+     "dragonScale": 3,
+     "starFragment": 2,
+     "abyssPearl": 1
+    },
+    "chance": 0.9
+   },
+   "voice": {
+    "aggro": "thunder",
+    "hit": "bellow",
+    "death": "extinguish"
+   },
+   "desc": "An ancient sky-serpent coiled around a dead star, exhaling fire that burns in colors no lamp can make."
+  }
+ },
+ "bosses": {
+  "ancientFireDragon": {
+   "id": "ancientFireDragon",
+   "name": "Vharos",
+   "title": "Ancient Fire Dragon",
+   "kingdom": "fire",
+   "element": "fire",
+   "weakness": "ice",
+   "resist": "fire",
+   "tier": "boss",
+   "stats": {
+    "hp": 2600,
+    "dmg": 26,
+    "speed": 5.4,
+    "attackRange": 6.5,
+    "aggroRange": 60,
+    "xp": 1400,
+    "gold": 700
+   },
+   "model": {
+    "scale": 5.6,
+    "body": "drake",
+    "color1": "#a8341b",
+    "color2": "#2b0f07",
+    "glow": "#ff7a2f",
+    "horns": true,
+    "wings": true,
+    "tail": true,
+    "weapon": "none"
+   },
+   "vfx": {
+    "tint": "#ff7a2f",
+    "projectile": "fire"
+   },
+   "loot": {
+    "materials": {
+     "fireEssence": 3,
+     "dragonScale": 2
+    },
+    "chance": 1
+   },
+   "intro": {
+    "title": "VHAROS",
+    "sub": "Ancient Fire Dragon · Keeper of the First Seal",
+    "duration": 3.4,
+    "camera": "orbit"
+   },
+   "desc": "The dragon who burned the first kingdom and has regretted it for ten thousand years. His flames now mostly keep the seal shut.",
+   "phases": [
+    {
+     "name": "Phase I",
+     "hpFrom": 1,
+     "hpTo": 0.66,
+     "atkMul": 1,
+     "speedMul": 1,
+     "moves": [
+      "sweep",
+      "breath",
+      "slam",
+      "volley"
+     ]
+    },
+    {
+     "name": "Phase II",
+     "hpFrom": 0.66,
+     "hpTo": 0.33,
+     "atkMul": 1.22,
+     "speedMul": 1.15,
+     "moves": [
+      "sweep",
+      "breath",
+      "charge",
+      "meteor",
+      "volley"
+     ],
+     "banner": "THE SKY IGNITES"
+    },
+    {
+     "name": "Phase III",
+     "hpFrom": 0.33,
+     "hpTo": 0,
+     "atkMul": 1.5,
+     "speedMul": 1.3,
+     "moves": [
+      "breath",
+      "laser",
+      "meteor",
+      "charge",
+      "slam"
+     ],
+     "banner": "Vharos Unbound",
+     "enraged": true
+    }
+   ],
+   "moves": {
+    "sweep": {
+     "type": "melee",
+     "dmg": 1.5,
+     "windup": 0.75,
+     "dur": 0.55,
+     "range": 8.5,
+     "arc": 2.5,
+     "cd": 4.5,
+     "knock": 12,
+     "tele": "arc"
+    },
+    "breath": {
+     "type": "beam",
+     "dmg": 1.15,
+     "tick": 0.3,
+     "windup": 0.9,
+     "dur": 2.4,
+     "range": 34,
+     "radius": 4.2,
+     "cd": 8,
+     "sweep": 0.7,
+     "tele": "cone"
+    },
+    "volley": {
+     "type": "volley",
+     "dmg": 1,
+     "windup": 0.6,
+     "dur": 0.4,
+     "count": 7,
+     "speed": 26,
+     "radius": 2.4,
+     "cd": 6,
+     "tele": "markers"
+    },
+    "slam": {
+     "type": "slam",
+     "dmg": 1.9,
+     "windup": 1,
+     "dur": 0.5,
+     "radius": 11,
+     "delay": 0.35,
+     "cd": 9,
+     "knock": 16,
+     "tele": "circle"
+    },
+    "charge": {
+     "type": "charge",
+     "dmg": 2.4,
+     "windup": 1.1,
+     "dur": 0.9,
+     "distance": 44,
+     "width": 5,
+     "cd": 10,
+     "knock": 20,
+     "tele": "line"
+    },
+    "meteor": {
+     "type": "meteor",
+     "dmg": 2,
+     "windup": 1.2,
+     "dur": 2.2,
+     "count": 7,
+     "radius": 4.5,
+     "delay": 0.6,
+     "cd": 12,
+     "tele": "markers"
+    },
+    "laser": {
+     "type": "laser",
+     "dmg": 1.6,
+     "tick": 0.25,
+     "windup": 1,
+     "dur": 4,
+     "range": 60,
+     "radius": 3.2,
+     "rotate": 1.5,
+     "cd": 14,
+     "tele": "line"
+    }
+   }
+  },
+  "frozenTitan": {
+   "id": "frozenTitan",
+   "name": "Ymira",
+   "title": "Frozen Titan",
+   "kingdom": "ice",
+   "element": "ice",
+   "weakness": "fire",
+   "resist": "ice",
+   "tier": "boss",
+   "stats": {
+    "hp": 3100,
+    "dmg": 30,
+    "speed": 3.9,
+    "attackRange": 7.5,
+    "aggroRange": 55,
+    "xp": 1600,
+    "gold": 800
+   },
+   "model": {
+    "scale": 6.4,
+    "body": "golem",
+    "color1": "#bfe9ff",
+    "color2": "#2c5f80",
+    "glow": "#8fe3ff",
+    "horns": false,
+    "wings": false,
+    "tail": false,
+    "weapon": "none"
+   },
+   "vfx": {
+    "tint": "#8fe3ff",
+    "projectile": "ice"
+   },
+   "loot": {
+    "materials": {
+     "frostShard": 3,
+     "crystalShard": 2
+    },
+    "chance": 1
+   },
+   "intro": {
+    "title": "YMIRA",
+    "sub": "Frozen Titan · She Who Buried A Kingdom",
+    "duration": 3.4,
+    "camera": "low"
+   },
+   "desc": "A titan who froze her own people to save them from the Shadow Dimension, then stood guard over the ice for four millennia without moving.",
+   "phases": [
+    {
+     "name": "Phase I",
+     "hpFrom": 1,
+     "hpTo": 0.6,
+     "atkMul": 1,
+     "speedMul": 1,
+     "moves": [
+      "sweep",
+      "slam",
+      "volley"
+     ]
+    },
+    {
+     "name": "Phase II",
+     "hpFrom": 0.6,
+     "hpTo": 0.28,
+     "atkMul": 1.25,
+     "speedMul": 1.2,
+     "moves": [
+      "sweep",
+      "slam",
+      "charge",
+      "zone",
+      "volley"
+     ],
+     "banner": "THE VEIL CRACKS"
+    },
+    {
+     "name": "Phase III",
+     "hpFrom": 0.28,
+     "hpTo": 0,
+     "atkMul": 1.55,
+     "speedMul": 1.35,
+     "moves": [
+      "slam",
+      "meteor",
+      "zone",
+      "charge",
+      "laser"
+     ],
+     "banner": "Absolute Zero",
+     "enraged": true
+    }
+   ],
+   "moves": {
+    "sweep": {
+     "type": "melee",
+     "dmg": 1.4,
+     "windup": 0.8,
+     "dur": 0.6,
+     "range": 9.5,
+     "arc": 2.6,
+     "cd": 4.8,
+     "knock": 14,
+     "tele": "arc"
+    },
+    "slam": {
+     "type": "slam",
+     "dmg": 2,
+     "windup": 1.1,
+     "dur": 0.6,
+     "radius": 13,
+     "delay": 0.4,
+     "cd": 8.5,
+     "knock": 18,
+     "freeze": 1.4,
+     "tele": "circle"
+    },
+    "volley": {
+     "type": "volley",
+     "dmg": 1,
+     "windup": 0.7,
+     "dur": 0.5,
+     "count": 9,
+     "speed": 30,
+     "radius": 2,
+     "cd": 6,
+     "tele": "markers"
+    },
+    "charge": {
+     "type": "charge",
+     "dmg": 2.2,
+     "windup": 1.2,
+     "dur": 1,
+     "distance": 36,
+     "width": 6,
+     "cd": 11,
+     "knock": 22,
+     "tele": "line"
+    },
+    "zone": {
+     "type": "zone",
+     "dmg": 1.1,
+     "tick": 0.5,
+     "windup": 0.9,
+     "dur": 6,
+     "radius": 8,
+     "cd": 12,
+     "slow": 0.5,
+     "tele": "circle"
+    },
+    "meteor": {
+     "type": "meteor",
+     "dmg": 1.9,
+     "windup": 1,
+     "dur": 2.4,
+     "count": 9,
+     "radius": 4,
+     "delay": 0.5,
+     "cd": 13,
+     "freeze": 1,
+     "tele": "markers"
+    },
+    "laser": {
+     "type": "laser",
+     "dmg": 1.4,
+     "tick": 0.3,
+     "windup": 1.1,
+     "dur": 3.6,
+     "range": 55,
+     "radius": 2.8,
+     "rotate": 1.2,
+     "cd": 15,
+     "tele": "line"
+    }
+   }
+  },
+  "thunderGod": {
+   "id": "thunderGod",
+   "name": "Raijin Voss",
+   "title": "Thunder God",
+   "kingdom": "thunder",
+   "element": "lightning",
+   "weakness": "earth",
+   "resist": "lightning",
+   "tier": "boss",
+   "stats": {
+    "hp": 2400,
+    "dmg": 24,
+    "speed": 7.2,
+    "attackRange": 5.5,
+    "aggroRange": 70,
+    "xp": 1700,
+    "gold": 850
+   },
+   "model": {
+    "scale": 4.4,
+    "body": "knight",
+    "color1": "#3a3f7a",
+    "color2": "#12142e",
+    "glow": "#ffe45c",
+    "horns": true,
+    "wings": false,
+    "tail": false,
+    "weapon": "spear"
+   },
+   "vfx": {
+    "tint": "#ffe45c",
+    "projectile": "lightning"
+   },
+   "loot": {
+    "materials": {
+     "stormCore": 3,
+     "starFragment": 1
+    },
+    "chance": 1
+   },
+   "intro": {
+    "title": "RAIJIN VOSS",
+    "sub": "Thunder God · He Who Splits The Sky",
+    "duration": 3.2,
+    "camera": "fastOrbit"
+   },
+   "desc": "A god who was defeated once and has spent every century since turning his humiliation into speed. He never uses the same attack twice in a row.",
+   "phases": [
+    {
+     "name": "Phase I",
+     "hpFrom": 1,
+     "hpTo": 0.62,
+     "atkMul": 1,
+     "speedMul": 1,
+     "moves": [
+      "sweep",
+      "charge",
+      "volley"
+     ]
+    },
+    {
+     "name": "Phase II",
+     "hpFrom": 0.62,
+     "hpTo": 0.3,
+     "atkMul": 1.3,
+     "speedMul": 1.3,
+     "moves": [
+      "charge",
+      "laser",
+      "slam",
+      "volley"
+     ],
+     "banner": "THE STORM ANSWERS"
+    },
+    {
+     "name": "Phase III",
+     "hpFrom": 0.3,
+     "hpTo": 0,
+     "atkMul": 1.6,
+     "speedMul": 1.55,
+     "moves": [
+      "laser",
+      "meteor",
+      "charge",
+      "clone",
+      "sweep"
+     ],
+     "banner": "Divine Judgment",
+     "enraged": true
+    }
+   ],
+   "moves": {
+    "sweep": {
+     "type": "melee",
+     "dmg": 1.35,
+     "windup": 0.45,
+     "dur": 0.4,
+     "range": 7,
+     "arc": 2.4,
+     "cd": 3.2,
+     "knock": 10,
+     "tele": "arc"
+    },
+    "charge": {
+     "type": "charge",
+     "dmg": 2.3,
+     "windup": 0.7,
+     "dur": 0.7,
+     "distance": 52,
+     "width": 4.5,
+     "cd": 7,
+     "knock": 18,
+     "tele": "line"
+    },
+    "volley": {
+     "type": "volley",
+     "dmg": 1.05,
+     "windup": 0.5,
+     "dur": 0.35,
+     "count": 5,
+     "speed": 52,
+     "radius": 1.6,
+     "cd": 4.5,
+     "tele": "markers"
+    },
+    "slam": {
+     "type": "slam",
+     "dmg": 1.8,
+     "windup": 0.7,
+     "dur": 0.45,
+     "radius": 12,
+     "delay": 0.25,
+     "cd": 8,
+     "knock": 14,
+     "tele": "circle"
+    },
+    "laser": {
+     "type": "laser",
+     "dmg": 1.5,
+     "tick": 0.22,
+     "windup": 0.8,
+     "dur": 3,
+     "range": 65,
+     "radius": 2.4,
+     "rotate": 2.4,
+     "cd": 11,
+     "tele": "line"
+    },
+    "meteor": {
+     "type": "meteor",
+     "dmg": 1.8,
+     "windup": 0.8,
+     "dur": 2,
+     "count": 8,
+     "radius": 3.6,
+     "delay": 0.4,
+     "cd": 12,
+     "tele": "markers"
+    },
+    "clone": {
+     "type": "clone",
+     "dmg": 1,
+     "windup": 0.9,
+     "dur": 0.5,
+     "count": 2,
+     "cd": 14,
+     "tele": "none"
+    }
+   }
+  },
+  "shadowDemonKing": {
+   "id": "shadowDemonKing",
+   "name": "Malachar",
+   "title": "Shadow Demon King",
+   "kingdom": "shadow",
+   "element": "shadow",
+   "weakness": "light",
+   "resist": "shadow",
+   "tier": "boss",
+   "stats": {
+    "hp": 2900,
+    "dmg": 28,
+    "speed": 6.4,
+    "attackRange": 6,
+    "aggroRange": 60,
+    "xp": 1900,
+    "gold": 950
+   },
+   "model": {
+    "scale": 5,
+    "body": "demon",
+    "color1": "#2b1145",
+    "color2": "#0b0416",
+    "glow": "#b06cff",
+    "horns": true,
+    "wings": true,
+    "tail": true,
+    "weapon": "scythe"
+   },
+   "vfx": {
+    "tint": "#b06cff",
+    "projectile": "shadow"
+   },
+   "loot": {
+    "materials": {
+     "shadowDust": 3,
+     "voidShard": 2
+    },
+    "chance": 1
+   },
+   "intro": {
+    "title": "MALACHAR",
+    "sub": "Shadow Demon King · He Who Ate A Kingdom",
+    "duration": 3.6,
+    "camera": "creep"
+   },
+   "desc": "Malachar did not conquer the Shadow Dimension — he consumed it. Every shadow in the world is a piece of him, and he wants the rest back.",
+   "phases": [
+    {
+     "name": "Phase I",
+     "hpFrom": 1,
+     "hpTo": 0.64,
+     "atkMul": 1,
+     "speedMul": 1,
+     "moves": [
+      "sweep",
+      "volley",
+      "zone"
+     ]
+    },
+    {
+     "name": "Phase II",
+     "hpFrom": 0.64,
+     "hpTo": 0.32,
+     "atkMul": 1.28,
+     "speedMul": 1.2,
+     "moves": [
+      "clone",
+      "sweep",
+      "charge",
+      "zone",
+      "volley"
+     ],
+     "banner": "THE DARK REMEMBERS"
+    },
+    {
+     "name": "Phase III",
+     "hpFrom": 0.32,
+     "hpTo": 0,
+     "atkMul": 1.6,
+     "speedMul": 1.4,
+     "moves": [
+      "clone",
+      "laser",
+      "meteor",
+      "slam",
+      "charge"
+     ],
+     "banner": "Night Unending",
+     "enraged": true
+    }
+   ],
+   "moves": {
+    "sweep": {
+     "type": "melee",
+     "dmg": 1.5,
+     "windup": 0.55,
+     "dur": 0.45,
+     "range": 8,
+     "arc": 2.5,
+     "cd": 3.8,
+     "knock": 12,
+     "tele": "arc"
+    },
+    "volley": {
+     "type": "volley",
+     "dmg": 1.1,
+     "windup": 0.6,
+     "dur": 0.4,
+     "count": 6,
+     "speed": 34,
+     "radius": 2.2,
+     "cd": 5.5,
+     "homing": 1.2,
+     "tele": "markers"
+    },
+    "zone": {
+     "type": "zone",
+     "dmg": 1.2,
+     "tick": 0.45,
+     "windup": 0.8,
+     "dur": 7,
+     "radius": 9,
+     "cd": 11,
+     "pull": 4,
+     "tele": "circle"
+    },
+    "charge": {
+     "type": "charge",
+     "dmg": 2.3,
+     "windup": 0.8,
+     "dur": 0.75,
+     "distance": 40,
+     "width": 5,
+     "cd": 9,
+     "knock": 16,
+     "tele": "line"
+    },
+    "clone": {
+     "type": "clone",
+     "dmg": 1.1,
+     "windup": 1,
+     "dur": 0.5,
+     "count": 3,
+     "cd": 13,
+     "tele": "none"
+    },
+    "slam": {
+     "type": "slam",
+     "dmg": 2,
+     "windup": 0.9,
+     "dur": 0.5,
+     "radius": 14,
+     "delay": 0.35,
+     "cd": 10,
+     "knock": 18,
+     "tele": "circle"
+    },
+    "laser": {
+     "type": "laser",
+     "dmg": 1.55,
+     "tick": 0.26,
+     "windup": 0.9,
+     "dur": 3.8,
+     "range": 58,
+     "radius": 3,
+     "rotate": 1.8,
+     "cd": 13,
+     "tele": "line"
+    },
+    "meteor": {
+     "type": "meteor",
+     "dmg": 1.9,
+     "windup": 1,
+     "dur": 2.2,
+     "count": 7,
+     "radius": 4.2,
+     "delay": 0.5,
+     "cd": 12,
+     "tele": "markers"
+    }
+   }
+  },
+  "crystalColossus": {
+   "id": "crystalColossus",
+   "name": "Praxil",
+   "title": "Crystal Colossus",
+   "kingdom": "ice",
+   "element": "crystal",
+   "weakness": "gravity",
+   "resist": "crystal",
+   "tier": "boss",
+   "stats": {
+    "hp": 3400,
+    "dmg": 32,
+    "speed": 3.4,
+    "attackRange": 8,
+    "aggroRange": 50,
+    "xp": 1800,
+    "gold": 900
+   },
+   "model": {
+    "scale": 6.8,
+    "body": "golem",
+    "color1": "#7ffff2",
+    "color2": "#123f42",
+    "glow": "#d9fffb",
+    "horns": false,
+    "wings": false,
+    "tail": false,
+    "weapon": "none"
+   },
+   "vfx": {
+    "tint": "#7ffff2",
+    "projectile": "crystal"
+   },
+   "loot": {
+    "materials": {
+     "crystalShard": 4,
+     "starFragment": 1
+    },
+    "chance": 1
+   },
+   "intro": {
+    "title": "PRAXIL",
+    "sub": "Crystal Colossus · The Living Prism",
+    "duration": 3.2,
+    "camera": "low"
+   },
+   "desc": "A mountain that learned to walk and to refract. Every blow it takes is split into seven smaller blows a moment later.",
+   "phases": [
+    {
+     "name": "Phase I",
+     "hpFrom": 1,
+     "hpTo": 0.6,
+     "atkMul": 1,
+     "speedMul": 1,
+     "moves": [
+      "sweep",
+      "slam",
+      "volley"
+     ]
+    },
+    {
+     "name": "Phase II",
+     "hpFrom": 0.6,
+     "hpTo": 0.28,
+     "atkMul": 1.25,
+     "speedMul": 1.15,
+     "moves": [
+      "sweep",
+      "zone",
+      "volley",
+      "charge"
+     ],
+     "banner": "Refraction"
+    },
+    {
+     "name": "Phase III",
+     "hpFrom": 0.28,
+     "hpTo": 0,
+     "atkMul": 1.55,
+     "speedMul": 1.3,
+     "moves": [
+      "laser",
+      "meteor",
+      "slam",
+      "zone"
+     ],
+     "banner": "Total Internal Reflection",
+     "enraged": true
+    }
+   ],
+   "moves": {
+    "sweep": {
+     "type": "melee",
+     "dmg": 1.45,
+     "windup": 0.85,
+     "dur": 0.6,
+     "range": 10,
+     "arc": 2.7,
+     "cd": 5,
+     "knock": 15,
+     "tele": "arc"
+    },
+    "slam": {
+     "type": "slam",
+     "dmg": 2.1,
+     "windup": 1.2,
+     "dur": 0.6,
+     "radius": 15,
+     "delay": 0.45,
+     "cd": 9,
+     "knock": 20,
+     "tele": "circle"
+    },
+    "volley": {
+     "type": "volley",
+     "dmg": 1.1,
+     "windup": 0.75,
+     "dur": 0.5,
+     "count": 12,
+     "speed": 36,
+     "radius": 1.8,
+     "cd": 6.5,
+     "tele": "markers"
+    },
+    "zone": {
+     "type": "zone",
+     "dmg": 1.15,
+     "tick": 0.5,
+     "windup": 1,
+     "dur": 6,
+     "radius": 10,
+     "cd": 12,
+     "tele": "circle"
+    },
+    "charge": {
+     "type": "charge",
+     "dmg": 2.4,
+     "windup": 1.3,
+     "dur": 1.1,
+     "distance": 32,
+     "width": 7,
+     "cd": 12,
+     "knock": 24,
+     "tele": "line"
+    },
+    "laser": {
+     "type": "laser",
+     "dmg": 1.5,
+     "tick": 0.3,
+     "windup": 1.1,
+     "dur": 4.2,
+     "range": 50,
+     "radius": 3.4,
+     "rotate": 1,
+     "cd": 14,
+     "tele": "line"
+    },
+    "meteor": {
+     "type": "meteor",
+     "dmg": 2,
+     "windup": 1.1,
+     "dur": 2.6,
+     "count": 10,
+     "radius": 4.5,
+     "delay": 0.5,
+     "cd": 13,
+     "tele": "markers"
+    }
+   }
+  },
+  "oceanLeviathan": {
+   "id": "oceanLeviathan",
+   "name": "Thalassor",
+   "title": "Ocean Leviathan",
+   "kingdom": "ocean",
+   "element": "water",
+   "weakness": "lightning",
+   "resist": "water",
+   "tier": "boss",
+   "stats": {
+    "hp": 3200,
+    "dmg": 29,
+    "speed": 5.8,
+    "attackRange": 7,
+    "aggroRange": 65,
+    "xp": 2000,
+    "gold": 1000
+   },
+   "model": {
+    "scale": 6,
+    "body": "serpent",
+    "color1": "#0f7fa8",
+    "color2": "#062f42",
+    "glow": "#39c9ff",
+    "horns": true,
+    "wings": false,
+    "tail": true,
+    "weapon": "none"
+   },
+   "vfx": {
+    "tint": "#39c9ff",
+    "projectile": "water"
+   },
+   "loot": {
+    "materials": {
+     "abyssPearl": 3,
+     "stormCore": 1
+    },
+    "chance": 1
+   },
+   "intro": {
+    "title": "THALASSOR",
+    "sub": "Ocean Leviathan · The Drowned Cathedral's Heart",
+    "duration": 3.6,
+    "camera": "rise"
+   },
+   "desc": "The leviathan did not sink the Ocean Kingdom — it swallowed it, cathedral and all, and has been digesting a civilisation for three thousand years.",
+   "phases": [
+    {
+     "name": "Phase I",
+     "hpFrom": 1,
+     "hpTo": 0.62,
+     "atkMul": 1,
+     "speedMul": 1,
+     "moves": [
+      "sweep",
+      "volley",
+      "wave"
+     ]
+    },
+    {
+     "name": "Phase II",
+     "hpFrom": 0.62,
+     "hpTo": 0.3,
+     "atkMul": 1.26,
+     "speedMul": 1.2,
+     "moves": [
+      "wave",
+      "charge",
+      "zone",
+      "volley"
+     ],
+     "banner": "The Tide Turns"
+    },
+    {
+     "name": "Phase III",
+     "hpFrom": 0.3,
+     "hpTo": 0,
+     "atkMul": 1.55,
+     "speedMul": 1.4,
+     "moves": [
+      "wave",
+      "laser",
+      "meteor",
+      "charge",
+      "slam"
+     ],
+     "banner": "Abyssal Wrath",
+     "enraged": true
+    }
+   ],
+   "moves": {
+    "sweep": {
+     "type": "melee",
+     "dmg": 1.45,
+     "windup": 0.7,
+     "dur": 0.5,
+     "range": 9,
+     "arc": 2.6,
+     "cd": 4.2,
+     "knock": 14,
+     "tele": "arc"
+    },
+    "volley": {
+     "type": "volley",
+     "dmg": 1.05,
+     "windup": 0.6,
+     "dur": 0.4,
+     "count": 8,
+     "speed": 30,
+     "radius": 2.2,
+     "cd": 5.5,
+     "tele": "markers"
+    },
+    "wave": {
+     "type": "wave",
+     "dmg": 1.6,
+     "windup": 0.9,
+     "dur": 3.2,
+     "speed": 16,
+     "radius": 7,
+     "width": 26,
+     "cd": 8,
+     "knock": 16,
+     "tele": "line"
+    },
+    "charge": {
+     "type": "charge",
+     "dmg": 2.3,
+     "windup": 0.9,
+     "dur": 0.8,
+     "distance": 46,
+     "width": 6,
+     "cd": 9.5,
+     "knock": 20,
+     "tele": "line"
+    },
+    "zone": {
+     "type": "zone",
+     "dmg": 1.15,
+     "tick": 0.5,
+     "windup": 0.9,
+     "dur": 6,
+     "radius": 9,
+     "cd": 11,
+     "pull": 5,
+     "tele": "circle"
+    },
+    "slam": {
+     "type": "slam",
+     "dmg": 2,
+     "windup": 1,
+     "dur": 0.55,
+     "radius": 13,
+     "delay": 0.35,
+     "cd": 10,
+     "knock": 18,
+     "tele": "circle"
+    },
+    "laser": {
+     "type": "laser",
+     "dmg": 1.5,
+     "tick": 0.28,
+     "windup": 1,
+     "dur": 3.6,
+     "range": 56,
+     "radius": 3.2,
+     "rotate": 1.4,
+     "cd": 13,
+     "tele": "line"
+    },
+    "meteor": {
+     "type": "meteor",
+     "dmg": 1.85,
+     "windup": 1,
+     "dur": 2.4,
+     "count": 8,
+     "radius": 4.2,
+     "delay": 0.5,
+     "cd": 12,
+     "tele": "markers"
+    }
+   }
+  },
+  "natureBehemoth": {
+   "id": "natureBehemoth",
+   "name": "Ossuar",
+   "title": "Nature Behemoth",
+   "kingdom": "nature",
+   "element": "nature",
+   "weakness": "fire",
+   "resist": "nature",
+   "tier": "boss",
+   "stats": {
+    "hp": 3600,
+    "dmg": 31,
+    "speed": 4.2,
+    "attackRange": 7.5,
+    "aggroRange": 55,
+    "xp": 1900,
+    "gold": 950
+   },
+   "model": {
+    "scale": 6.6,
+    "body": "treant",
+    "color1": "#2f7a3f",
+    "color2": "#1b3320",
+    "glow": "#7dff9b",
+    "horns": false,
+    "wings": false,
+    "tail": false,
+    "weapon": "none"
+   },
+   "vfx": {
+    "tint": "#7dff9b",
+    "projectile": "nature"
+   },
+   "loot": {
+    "materials": {
+     "vineFiber": 3,
+     "elderHeartseed": 2
+    },
+    "chance": 1
+   },
+   "intro": {
+    "title": "OSSUAR",
+    "sub": "Nature Behemoth · The Grove That Walked",
+    "duration": 3.4,
+    "camera": "rise"
+   },
+   "desc": "A thousand years of forest compacted into one furious body. It is not defending the Kingdom of Nature; it is grieving it.",
+   "phases": [
+    {
+     "name": "Phase I",
+     "hpFrom": 1,
+     "hpTo": 0.63,
+     "atkMul": 1,
+     "speedMul": 1,
+     "moves": [
+      "sweep",
+      "slam",
+      "summon"
+     ]
+    },
+    {
+     "name": "Phase II",
+     "hpFrom": 0.63,
+     "hpTo": 0.3,
+     "atkMul": 1.24,
+     "speedMul": 1.18,
+     "moves": [
+      "sweep",
+      "zone",
+      "summon",
+      "volley"
+     ],
+     "banner": "The Roots Rise"
+    },
+    {
+     "name": "Phase III",
+     "hpFrom": 0.3,
+     "hpTo": 0,
+     "atkMul": 1.55,
+     "speedMul": 1.32,
+     "moves": [
+      "slam",
+      "meteor",
+      "zone",
+      "charge",
+      "summon"
+     ],
+     "banner": "Elder Wrath",
+     "enraged": true
+    }
+   ],
+   "moves": {
+    "sweep": {
+     "type": "melee",
+     "dmg": 1.5,
+     "windup": 0.9,
+     "dur": 0.6,
+     "range": 9.5,
+     "arc": 2.7,
+     "cd": 5,
+     "knock": 16,
+     "tele": "arc"
+    },
+    "slam": {
+     "type": "slam",
+     "dmg": 2.1,
+     "windup": 1.1,
+     "dur": 0.6,
+     "radius": 14,
+     "delay": 0.4,
+     "cd": 8.5,
+     "knock": 18,
+     "tele": "circle"
+    },
+    "summon": {
+     "type": "summon",
+     "dmg": 1,
+     "windup": 1.2,
+     "dur": 0.6,
+     "count": 3,
+     "kind": "brambleStalker",
+     "cd": 14,
+     "tele": "none"
+    },
+    "zone": {
+     "type": "zone",
+     "dmg": 1.2,
+     "tick": 0.5,
+     "windup": 0.9,
+     "dur": 7,
+     "radius": 10,
+     "cd": 12,
+     "root": 1,
+     "tele": "circle"
+    },
+    "volley": {
+     "type": "volley",
+     "dmg": 1.1,
+     "windup": 0.7,
+     "dur": 0.5,
+     "count": 9,
+     "speed": 28,
+     "radius": 2.4,
+     "cd": 6.5,
+     "tele": "markers"
+    },
+    "charge": {
+     "type": "charge",
+     "dmg": 2.3,
+     "windup": 1.1,
+     "dur": 0.9,
+     "distance": 34,
+     "width": 7,
+     "cd": 11,
+     "knock": 22,
+     "tele": "line"
+    },
+    "meteor": {
+     "type": "meteor",
+     "dmg": 1.9,
+     "windup": 1.1,
+     "dur": 2.6,
+     "count": 9,
+     "radius": 4.4,
+     "delay": 0.5,
+     "cd": 13,
+     "tele": "markers"
+    }
+   }
+  },
+  "celestialPhoenix": {
+   "id": "celestialPhoenix",
+   "name": "Solvane",
+   "title": "Celestial Phoenix",
+   "kingdom": "sky",
+   "element": "light",
+   "weakness": "shadow",
+   "resist": "light",
+   "tier": "boss",
+   "stats": {
+    "hp": 2700,
+    "dmg": 27,
+    "speed": 8,
+    "attackRange": 6,
+    "aggroRange": 80,
+    "xp": 2200,
+    "gold": 1100
+   },
+   "model": {
+    "scale": 4.8,
+    "body": "bird",
+    "color1": "#fff2c4",
+    "color2": "#c98a2a",
+    "glow": "#ffd76a",
+    "horns": false,
+    "wings": true,
+    "tail": true,
+    "weapon": "none"
+   },
+   "vfx": {
+    "tint": "#ffd76a",
+    "projectile": "light"
+   },
+   "loot": {
+    "materials": {
+     "featherStrand": 3,
+     "starFragment": 2
+    },
+    "chance": 1
+   },
+   "intro": {
+    "title": "SOLVANE",
+    "sub": "Celestial Phoenix · She Who Burns And Returns",
+    "duration": 3.2,
+    "camera": "fastOrbit"
+   },
+   "desc": "Solvane has died forty-one times above the Celestial Sky Kingdom. Each death she remembers, and each return she is angrier about it.",
+   "phases": [
+    {
+     "name": "Phase I",
+     "hpFrom": 1,
+     "hpTo": 0.65,
+     "atkMul": 1,
+     "speedMul": 1,
+     "moves": [
+      "sweep",
+      "volley",
+      "charge"
+     ]
+    },
+    {
+     "name": "Phase II",
+     "hpFrom": 0.65,
+     "hpTo": 0.34,
+     "atkMul": 1.3,
+     "speedMul": 1.25,
+     "moves": [
+      "charge",
+      "laser",
+      "meteor",
+      "volley"
+     ],
+     "banner": "Rebirth"
+    },
+    {
+     "name": "Phase III",
+     "hpFrom": 0.34,
+     "hpTo": 0,
+     "atkMul": 1.65,
+     "speedMul": 1.5,
+     "moves": [
+      "laser",
+      "meteor",
+      "clone",
+      "sweep",
+      "charge"
+     ],
+     "banner": "Forty-Second Death",
+     "enraged": true
+    }
+   ],
+   "moves": {
+    "sweep": {
+     "type": "melee",
+     "dmg": 1.4,
+     "windup": 0.5,
+     "dur": 0.42,
+     "range": 7.5,
+     "arc": 2.4,
+     "cd": 3.6,
+     "knock": 12,
+     "tele": "arc"
+    },
+    "volley": {
+     "type": "volley",
+     "dmg": 1.05,
+     "windup": 0.55,
+     "dur": 0.4,
+     "count": 8,
+     "speed": 40,
+     "radius": 1.8,
+     "cd": 5,
+     "tele": "markers"
+    },
+    "charge": {
+     "type": "charge",
+     "dmg": 2.3,
+     "windup": 0.75,
+     "dur": 0.7,
+     "distance": 55,
+     "width": 4.5,
+     "cd": 8,
+     "knock": 17,
+     "tele": "line"
+    },
+    "laser": {
+     "type": "laser",
+     "dmg": 1.5,
+     "tick": 0.24,
+     "windup": 0.85,
+     "dur": 3.4,
+     "range": 70,
+     "radius": 2.6,
+     "rotate": 2.2,
+     "cd": 11,
+     "tele": "line"
+    },
+    "meteor": {
+     "type": "meteor",
+     "dmg": 1.9,
+     "windup": 0.9,
+     "dur": 2.2,
+     "count": 9,
+     "radius": 3.8,
+     "delay": 0.4,
+     "cd": 11,
+     "tele": "markers"
+    },
+    "clone": {
+     "type": "clone",
+     "dmg": 1,
+     "windup": 0.8,
+     "dur": 0.5,
+     "count": 2,
+     "cd": 14,
+     "tele": "none"
+    }
+   }
+  },
+  "voidDestroyer": {
+   "id": "voidDestroyer",
+   "name": "Nihil",
+   "title": "Void Destroyer",
+   "kingdom": "shadow",
+   "element": "cosmic",
+   "weakness": "dragon",
+   "resist": "cosmic",
+   "tier": "boss",
+   "stats": {
+    "hp": 3800,
+    "dmg": 34,
+    "speed": 5.6,
+    "attackRange": 7.5,
+    "aggroRange": 70,
+    "xp": 2600,
+    "gold": 1300
+   },
+   "model": {
+    "scale": 6.2,
+    "body": "wraith",
+    "color1": "#160b2e",
+    "color2": "#05020d",
+    "glow": "#9d7bff",
+    "horns": true,
+    "wings": true,
+    "tail": false,
+    "weapon": "none"
+   },
+   "vfx": {
+    "tint": "#9d7bff",
+    "projectile": "cosmic"
+   },
+   "loot": {
+    "materials": {
+     "voidShard": 4,
+     "starFragment": 2
+    },
+    "chance": 1
+   },
+   "intro": {
+    "title": "NIHIL",
+    "sub": "Void Destroyer · The Hole Where A Kingdom Was",
+    "duration": 3.8,
+    "camera": "creep"
+   },
+   "desc": "Nihil is not a creature. It is the absence left behind when the Void Dimension was destroyed — and it has been growing ever since.",
+   "phases": [
+    {
+     "name": "Phase I",
+     "hpFrom": 1,
+     "hpTo": 0.6,
+     "atkMul": 1,
+     "speedMul": 1,
+     "moves": [
+      "sweep",
+      "zone",
+      "volley"
+     ]
+    },
+    {
+     "name": "Phase II",
+     "hpFrom": 0.6,
+     "hpTo": 0.3,
+     "atkMul": 1.3,
+     "speedMul": 1.2,
+     "moves": [
+      "zone",
+      "clone",
+      "laser",
+      "charge"
+     ],
+     "banner": "Event Horizon"
+    },
+    {
+     "name": "Phase III",
+     "hpFrom": 0.3,
+     "hpTo": 0,
+     "atkMul": 1.7,
+     "speedMul": 1.45,
+     "moves": [
+      "laser",
+      "meteor",
+      "clone",
+      "slam",
+      "zone"
+     ],
+     "banner": "Unmaking",
+     "enraged": true
+    }
+   ],
+   "moves": {
+    "sweep": {
+     "type": "melee",
+     "dmg": 1.6,
+     "windup": 0.6,
+     "dur": 0.48,
+     "range": 9,
+     "arc": 2.6,
+     "cd": 4,
+     "knock": 14,
+     "tele": "arc"
+    },
+    "zone": {
+     "type": "zone",
+     "dmg": 1.3,
+     "tick": 0.4,
+     "windup": 0.85,
+     "dur": 7,
+     "radius": 11,
+     "cd": 10,
+     "pull": 7,
+     "tele": "circle"
+    },
+    "volley": {
+     "type": "volley",
+     "dmg": 1.15,
+     "windup": 0.6,
+     "dur": 0.4,
+     "count": 10,
+     "speed": 34,
+     "radius": 2.4,
+     "cd": 5.5,
+     "homing": 1.5,
+     "tele": "markers"
+    },
+    "clone": {
+     "type": "clone",
+     "dmg": 1.15,
+     "windup": 1,
+     "dur": 0.5,
+     "count": 3,
+     "cd": 13,
+     "tele": "none"
+    },
+    "laser": {
+     "type": "laser",
+     "dmg": 1.7,
+     "tick": 0.25,
+     "windup": 0.9,
+     "dur": 4,
+     "range": 66,
+     "radius": 3,
+     "rotate": 2,
+     "cd": 12,
+     "tele": "line"
+    },
+    "charge": {
+     "type": "charge",
+     "dmg": 2.5,
+     "windup": 0.85,
+     "dur": 0.8,
+     "distance": 44,
+     "width": 6,
+     "cd": 9.5,
+     "knock": 20,
+     "tele": "line"
+    },
+    "slam": {
+     "type": "slam",
+     "dmg": 2.2,
+     "windup": 0.95,
+     "dur": 0.55,
+     "radius": 16,
+     "delay": 0.35,
+     "cd": 11,
+     "knock": 20,
+     "tele": "circle"
+    },
+    "meteor": {
+     "type": "meteor",
+     "dmg": 2,
+     "windup": 1,
+     "dur": 2.4,
+     "count": 10,
+     "radius": 4.6,
+     "delay": 0.45,
+     "cd": 12,
+     "tele": "markers"
+    }
+   }
+  },
+  "fallenElementalGod": {
+   "id": "fallenElementalGod",
+   "name": "Aetherion",
+   "title": "The Fallen Elemental God",
+   "kingdom": "dragon",
+   "element": "dragon",
+   "weakness": "physical",
+   "resist": "all",
+   "tier": "final",
+   "stats": {
+    "hp": 5200,
+    "dmg": 38,
+    "speed": 6,
+    "attackRange": 8,
+    "aggroRange": 90,
+    "xp": 4000,
+    "gold": 2500
+   },
+   "model": {
+    "scale": 7.2,
+    "body": "elemental",
+    "color1": "#8a2f6b",
+    "color2": "#1a0a20",
+    "glow": "#ff5cf0",
+    "horns": true,
+    "wings": true,
+    "tail": false,
+    "weapon": "none"
+   },
+   "vfx": {
+    "tint": "#ff5cf0",
+    "projectile": "cosmic"
+   },
+   "loot": {
+    "materials": {
+     "starFragment": 4,
+     "dragonScale": 3,
+     "voidShard": 2
+    },
+    "chance": 1
+   },
+   "intro": {
+    "title": "AETHERION",
+    "sub": "The Fallen Elemental God · He Who Wrote The Seals",
+    "duration": 4.2,
+    "camera": "epic"
+   },
+   "desc": "The god who divided the elements and sealed them across eight kingdoms — not to protect the world, but to keep it from ever being whole again. The final seal is his own heart.",
+   "phases": [
+    {
+     "name": "Phase I · The Seals",
+     "hpFrom": 1,
+     "hpTo": 0.7,
+     "atkMul": 1,
+     "speedMul": 1,
+     "moves": [
+      "sweep",
+      "volley",
+      "slam",
+      "summon"
+     ]
+    },
+    {
+     "name": "Phase II · The Fracture",
+     "hpFrom": 0.7,
+     "hpTo": 0.4,
+     "atkMul": 1.3,
+     "speedMul": 1.2,
+     "moves": [
+      "laser",
+      "zone",
+      "charge",
+      "meteor",
+      "clone"
+     ],
+     "banner": "EIGHT ELEMENTS, ONE GOD"
+    },
+    {
+     "name": "Phase III · The Fall",
+     "hpFrom": 0.4,
+     "hpTo": 0.18,
+     "atkMul": 1.6,
+     "speedMul": 1.4,
+     "moves": [
+      "laser",
+      "meteor",
+      "clone",
+      "slam",
+      "wave"
+     ],
+     "banner": "Aetherion Unmade"
+    },
+    {
+     "name": "Phase IV · Last Light",
+     "hpFrom": 0.18,
+     "hpTo": 0,
+     "atkMul": 2,
+     "speedMul": 1.6,
+     "moves": [
+      "meteor",
+      "laser",
+      "charge",
+      "volley",
+      "zone"
+     ],
+     "banner": "THE GOD FALLS",
+     "enraged": true,
+     "enrageVfx": true
+    }
+   ],
+   "moves": {
+    "sweep": {
+     "type": "melee",
+     "dmg": 1.55,
+     "windup": 0.55,
+     "dur": 0.45,
+     "range": 10,
+     "arc": 2.7,
+     "cd": 3.6,
+     "knock": 16,
+     "tele": "arc"
+    },
+    "volley": {
+     "type": "volley",
+     "dmg": 1.2,
+     "windup": 0.6,
+     "dur": 0.4,
+     "count": 12,
+     "speed": 38,
+     "radius": 2.4,
+     "cd": 5,
+     "tele": "markers"
+    },
+    "slam": {
+     "type": "slam",
+     "dmg": 2.2,
+     "windup": 0.9,
+     "dur": 0.55,
+     "radius": 17,
+     "delay": 0.35,
+     "cd": 9,
+     "knock": 22,
+     "tele": "circle"
+    },
+    "summon": {
+     "type": "summon",
+     "dmg": 1,
+     "windup": 1.1,
+     "dur": 0.6,
+     "count": 4,
+     "kind": "emberveilOracle",
+     "cd": 15,
+     "tele": "none"
+    },
+    "laser": {
+     "type": "laser",
+     "dmg": 1.75,
+     "tick": 0.24,
+     "windup": 0.85,
+     "dur": 4.2,
+     "range": 75,
+     "radius": 3.4,
+     "rotate": 2.4,
+     "cd": 11,
+     "tele": "line"
+    },
+    "zone": {
+     "type": "zone",
+     "dmg": 1.35,
+     "tick": 0.4,
+     "windup": 0.85,
+     "dur": 7,
+     "radius": 12,
+     "cd": 10,
+     "pull": 8,
+     "tele": "circle"
+    },
+    "charge": {
+     "type": "charge",
+     "dmg": 2.6,
+     "windup": 0.8,
+     "dur": 0.8,
+     "distance": 50,
+     "width": 7,
+     "cd": 9,
+     "knock": 24,
+     "tele": "line"
+    },
+    "meteor": {
+     "type": "meteor",
+     "dmg": 2.1,
+     "windup": 0.9,
+     "dur": 2.6,
+     "count": 12,
+     "radius": 4.8,
+     "delay": 0.4,
+     "cd": 11,
+     "tele": "markers"
+    },
+    "clone": {
+     "type": "clone",
+     "dmg": 1.2,
+     "windup": 0.9,
+     "dur": 0.5,
+     "count": 3,
+     "cd": 13,
+     "tele": "none"
+    },
+    "wave": {
+     "type": "wave",
+     "dmg": 1.8,
+     "windup": 0.85,
+     "dur": 3.4,
+     "speed": 18,
+     "radius": 8,
+     "width": 34,
+     "cd": 12,
+     "knock": 18,
+     "tele": "line"
+    }
+   }
+  }
+ },
+ "bossOrder": [
+  "ancientFireDragon",
+  "frozenTitan",
+  "thunderGod",
+  "natureBehemoth",
+  "oceanLeviathan",
+  "shadowDemonKing",
+  "celestialPhoenix",
+  "crystalColossus",
+  "voidDestroyer",
+  "fallenElementalGod"
+ ],
+ "kingdoms": {
+  "fire": {
+   "id": "fire",
+   "name": "Kingdom of Eternal Fire",
+   "tagline": "Where embers never die",
+   "unlockLevel": 1,
+   "biome": "volcanic",
+   "palette": {
+    "skyTop": "#1a0503",
+    "skyHorizon": "#ff6a1f",
+    "fog": "#3a120a",
+    "ground": "#2b1410",
+    "rock": "#4a2018",
+    "accent": "#ffb347",
+    "water": "#ff4d00"
+   },
+   "terrain": {
+    "amplitude": 30,
+    "roughness": 0.7,
+    "waterLevel": -4,
+    "plateaus": 0.35
+   },
+   "hasWater": true,
+   "weather": "ashfall",
+   "dayCycle": {
+    "sunColor": "#ff7a3c",
+    "sunIntensity": 1.4,
+    "ambient": "#3a1508",
+    "ambientIntensity": 0.4,
+    "starDensity": 0.05
+   },
+   "music": {
+    "scale": "phrygian",
+    "tempo": 104,
+    "mood": "ominous",
+    "root": 43
+   },
+   "props": [
+    "obsidianSpire",
+    "lavaFissure",
+    "emberVent",
+    "charredPillar",
+    "boneTotem"
+   ],
+   "enemies": [
+    "emberImp",
+    "ashenMauler",
+    "emberveilOracle",
+    "moltenWarden"
+   ],
+   "boss": "ancientFireDragon",
+   "structures": [
+    "ashenKeep",
+    "emberSanctum",
+    "pyreRuins",
+    "catacombOfCinders"
+   ],
+   "hazards": [
+    "lavaGeyser",
+    "flameJet",
+    "emberStormField"
+   ],
+   "desc": "The caldera at the heart of the kingdom never sleeps, and its rivers of fire are said to be the blood of the world-egg that first burned. Every tower here is raised from cooled lava, every blade quenched in ember pits, and the ash that falls like grey snow is believed to carry the names of the dead. To rule the Kingdom of Eternal Fire is to rule a people who do not fear ending, only stillness."
+  },
+  "ice": {
+   "id": "ice",
+   "name": "Kingdom of the Frozen Veil",
+   "tagline": "Silence rules the pale snow",
+   "unlockLevel": 3,
+   "biome": "glacial",
+   "palette": {
+    "skyTop": "#0b1c33",
+    "skyHorizon": "#cfe9ff",
+    "fog": "#b9d4e8",
+    "ground": "#dfeaf5",
+    "rock": "#8fa8bf",
+    "accent": "#7fd4ff",
+    "water": "#2e6f9e"
+   },
+   "terrain": {
+    "amplitude": 34,
+    "roughness": 0.5,
+    "waterLevel": -8,
+    "plateaus": 0.6
+   },
+   "hasWater": true,
+   "weather": "blizzard",
+   "dayCycle": {
+    "sunColor": "#dff2ff",
+    "sunIntensity": 0.9,
+    "ambient": "#4a6b8a",
+    "ambientIntensity": 0.6,
+    "starDensity": 0.2
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 76,
+    "mood": "serene",
+    "root": 50
+   },
+   "props": [
+    "iceSpike",
+    "frozenFalls",
+    "glacierShard",
+    "rimeArch",
+    "frostObelisk"
+   ],
+   "enemies": [
+    "frostbiteWraith",
+    "glacierspineYeti",
+    "rimeglassSentinel",
+    "paleAuroraSorceress"
+   ],
+   "boss": "frozenTitan",
+   "structures": [
+    "frozenCitadel",
+    "rimeShrine",
+    "collapsedIceTemple",
+    "polarWatchtower"
+   ],
+   "hazards": [
+    "iceCrevasse",
+    "avalanche",
+    "frozenGeyser"
+   ],
+   "desc": "A thousand years ago a sorcerer-king froze his own capital mid-feast to preserve it, and the cold spread from that single act until it swallowed the whole land. The people who remain live in glacier-carved halls where sound travels strangely and every footstep is judged. Beneath the Veil the preserved city still stands, its lanterns lit, waiting for a thaw that has never come."
+  },
+  "thunder": {
+   "id": "thunder",
+   "name": "Kingdom of Iron Thunder",
+   "tagline": "Where the storm never rests",
+   "unlockLevel": 5,
+   "biome": "stormpeaks",
+   "palette": {
+    "skyTop": "#1b1a2e",
+    "skyHorizon": "#a89be8",
+    "fog": "#4b4670",
+    "ground": "#3a3748",
+    "rock": "#5a566e",
+    "accent": "#c4f04a",
+    "water": "#5d59a8"
+   },
+   "terrain": {
+    "amplitude": 48,
+    "roughness": 0.8,
+    "waterLevel": -14,
+    "plateaus": 0.5
+   },
+   "hasWater": false,
+   "weather": "storm",
+   "dayCycle": {
+    "sunColor": "#cfd6ff",
+    "sunIntensity": 1,
+    "ambient": "#3d3a63",
+    "ambientIntensity": 0.45,
+    "starDensity": 0.15
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 138,
+    "mood": "wild",
+    "root": 46
+   },
+   "props": [
+    "stormPylon",
+    "chargedMonolith",
+    "ironBell",
+    "arcTotem",
+    "thunderStone"
+   ],
+   "enemies": [
+    "stormcrownHarrier",
+    "stormmaneWolf",
+    "arcwispSkimmer",
+    "skyforgedJusticar"
+   ],
+   "boss": "thunderGod",
+   "structures": [
+    "stormSpire",
+    "thunderForge",
+    "cloudBreakRuins",
+    "lightningObelisk"
+   ],
+   "hazards": [
+    "staticSurge",
+    "arcFlash",
+    "galeLance"
+   ],
+   "desc": "The peaks of Iron Thunder are pierced by metal spires that were built, so the ballad says, to pin the sky to the earth. Lightning strikes them without pause, and the forge-clans hammer that captured fury into weapons that hum for days after they leave the anvil. The kingdom has never known a quiet night; its people simply learned to sleep through the thunder, or be broken by it."
+  },
+  "nature": {
+   "id": "nature",
+   "name": "Kingdom of the Elder Grove",
+   "tagline": "Where every leaf remembers",
+   "unlockLevel": 7,
+   "biome": "primevalForest",
+   "palette": {
+    "skyTop": "#0f2f22",
+    "skyHorizon": "#c9e07a",
+    "fog": "#3f6b45",
+    "ground": "#1e3d24",
+    "rock": "#4a5f3a",
+    "accent": "#e8c14a",
+    "water": "#2f9e8f"
+   },
+   "terrain": {
+    "amplitude": 22,
+    "roughness": 0.45,
+    "waterLevel": -5,
+    "plateaus": 0.55
+   },
+   "hasWater": true,
+   "weather": "pollen",
+   "dayCycle": {
+    "sunColor": "#ffe9a8",
+    "sunIntensity": 1.2,
+    "ambient": "#2e5138",
+    "ambientIntensity": 0.55,
+    "starDensity": 0.08
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 84,
+    "mood": "mysterious",
+    "root": 47
+   },
+   "props": [
+    "worldTreeRoot",
+    "mossStone",
+    "goldenBloom",
+    "thornHedge",
+    "standingStone",
+    "mushroomGrove"
+   ],
+   "enemies": [
+    "brambleStalker",
+    "mossbackGrizzly",
+    "sporebellWitch",
+    "elderrootColossus"
+   ],
+   "boss": "natureBehemoth",
+   "structures": [
+    "druidicCircle",
+    "rootboundTemple",
+    "mossCoveredRuins",
+    "heartwoodSanctum"
+   ],
+   "hazards": [
+    "venomSpore",
+    "thornWhipVine",
+    "quagmire"
+   ],
+   "desc": "The Elder Grove grew from a single seed planted over the grave of the first druid, and it has not stopped growing since. Villages here are built on living wood that shifts each season, and the gold pollen that drifts through the canopy carries memories of every tree it has ever touched. The druids keep an old bargain with the forest: shelter for reverence, and silence for those who break it."
+  },
+  "ocean": {
+   "id": "ocean",
+   "name": "Kingdom of the Drowned Tide",
+   "tagline": "Beneath the waves, a crown",
+   "unlockLevel": 9,
+   "biome": "archipelago",
+   "palette": {
+    "skyTop": "#0a2b45",
+    "skyHorizon": "#7fd4e8",
+    "fog": "#2e6f86",
+    "ground": "#0e4a5e",
+    "rock": "#1d5f72",
+    "accent": "#4ff0d8",
+    "water": "#0f6fa8"
+   },
+   "terrain": {
+    "amplitude": 16,
+    "roughness": 0.3,
+    "waterLevel": -2,
+    "plateaus": 0.2
+   },
+   "hasWater": true,
+   "weather": "rain",
+   "dayCycle": {
+    "sunColor": "#cfeeff",
+    "sunIntensity": 1.05,
+    "ambient": "#1f5a72",
+    "ambientIntensity": 0.5,
+    "starDensity": 0.12
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 88,
+    "mood": "heroic",
+    "root": 41
+   },
+   "props": [
+    "coralTower",
+    "shipwreck",
+    "tidalRock",
+    "kelpForest",
+    "pearlShrine"
+   ],
+   "enemies": [
+    "abyssalLantern",
+    "tidecrushBrute",
+    "coralRipper",
+    "drownedCantor"
+   ],
+   "boss": "oceanLeviathan",
+   "structures": [
+    "sunkenCathedral",
+    "tideTemple",
+    "drownedPalace",
+    "coralBastion"
+   ],
+   "hazards": [
+    "ripCurrent",
+    "tidalSurge",
+    "pressureVent"
+   ],
+   "desc": "When the sea rose to swallow the old empire, its people did not drown; they learned to breathe the water and kept their coronations underwater. The archipelago above is only the rooftop of a city that stretches for leagues along the seabed, lit by lanternfish and guarded by siren choirs. Sailors trade with both courts of the kingdom and are warned never to answer a voice that calls them by name from below."
+  },
+  "shadow": {
+   "id": "shadow",
+   "name": "Kingdom of the Hollow Dusk",
+   "tagline": "Where light fears to tread",
+   "unlockLevel": 12,
+   "biome": "shadowlands",
+   "palette": {
+    "skyTop": "#07040f",
+    "skyHorizon": "#4a2b6e",
+    "fog": "#1b1030",
+    "ground": "#120b1f",
+    "rock": "#2a1c3f",
+    "accent": "#a45cff",
+    "water": "#2b1a4a"
+   },
+   "terrain": {
+    "amplitude": 38,
+    "roughness": 0.6,
+    "waterLevel": -18,
+    "plateaus": 0.45
+   },
+   "hasWater": false,
+   "weather": "mist",
+   "dayCycle": {
+    "sunColor": "#b9a8ff",
+    "sunIntensity": 0.7,
+    "ambient": "#241638",
+    "ambientIntensity": 0.35,
+    "starDensity": 0.5
+   },
+   "music": {
+    "scale": "locrian",
+    "tempo": 70,
+    "mood": "eerie",
+    "root": 38
+   },
+   "props": [
+    "voidObelisk",
+    "graveSpire",
+    "shadowWell",
+    "bonePillar",
+    "nightBloom",
+    "cursedStatue"
+   ],
+   "enemies": [
+    "umbralRavager",
+    "bloodmoonHuntress",
+    "gravemarrowGhoul",
+    "nocturneVeilweaver"
+   ],
+   "boss": "shadowDemonKing",
+   "structures": [
+    "cryptOfEchoes",
+    "blackenedTower",
+    "shadowAltar",
+    "mausoleumGate"
+   ],
+   "hazards": [
+    "voidRift",
+    "shadowSnare",
+    "lifeDrainPool"
+   ],
+   "desc": "No sunrise has reached the hollow lands in living memory, only a dusk that deepens by degrees as the centuries pass. Its nobility rule from tombs they built while still breathing, and the mist that pools in the streets remembers every foot that has ever passed through it. The people here do not speak of death as an ending; in the Hollow Dusk it is merely a change of address."
+  },
+  "sky": {
+   "id": "sky",
+   "name": "Kingdom Above the Clouds",
+   "tagline": "The horizon has no end",
+   "unlockLevel": 15,
+   "biome": "skyIslands",
+   "palette": {
+    "skyTop": "#3f8fe0",
+    "skyHorizon": "#ffe9b0",
+    "fog": "#dfeaff",
+    "ground": "#cfd8e6",
+    "rock": "#9fb0c6",
+    "accent": "#ffd166",
+    "water": "#63b8ef"
+   },
+   "terrain": {
+    "amplitude": 40,
+    "roughness": 0.35,
+    "waterLevel": -10,
+    "plateaus": 0.7
+   },
+   "hasWater": true,
+   "weather": "aurora",
+   "dayCycle": {
+    "sunColor": "#fff3c4",
+    "sunIntensity": 1.6,
+    "ambient": "#bcd4f0",
+    "ambientIntensity": 0.65,
+    "starDensity": 0.35
+   },
+   "music": {
+    "scale": "ionian",
+    "tempo": 96,
+    "mood": "regal",
+    "root": 52
+   },
+   "props": [
+    "sunObelisk",
+    "windmillTower",
+    "featherBanner",
+    "floatingBell",
+    "cloudSpire"
+   ],
+   "enemies": [
+    "nimbusSylph",
+    "aetherstormManta",
+    "sunpiercerSentinel",
+    "voidwingSeraph"
+   ],
+   "boss": "celestialPhoenix",
+   "structures": [
+    "sunspirePalace",
+    "cloudTemple",
+    "aerieRuins",
+    "celestialObservatory"
+   ],
+   "hazards": [
+    "gustShear",
+    "sunflare",
+    "thunderArc"
+   ],
+   "desc": "The isles of the upper air drift on currents no chart can pin, held aloft by bells whose ringing keeps the stone from falling. At their centre stands the Sunspire Palace, where the court holds session with the horizon on every side and no wall has ever needed a gate. Those born above the clouds look down on the lower kingdoms as a map looks down on the road it describes."
+  },
+  "dragon": {
+   "id": "dragon",
+   "name": "Kingdom of the First Wyrm",
+   "tagline": "Where dragons rule the ash",
+   "unlockLevel": 18,
+   "biome": "dragonRoost",
+   "palette": {
+    "skyTop": "#2a0810",
+    "skyHorizon": "#d94f36",
+    "fog": "#4a1620",
+    "ground": "#38121a",
+    "rock": "#6e3a2a",
+    "accent": "#e8a33c",
+    "water": "#8c1f2f"
+   },
+   "terrain": {
+    "amplitude": 44,
+    "roughness": 0.75,
+    "waterLevel": -8,
+    "plateaus": 0.6
+   },
+   "hasWater": true,
+   "weather": "emberGale",
+   "dayCycle": {
+    "sunColor": "#ffb066",
+    "sunIntensity": 1.3,
+    "ambient": "#4a1e26",
+    "ambientIntensity": 0.4,
+    "starDensity": 0.25
+   },
+   "music": {
+    "scale": "pentatonic",
+    "tempo": 118,
+    "mood": "triumphant",
+    "root": 45
+   },
+   "props": [
+    "dragonBoneArch",
+    "bronzeStatue",
+    "hoardMound",
+    "scalePillar",
+    "ashenNest"
+   ],
+   "enemies": [
+    "ridgeclawDrake",
+    "astralWyrmSovereign"
+   ],
+   "boss": "fallenElementalGod",
+   "structures": [
+    "wyrmThroneHall",
+    "dragonsRoost",
+    "hoardVault",
+    "ashenColiseum"
+   ],
+   "hazards": [
+    "dragonfireVent",
+    "moltenTide",
+    "wingGust"
+   ],
+   "desc": "Long before the other kingdoms drew their borders, the First Wyrm made a throne of the caldera and dared the world to object. Its descendants still hold the high roosts, trading counsel for tribute and burning, without ceremony, anything that refuses both. The bronze statues scattered across the ash plains were once kings who came to negotiate; the dragons remember every one of them."
+  }
+ },
+ "kingdomOrder": [
+  "fire",
+  "ice",
+  "thunder",
+  "nature",
+  "ocean",
+  "shadow",
+  "sky",
+  "dragon"
+ ],
+ "quests": {
+  "q_fire_main_1": {
+   "id": "q_fire_main_1",
+   "type": "main",
+   "kingdom": "fire",
+   "title": "Ashes of the First Flame",
+   "giver": "Emberkeeper Vash",
+   "recommendedLevel": 1,
+   "summary": "The caldera has begun to breathe again, and the ash-wind carries words in a tongue no living priest remembers. Emberkeeper Vash believes the First Flame is guttering toward death, and that only a soul tempered in its heat can rekindle it before every hearth in the kingdom goes dark.",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "emberImp",
+     "count": 6,
+     "text": "Slay 6 Ember Imps"
+    },
+    {
+     "type": "reach",
+     "target": "ashenKeep",
+     "count": 1,
+     "text": "Reach the Ashen Keep"
+    },
+    {
+     "type": "boss",
+     "target": "ancientFireDragon",
+     "count": 1,
+     "text": "Defeat the Ancient Fire Dragon"
+    }
+   ],
+   "rewards": {
+    "xp": 450,
+    "gold": 220,
+    "items": [
+     "emberBlade"
+    ],
+    "unlock": "Kingdom of the Frozen Veil"
+   },
+   "prerequisite": null
+  },
+  "q_ice_main_1": {
+   "id": "q_ice_main_1",
+   "type": "main",
+   "kingdom": "ice",
+   "title": "The Veil That Hungers",
+   "giver": "Warden Ysalde",
+   "recommendedLevel": 3,
+   "summary": "A pale hunger is moving beneath the glacier, drinking the warmth from the bones of the land. Warden Ysalde has watched whole caravans vanish between one snowfall and the next, leaving only rings of frost where their fires stood.",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "frostbiteWraith",
+     "count": 8,
+     "text": "Slay 8 Frost Wraiths"
+    },
+    {
+     "type": "collect",
+     "target": "rimeCrystal",
+     "count": 5,
+     "text": "Gather 5 Rime Crystals"
+    },
+    {
+     "type": "boss",
+     "target": "frozenTitan",
+     "count": 1,
+     "text": "Defeat the Blizzard Lich"
+    }
+   ],
+   "rewards": {
+    "xp": 520,
+    "gold": 260,
+    "items": [
+     "frostBrand"
+    ],
+    "unlock": "Kingdom of Iron Thunder"
+   },
+   "prerequisite": "q_fire_main_1"
+  },
+  "q_thunder_main_1": {
+   "id": "q_thunder_main_1",
+   "type": "main",
+   "kingdom": "thunder",
+   "title": "When the Sky Broke",
+   "giver": "Stormcaller Rhen",
+   "recommendedLevel": 5,
+   "summary": "The thunder-peaks have never fallen silent in living memory, yet three days ago the lightning turned inward and began striking the forges themselves. Stormcaller Rhen reads doom in every forked bolt, and warns that something beneath the peaks is waking and angry enough to unmake the clouds.",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "stormmaneWolf",
+     "count": 7,
+     "text": "Slay 7 Volt Hounds"
+    },
+    {
+     "type": "reach",
+     "target": "thunderForge",
+     "count": 1,
+     "text": "Reach the Thunder Forge"
+    },
+    {
+     "type": "boss",
+     "target": "thunderGod",
+     "count": 1,
+     "text": "Defeat the Storm Titan"
+    }
+   ],
+   "rewards": {
+    "xp": 640,
+    "gold": 310,
+    "items": [
+     "stormEdge"
+    ],
+    "unlock": "Kingdom of the Elder Grove"
+   },
+   "prerequisite": "q_ice_main_1"
+  },
+  "q_nature_main_1": {
+   "id": "q_nature_main_1",
+   "type": "main",
+   "kingdom": "nature",
+   "title": "The Heartwood Wakes",
+   "giver": "Druid Anwen",
+   "recommendedLevel": 7,
+   "summary": "For a thousand years the Elder Grove slept with its roots wrapped around the world, and the land slept with it. Now the sap runs gold and bitter, the trees have begun to move against the villages that shade themselves beneath them, and Druid Anwen fears the old bargain has been broken.",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "brambleStalker",
+     "count": 8,
+     "text": "Slay 8 Thorn Sprites"
+    },
+    {
+     "type": "collect",
+     "target": "elderHeartseed",
+     "count": 4,
+     "text": "Gather 4 Elder Heartseeds"
+    },
+    {
+     "type": "boss",
+     "target": "natureBehemoth",
+     "count": 1,
+     "text": "Defeat the Elder Treant"
+    }
+   ],
+   "rewards": {
+    "xp": 780,
+    "gold": 360,
+    "items": [
+     "heartwoodBow"
+    ],
+    "unlock": "Kingdom of the Drowned Tide"
+   },
+   "prerequisite": "q_thunder_main_1"
+  },
+  "q_ocean_main_1": {
+   "id": "q_ocean_main_1",
+   "type": "main",
+   "kingdom": "ocean",
+   "title": "What the Tide Concealed",
+   "giver": "Tidewalker Miri",
+   "recommendedLevel": 9,
+   "summary": "The tide has been going out for weeks, farther than any chart records, and it has left a drowned cathedral standing bare in the moonlight. Tidewalker Miri swears she heard bells ringing from beneath the wet sand, and that something deep below rang an answer.",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "drownedCantor",
+     "count": 6,
+     "text": "Slay 6 Drowned Sirens"
+    },
+    {
+     "type": "reach",
+     "target": "sunkenCathedral",
+     "count": 1,
+     "text": "Reach the Sunken Cathedral"
+    },
+    {
+     "type": "boss",
+     "target": "oceanLeviathan",
+     "count": 1,
+     "text": "Defeat the Tide Leviathan"
+    }
+   ],
+   "rewards": {
+    "xp": 950,
+    "gold": 440,
+    "items": [
+     "tideCaller"
+    ],
+    "unlock": "Kingdom of the Hollow Dusk"
+   },
+   "prerequisite": "q_nature_main_1"
+  },
+  "q_shadow_main_1": {
+   "id": "q_shadow_main_1",
+   "type": "main",
+   "kingdom": "shadow",
+   "title": "A Kingdom Without Dawn",
+   "giver": "Seer Nyx",
+   "recommendedLevel": 12,
+   "summary": "Dusk settled over the hollow lands three months ago and has not lifted since, and the mist now moves with purpose of its own. Seer Nyx reads the coming of permanent night in the shadows, which have grown teeth and begun to hunt anything that carries a lantern.",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "umbralRavager",
+     "count": 7,
+     "text": "Slay 7 Umbra Stalkers"
+    },
+    {
+     "type": "collect",
+     "target": "voidShard",
+     "count": 5,
+     "text": "Gather 5 Void Shards"
+    },
+    {
+     "type": "boss",
+     "target": "shadowDemonKing",
+     "count": 1,
+     "text": "Defeat the Umbra Sovereign"
+    }
+   ],
+   "rewards": {
+    "xp": 1200,
+    "gold": 560,
+    "items": [
+     "duskEdge"
+    ],
+    "unlock": "Kingdom Above the Clouds"
+   },
+   "prerequisite": "q_ocean_main_1"
+  },
+  "q_sky_main_1": {
+   "id": "q_sky_main_1",
+   "type": "main",
+   "kingdom": "sky",
+   "title": "The Crown Above the Clouds",
+   "giver": "Windkeeper Thal",
+   "recommendedLevel": 15,
+   "summary": "The floating isles drift a little farther from the sun each night, and the winds that hold them aloft are thinning to a whisper. Windkeeper Thal believes a great roc has nested on the highest spire and is stealing the breath from the sky itself.",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "sunpiercerSentinel",
+     "count": 6,
+     "text": "Slay 6 Zephyr Knights"
+    },
+    {
+     "type": "reach",
+     "target": "sunspirePalace",
+     "count": 1,
+     "text": "Reach the Sunspire Palace"
+    },
+    {
+     "type": "boss",
+     "target": "celestialPhoenix",
+     "count": 1,
+     "text": "Defeat the Tempest Roc"
+    }
+   ],
+   "rewards": {
+    "xp": 1550,
+    "gold": 720,
+    "items": [
+     "galeCrown"
+    ],
+    "unlock": "Kingdom of the First Wyrm"
+   },
+   "prerequisite": "q_shadow_main_1"
+  },
+  "q_dragon_main_1": {
+   "id": "q_dragon_main_1",
+   "type": "main",
+   "kingdom": "dragon",
+   "title": "The Last Wyrm Ascendant",
+   "giver": "Oldscale Khar",
+   "recommendedLevel": 18,
+   "summary": "Every dragon in the kingdom has turned toward the ashen colosseum, and the oldest prophecies speak of one wyrm rising there to wear the sky as a cloak. Oldscale Khar has waited his whole life for this hour, and finds now that he is not entirely glad it came.",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "ridgeclawDrake",
+     "count": 8,
+     "text": "Slay 8 Ash Wyverns"
+    },
+    {
+     "type": "collect",
+     "target": "wyrmSigil",
+     "count": 3,
+     "text": "Gather 3 Wyrm Sigils"
+    },
+    {
+     "type": "boss",
+     "target": "fallenElementalGod",
+     "count": 1,
+     "text": "Defeat the Elder Dragon Sovereign"
+    }
+   ],
+   "rewards": {
+    "xp": 2200,
+    "gold": 1100,
+    "items": [
+     "wyrmCrown"
+    ],
+    "unlock": "The Ashen Throne"
+   },
+   "prerequisite": "q_sky_main_1"
+  },
+  "q_fire_side_1": {
+   "id": "q_fire_side_1",
+   "type": "side",
+   "kingdom": "fire",
+   "title": "The Quarry Runs Cold",
+   "giver": "Foreman Dagh",
+   "recommendedLevel": 1,
+   "summary": "The obsidian quarry beneath the Ashen Keep has gone strangely quiet, and the crews refuse to descend past the third ledge. Foreman Dagh needs the seams broken open again before the forge-fires starve, and he is paying double for anyone foolhardy enough to go.",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "moltenWarden",
+     "count": 4,
+     "text": "Slay 4 Cinder Golems"
+    },
+    {
+     "type": "collect",
+     "target": "obsidianShard",
+     "count": 6,
+     "text": "Gather 6 Obsidian Shards"
+    }
+   ],
+   "rewards": {
+    "xp": 220,
+    "gold": 120,
+    "items": [],
+    "unlock": null
+   },
+   "prerequisite": null
+  },
+  "q_fire_side_2": {
+   "id": "q_fire_side_2",
+   "type": "side",
+   "kingdom": "fire",
+   "title": "Whispers Beneath the Ash",
+   "giver": "Sister Melith",
+   "recommendedLevel": 2,
+   "summary": "Sister Melith has heard voices in the falling ash, and they are reciting the names of the dead in perfect order. She means to learn who is speaking before the congregation does, because fear in this kingdom spreads faster than fire.",
+   "steps": [
+    {
+     "type": "talk",
+     "target": "ashWardenKorv",
+     "count": 1,
+     "text": "Speak with Ash-Warden Korv"
+    },
+    {
+     "type": "collect",
+     "target": "emberBloom",
+     "count": 5,
+     "text": "Gather 5 Ember Blooms"
+    }
+   ],
+   "rewards": {
+    "xp": 300,
+    "gold": 160,
+    "items": [
+     "ashenCharm"
+    ],
+    "unlock": null
+   },
+   "prerequisite": "q_fire_main_1"
+  },
+  "q_ice_side_1": {
+   "id": "q_ice_side_1",
+   "type": "side",
+   "kingdom": "ice",
+   "title": "Fangs in the Snowfield",
+   "giver": "Hunter Baalric",
+   "recommendedLevel": 3,
+   "summary": "The rime wolves have changed their hunting grounds and now circle the outer farms instead of the high passes. Hunter Baalric has tracked their pack for six nights and wants their lead animal stopped before the thaw-less winter takes another family.",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "rimeglassSentinel",
+     "count": 8,
+     "text": "Slay 8 Rime Wolves"
+    },
+    {
+     "type": "reach",
+     "target": "polarWatchtower",
+     "count": 1,
+     "text": "Reach the Polar Watchtower"
+    }
+   ],
+   "rewards": {
+    "xp": 320,
+    "gold": 170,
+    "items": [
+     "rimeFang"
+    ],
+    "unlock": null
+   },
+   "prerequisite": null
+  },
+  "q_ice_side_2": {
+   "id": "q_ice_side_2",
+   "type": "side",
+   "kingdom": "ice",
+   "title": "Ledger of the Frozen Dead",
+   "giver": "Archivist Fenwick",
+   "recommendedLevel": 4,
+   "summary": "Three burial ledgers have surfaced from the glacier, each naming people who are still walking the halls of the frozen citadel. Archivist Fenwick wants them recovered and read aloud in the shrine, because a name spoken twice in the Veil is said to set it free.",
+   "steps": [
+    {
+     "type": "collect",
+     "target": "frozenLedger",
+     "count": 3,
+     "text": "Recover 3 Frozen Ledgers"
+    },
+    {
+     "type": "talk",
+     "target": "cryptScribeEdrin",
+     "count": 1,
+     "text": "Speak with Crypt Scribe Edrin"
+    }
+   ],
+   "rewards": {
+    "xp": 380,
+    "gold": 210,
+    "items": [],
+    "unlock": null
+   },
+   "prerequisite": "q_ice_main_1"
+  },
+  "q_thunder_side_1": {
+   "id": "q_thunder_side_1",
+   "type": "side",
+   "kingdom": "thunder",
+   "title": "A Blade for the Storm",
+   "giver": "Smith Orla",
+   "recommendedLevel": 5,
+   "summary": "Smith Orla claims she can forge a blade that drinks lightning, but her ore ran out the day the spires began to ring wrong. Bring her storm iron from the high outcrops and she will make you something that hums when enemies draw near.",
+   "steps": [
+    {
+     "type": "collect",
+     "target": "stormIron",
+     "count": 5,
+     "text": "Gather 5 Storm Iron"
+    },
+    {
+     "type": "kill",
+     "target": "arcwispSkimmer",
+     "count": 6,
+     "text": "Slay 6 Arc Wisps"
+    }
+   ],
+   "rewards": {
+    "xp": 400,
+    "gold": 230,
+    "items": [
+     "stormEdge"
+    ],
+    "unlock": null
+   },
+   "prerequisite": null
+  },
+  "q_thunder_side_2": {
+   "id": "q_thunder_side_2",
+   "type": "side",
+   "kingdom": "thunder",
+   "title": "Thunder Above the Pass",
+   "giver": "Lookout Cassiel",
+   "recommendedLevel": 6,
+   "summary": "Every beacon on the northern pass has gone dark in a single night, and Lookout Cassiel will not climb those heights alone again. Relight the old obelisk and clear the hounds that now den where the sentries once stood watch.",
+   "steps": [
+    {
+     "type": "reach",
+     "target": "lightningObelisk",
+     "count": 1,
+     "text": "Reach the Lightning Obelisk"
+    },
+    {
+     "type": "kill",
+     "target": "stormmaneWolf",
+     "count": 7,
+     "text": "Slay 7 Volt Hounds"
+    }
+   ],
+   "rewards": {
+    "xp": 460,
+    "gold": 250,
+    "items": [
+     "beaconLens"
+    ],
+    "unlock": null
+   },
+   "prerequisite": "q_thunder_main_1"
+  },
+  "q_nature_side_1": {
+   "id": "q_nature_side_1",
+   "type": "side",
+   "kingdom": "nature",
+   "title": "Seeds for a Burned Grove",
+   "giver": "Sapkeeper Linne",
+   "recommendedLevel": 7,
+   "summary": "A fire that no rain will touch has eaten the western stand, and Sapkeeper Linne carries the last living seeds of it in a hollow gourd. She needs rich sap to wake them and a clear path through the mire that has grown up around the burn.",
+   "steps": [
+    {
+     "type": "collect",
+     "target": "elderSap",
+     "count": 4,
+     "text": "Gather 4 Measures of Elder Sap"
+    },
+    {
+     "type": "kill",
+     "target": "sporebellWitch",
+     "count": 5,
+     "text": "Slay 5 Mire Lurkers"
+    }
+   ],
+   "rewards": {
+    "xp": 500,
+    "gold": 270,
+    "items": [
+     "seedSatchel"
+    ],
+    "unlock": null
+   },
+   "prerequisite": null
+  },
+  "q_nature_side_2": {
+   "id": "q_nature_side_2",
+   "type": "side",
+   "kingdom": "nature",
+   "title": "The Sleeping Warden",
+   "giver": "Ranger Odalys",
+   "recommendedLevel": 8,
+   "summary": "One of the grove wardens has turned on the boundary stones and begun striking at the villages it was grown to protect. Ranger Odalys suspects the corruption runs deeper than one tree, and wants the heart of the sanctuary walked before the druids act on it.",
+   "steps": [
+    {
+     "type": "reach",
+     "target": "heartwoodSanctum",
+     "count": 1,
+     "text": "Reach the Heartwood Sanctum"
+    },
+    {
+     "type": "kill",
+     "target": "mossbackGrizzly",
+     "count": 3,
+     "text": "Slay 3 Rogue Wardens"
+    },
+    {
+     "type": "talk",
+     "target": "groveOracleSyla",
+     "count": 1,
+     "text": "Speak with Grove Oracle Syla"
+    }
+   ],
+   "rewards": {
+    "xp": 560,
+    "gold": 300,
+    "items": [],
+    "unlock": null
+   },
+   "prerequisite": "q_nature_main_1"
+  },
+  "q_ocean_side_1": {
+   "id": "q_ocean_side_1",
+   "type": "side",
+   "kingdom": "ocean",
+   "title": "The Diver and the Deep",
+   "giver": "Diver Hesh",
+   "recommendedLevel": 9,
+   "summary": "Diver Hesh has held his breath for the Abyssal Pearls since his brother vanished on the same reef, and the crabs have grown bold around the wreck. He will trade you the coordinates of a dry vault for a harvest no one else will risk.",
+   "steps": [
+    {
+     "type": "collect",
+     "target": "abyssPearl",
+     "count": 5,
+     "text": "Gather 5 Abyssal Pearls"
+    },
+    {
+     "type": "kill",
+     "target": "tidecrushBrute",
+     "count": 6,
+     "text": "Slay 6 Tide Crabs"
+    }
+   ],
+   "rewards": {
+    "xp": 620,
+    "gold": 330,
+    "items": [
+     "pearlDagger"
+    ],
+    "unlock": null
+   },
+   "prerequisite": null
+  },
+  "q_ocean_side_2": {
+   "id": "q_ocean_side_2",
+   "type": "side",
+   "kingdom": "ocean",
+   "title": "Songs of the Sirens",
+   "giver": "Balladeer Corvin",
+   "recommendedLevel": 10,
+   "summary": "Balladeer Corvin means to write a verse that no siren can improve upon, and he needs to hear the reef choir from closer than any sane singer would stand. Calm the waters, quiet the serpents, and bring back a chorus he can actually hear above the tide.",
+   "steps": [
+    {
+     "type": "talk",
+     "target": "reefHermit",
+     "count": 1,
+     "text": "Speak with the Reef Hermit"
+    },
+    {
+     "type": "kill",
+     "target": "coralRipper",
+     "count": 4,
+     "text": "Slay 4 Kelp Serpents"
+    },
+    {
+     "type": "collect",
+     "target": "coralShard",
+     "count": 4,
+     "text": "Gather 4 Coral Shards"
+    }
+   ],
+   "rewards": {
+    "xp": 700,
+    "gold": 370,
+    "items": [
+     "sirenCharm"
+    ],
+    "unlock": null
+   },
+   "prerequisite": "q_ocean_main_1"
+  },
+  "q_shadow_side_1": {
+   "id": "q_shadow_side_1",
+   "type": "side",
+   "kingdom": "shadow",
+   "title": "Lanterns for the Lightless",
+   "giver": "Lamplighter Sera",
+   "recommendedLevel": 12,
+   "summary": "Lamplighter Sera keeps the last lit streets of the hollow lands, and her oil is running thin as the mist closes in. She needs night oil rendered from the blooming dark, and the shades that gather where it grows driven off before they learn her route.",
+   "steps": [
+    {
+     "type": "collect",
+     "target": "nightOil",
+     "count": 4,
+     "text": "Gather 4 Vials of Night Oil"
+    },
+    {
+     "type": "kill",
+     "target": "nocturneVeilweaver",
+     "count": 6,
+     "text": "Slay 6 Nightmare Shades"
+    }
+   ],
+   "rewards": {
+    "xp": 820,
+    "gold": 420,
+    "items": [
+     "lanternWard"
+    ],
+    "unlock": null
+   },
+   "prerequisite": null
+  },
+  "q_shadow_side_2": {
+   "id": "q_shadow_side_2",
+   "type": "side",
+   "kingdom": "shadow",
+   "title": "Debts of the Bone Knight",
+   "giver": "Pale Confessor Mourn",
+   "recommendedLevel": 13,
+   "summary": "A bone knight still patrols the crypt on a contract written before the kingdom lost its dawn, and it has begun collecting on debts no living person owes. The Pale Confessor wants the ledger inside the crypt read, so the knight can finally be released from service.",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "gravemarrowGhoul",
+     "count": 5,
+     "text": "Slay 5 Bone Knights"
+    },
+    {
+     "type": "reach",
+     "target": "cryptOfEchoes",
+     "count": 1,
+     "text": "Reach the Crypt of Echoes"
+    },
+    {
+     "type": "talk",
+     "target": "paleConfessor",
+     "count": 1,
+     "text": "Speak with the Pale Confessor"
+    }
+   ],
+   "rewards": {
+    "xp": 900,
+    "gold": 470,
+    "items": [],
+    "unlock": null
+   },
+   "prerequisite": "q_shadow_main_1"
+  },
+  "q_sky_side_1": {
+   "id": "q_sky_side_1",
+   "type": "side",
+   "kingdom": "sky",
+   "title": "A Bell for the Wind",
+   "giver": "Bellringer Iyari",
+   "recommendedLevel": 15,
+   "summary": "The lowest of the great bells has cracked, and with it the current that keeps the western isle from sagging toward the cloud-sea. Bellringer Iyari needs feather strands from the high aeries to bind the crack, and a witness to climb the observatory and read the wind.",
+   "steps": [
+    {
+     "type": "reach",
+     "target": "celestialObservatory",
+     "count": 1,
+     "text": "Reach the Celestial Observatory"
+    },
+    {
+     "type": "collect",
+     "target": "featherStrand",
+     "count": 4,
+     "text": "Gather 4 Feather Strands"
+    }
+   ],
+   "rewards": {
+    "xp": 1050,
+    "gold": 540,
+    "items": [
+     "windChime"
+    ],
+    "unlock": null
+   },
+   "prerequisite": null
+  },
+  "q_sky_side_2": {
+   "id": "q_sky_side_2",
+   "type": "side",
+   "kingdom": "sky",
+   "title": "Raiders of the High Aerie",
+   "giver": "Aerie Marshal Dun",
+   "recommendedLevel": 16,
+   "summary": "Harpy raiders and wind raptors have formed an uneasy alliance and are stripping the upper nests of their young. Aerie Marshal Dun has grounded every rider he can spare and asks that the ruined aerie be cleared before the flock scatters for good.",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "nimbusSylph",
+     "count": 7,
+     "text": "Slay 7 Gust Harpies"
+    },
+    {
+     "type": "kill",
+     "target": "aetherstormManta",
+     "count": 5,
+     "text": "Slay 5 Wind Raptors"
+    },
+    {
+     "type": "reach",
+     "target": "aerieRuins",
+     "count": 1,
+     "text": "Reach the Aerie Ruins"
+    }
+   ],
+   "rewards": {
+    "xp": 1150,
+    "gold": 600,
+    "items": [
+     "riderGoggles"
+    ],
+    "unlock": null
+   },
+   "prerequisite": "q_sky_main_1"
+  },
+  "q_dragon_side_1": {
+   "id": "q_dragon_side_1",
+   "type": "side",
+   "kingdom": "dragon",
+   "title": "Scales for the Smith",
+   "giver": "Bronzesmith Kettil",
+   "recommendedLevel": 18,
+   "summary": "Bronzesmith Kettil can arm a dozen of the Ashen Coliseum guards, if only he had scales shed by a wyrm instead of hammered bronze. The hatchlings moult along the eastern ridge, and they do not surrender their skins politely.",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "ridgeclawDrake",
+     "count": 6,
+     "text": "Slay 6 Wyrm Hatchlings"
+    },
+    {
+     "type": "collect",
+     "target": "wyrmScale",
+     "count": 5,
+     "text": "Gather 5 Wyrm Scales"
+    }
+   ],
+   "rewards": {
+    "xp": 1400,
+    "gold": 700,
+    "items": [
+     "wyrmEdge"
+    ],
+    "unlock": null
+   },
+   "prerequisite": null
+  },
+  "q_dragon_side_2": {
+   "id": "q_dragon_side_2",
+   "type": "side",
+   "kingdom": "dragon",
+   "title": "The Hoard That Counted Itself",
+   "giver": "Tomb Robber Wilha",
+   "recommendedLevel": 19,
+   "summary": "Wilha swears the vault beneath the roost counts its own coins each night and finds one missing by morning, which makes her either a liar or the only thief in the kingdom outdone by a ghost. Either way, the golems have begun sealing the entrance, and the trail will be lost by dawn.",
+   "steps": [
+    {
+     "type": "reach",
+     "target": "hoardVault",
+     "count": 1,
+     "text": "Reach the Hoard Vault"
+    },
+    {
+     "type": "kill",
+     "target": "astralWyrmSovereign",
+     "count": 4,
+     "text": "Slay 4 Hoard Golems"
+    },
+    {
+     "type": "collect",
+     "target": "ancientCoin",
+     "count": 8,
+     "text": "Collect 8 Ancient Coins"
+    }
+   ],
+   "rewards": {
+    "xp": 1600,
+    "gold": 820,
+    "items": [],
+    "unlock": null
+   },
+   "prerequisite": "q_dragon_main_1"
+  }
+ },
+ "npcs": {
+  "ashWardenKorv": {
+   "id": "ashWardenKorv",
+   "name": "Ash-Warden Korv",
+   "title": "Watcher of the Caldera Rim",
+   "kingdom": "fire",
+   "quest": "q_fire_side_2",
+   "structure": 1,
+   "build": {
+    "height": 1.04,
+    "bulk": 1.12,
+    "headScale": 1,
+    "skin": "#c98a5f",
+    "hair": "hood",
+    "hairColor": "#2a1a12",
+    "primary": "#6d2b1c",
+    "secondary": "#2b130c",
+    "accent": "#ff8a3c",
+    "trim": "#d8b78a",
+    "armor": "plate",
+    "shoulders": "pauldrons",
+    "cape": true,
+    "capeColor": "#4a1d12",
+    "horns": false,
+    "glow": "#ff8a3c",
+    "wings": false
+   },
+   "weapon": "spear",
+   "dialogue": {
+    "idle": [
+     {
+      "who": "Korv",
+      "text": "The ash fell all night. It spells things, if you watch long enough."
+     },
+     {
+      "who": "Korv",
+      "text": "Sister Melith sent you, did she? The congregation is praying the wrong way again."
+     }
+    ],
+    "open": [
+     {
+      "who": "Korv",
+      "text": "Melith heard names in the falling ash. So did I — and I do not scare easy."
+     },
+     {
+      "who": "Korv",
+      "text": "They are not spirits. Something under the caldera is reading the dead aloud."
+     },
+     {
+      "who": "Korv",
+      "text": "Bring me five ember blooms from the scorched flats. They grow where the ash settles thickest — and where the reading is loudest."
+     }
+    ],
+    "ready": [
+     {
+      "who": "Korv",
+      "text": "You came back. Good. The blooms — do you have them?"
+     },
+     {
+      "who": "Korv",
+      "text": "Hold them to the light before you hand them over. If a petal whispers, we are further gone than I thought."
+     }
+    ],
+    "done": [
+     {
+      "who": "Korv",
+      "text": "Still warm. Still singing. I will take these to Melith myself."
+     },
+     {
+      "who": "Korv",
+      "text": "Whatever is reading our dead, it is reading forward now. Walk carefully, outlander."
+     }
+    ]
+   }
+  },
+  "cryptScribeEdrin": {
+   "id": "cryptScribeEdrin",
+   "name": "Crypt Scribe Edrin",
+   "title": "Keeper of Burial Records",
+   "kingdom": "ice",
+   "quest": "q_ice_side_2",
+   "structure": 2,
+   "build": {
+    "height": 0.96,
+    "bulk": 0.82,
+    "headScale": 1.04,
+    "skin": "#e9d6c6",
+    "hair": "bald",
+    "hairColor": "#cfd8e2",
+    "primary": "#3b5878",
+    "secondary": "#141d2c",
+    "accent": "#9fe0ff",
+    "trim": "#dfeaf5",
+    "armor": "robe",
+    "shoulders": "mantle",
+    "cape": true,
+    "capeColor": "#26374f",
+    "horns": false,
+    "glow": "#9fe0ff",
+    "wings": false
+   },
+   "weapon": "tome",
+   "dialogue": {
+    "idle": [
+     {
+      "who": "Edrin",
+      "text": "Three ledgers. Three glaciers. One very tired scribe."
+     },
+     {
+      "who": "Edrin",
+      "text": "Fenwick wants them read in the shrine. I want them found first."
+     }
+    ],
+    "open": [
+     {
+      "who": "Edrin",
+      "text": "The ledgers are out on the ice — the glacier spat them up with the bones."
+     },
+     {
+      "who": "Edrin",
+      "text": "Names that still walk the citadel halls, written by dead hands. Bring me all three and I will read them properly."
+     }
+    ],
+    "ready": [
+     {
+      "who": "Edrin",
+      "text": "All three ledgers? Here. Let me see the bindings… yes, this is the same hand."
+     },
+     {
+      "who": "Edrin",
+      "text": "A name spoken twice cannot stay buried. That is the old rule — and I intend to abuse it."
+     }
+    ],
+    "done": [
+     {
+      "who": "Edrin",
+      "text": "It is done. The shrine has heard its own names, and the ice has gone quiet."
+     },
+     {
+      "who": "Edrin",
+      "text": "You have my thanks, and Fenwick's too — though he will deny he was ever worried."
+     }
+    ]
+   }
+  },
+  "groveOracleSyla": {
+   "id": "groveOracleSyla",
+   "name": "Grove Oracle Syla",
+   "title": "Voice of the Heartwood",
+   "kingdom": "nature",
+   "quest": "q_nature_side_2",
+   "structure": 3,
+   "build": {
+    "height": 1,
+    "bulk": 0.9,
+    "headScale": 1,
+    "skin": "#d8b48c",
+    "hair": "braids",
+    "hairColor": "#cfe6a8",
+    "primary": "#3f6b3a",
+    "secondary": "#16261a",
+    "accent": "#a8ff8a",
+    "trim": "#e4f2c8",
+    "armor": "robe",
+    "shoulders": "mantle",
+    "cape": false,
+    "capeColor": "#2c4a2a",
+    "horns": false,
+    "glow": "#a8ff8a",
+    "wings": false
+   },
+   "weapon": "staff",
+   "dialogue": {
+    "idle": [
+     {
+      "who": "Syla",
+      "text": "The grove counts its own wounds. Three wardens have turned."
+     },
+     {
+      "who": "Syla",
+      "text": "Ranger Odalys speaks well of you. That is rare."
+     }
+    ],
+    "open": [
+     {
+      "who": "Syla",
+      "text": "The corruption does not start in the wardens. It starts in the roots beneath the sanctum."
+     },
+     {
+      "who": "Syla",
+      "text": "Reach the Heartwood Sanctum, break the rogue wardens, and I will tell you what the roots are dreaming."
+     }
+    ],
+    "ready": [
+     {
+      "who": "Syla",
+      "text": "You have walked the sanctum and the wardens are quieter. Now — listen."
+     },
+     {
+      "who": "Syla",
+      "text": "Something below is sleeping with our voices. When it wakes, it will wear them."
+     }
+    ],
+    "done": [
+     {
+      "who": "Syla",
+      "text": "The grove remembers your steps. So do I."
+     },
+     {
+      "who": "Syla",
+      "text": "Take the deep path west, outlander. The roots will hold it a while longer — but only a while."
+     }
+    ]
+   }
+  },
+  "reefHermit": {
+   "id": "reefHermit",
+   "name": "The Reef Hermit",
+   "title": "Singer Below the Tide",
+   "kingdom": "ocean",
+   "quest": "q_ocean_side_2",
+   "structure": 1,
+   "build": {
+    "height": 0.94,
+    "bulk": 0.95,
+    "headScale": 1.06,
+    "skin": "#b98f6e",
+    "hair": "wild",
+    "hairColor": "#7fd8d0",
+    "primary": "#1f5f6e",
+    "secondary": "#0c2530",
+    "accent": "#6ff0e6",
+    "trim": "#cfeff0",
+    "armor": "robe",
+    "shoulders": "mantle",
+    "cape": true,
+    "capeColor": "#13414c",
+    "horns": false,
+    "glow": "#6ff0e6",
+    "wings": false
+   },
+   "weapon": "staff",
+   "dialogue": {
+    "idle": [
+     {
+      "who": "Hermit",
+      "text": "Shh. The reef is rehearsing. It does not like an audience."
+     },
+     {
+      "who": "Hermit",
+      "text": "Corvin wants a verse no siren can improve. Ha. No such verse exists."
+     }
+    ],
+    "open": [
+     {
+      "who": "Hermit",
+      "text": "You want the choir? Then earn the quiet it sings in."
+     },
+     {
+      "who": "Hermit",
+      "text": "Four kelp serpents are fouling the reef mouth, and the sirens will not sing over them. Clear them and the water opens."
+     }
+    ],
+    "ready": [
+     {
+      "who": "Hermit",
+      "text": "The serpents are gone. Hear that? No — you would not yet. Silence has a sound here."
+     },
+     {
+      "who": "Hermit",
+      "text": "The choir will sing for you now. Stand still and let it finish one verse."
+     }
+    ],
+    "done": [
+     {
+      "who": "Hermit",
+      "text": "You heard it. Most surface-folk only hear water."
+     },
+     {
+      "who": "Hermit",
+      "text": "Take the coral shards — the siren who carved them will want them back, and that is her problem."
+     }
+    ]
+   }
+  },
+  "paleConfessor": {
+   "id": "paleConfessor",
+   "name": "Pale Confessor Mourn",
+   "title": "Absolver of Unpaid Debts",
+   "kingdom": "shadow",
+   "quest": "q_shadow_side_2",
+   "structure": 2,
+   "build": {
+    "height": 1.08,
+    "bulk": 0.86,
+    "headScale": 1,
+    "skin": "#cfc8d6",
+    "hair": "hood",
+    "hairColor": "#1a1622",
+    "primary": "#2c2438",
+    "secondary": "#100c18",
+    "accent": "#b48aff",
+    "trim": "#8f86ad",
+    "armor": "robe",
+    "shoulders": "mantle",
+    "cape": true,
+    "capeColor": "#1b1626",
+    "horns": false,
+    "glow": "#b48aff",
+    "wings": false
+   },
+   "weapon": "scythe",
+   "dialogue": {
+    "idle": [
+     {
+      "who": "Mourn",
+      "text": "A contract written before the kingdom lost its dawn. It is still being collected."
+     },
+     {
+      "who": "Mourn",
+      "text": "The bone knight walks the crypt. I confess the dead; it collects from them."
+     }
+    ],
+    "open": [
+     {
+      "who": "Mourn",
+      "text": "Five of the ghouls still carry their master's ledger. Put them down and the ink stops moving."
+     },
+     {
+      "who": "Mourn",
+      "text": "Then walk to the Crypt of Echoes and read the ledger aloud. Debts spoken aloud are debts forgiven."
+     }
+    ],
+    "ready": [
+     {
+      "who": "Mourn",
+      "text": "The ghouls are silent and you have stood in the crypt. Now the ledger — read it, and let the echoes finish it."
+     },
+     {
+      "who": "Mourn",
+      "text": "Whatever name you find at the bottom, do not whisper it. Say it like you mean to owe it."
+     }
+    ],
+    "done": [
+     {
+      "who": "Mourn",
+      "text": "The debt is settled. The knight will walk no more — tonight, at least."
+     },
+     {
+      "who": "Mourn",
+      "text": "You have a confessor's thanks, outlander. It is worth less than gold and lasts considerably longer."
+     }
+    ]
+   }
+  }
+ }
+}
