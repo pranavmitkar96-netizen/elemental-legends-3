@@ -188,8 +188,10 @@ ok('archetypes: ' + Object.entries(archCount).map(([k, v]) => `${k}(${v})`).join
 // -----------------------------------------------------------
 console.log('\n== import graph ==');
 const jsFiles = [];
+const SKIP_DIRS = new Set(['docs', '.git', 'node_modules', '.godot']);
 (function walk(dir) {
   for (const f of readdirSync(dir)) {
+    if (SKIP_DIRS.has(f)) continue; // the website is validated as its own page below
     const p = join(dir, f);
     if (statSync(p).isDirectory()) walk(p);
     else if (f.endsWith('.js') || f.endsWith('.mjs') || f.endsWith('.html')) jsFiles.push(p);
@@ -259,6 +261,66 @@ for (const m of uiSrc.matchAll(/el\('[a-z]+',\s*'([^']+)'/g)) {
 const missing = [...usedClasses].filter((c) => /^[a-zA-Z][\w-]*$/.test(c) && !cssClasses.has(c) && !JS_TOKENS.has(c));
 const junk = [...usedClasses].filter((c) => !/^[a-zA-Z][\w-]*$/.test(c));if (missing.length) warn('classes used in ui.js with no CSS rule: ' + missing.join(', '));
 else ok(`all ${usedClasses.size - junk.length} ui.js classes have CSS`);
+
+// -----------------------------------------------------------
+// 3b. website (docs/) — its own page: refs, ids, embedded game
+// -----------------------------------------------------------
+console.log('\n== website (docs/) ==');
+const docsIndex = join(ROOT, 'docs', 'index.html');
+if (!existsSync(docsIndex)) {
+  warn('docs/index.html not found — website checks skipped');
+} else {
+  const dhtml = readFileSync(docsIndex, 'utf8');
+  const docsRoot = join(ROOT, 'docs');
+  let docRefs = 0, docBroken = 0;
+  for (const m of dhtml.matchAll(/(?:src|href)="([^"]+)"/g)) {
+    const u = m[1];
+    if (u.startsWith('http') || u.startsWith('#') || u.startsWith('data:')) continue;
+    docRefs++;
+    if (!existsSync(resolve(docsRoot, u.split('?')[0]))) { docBroken++; err(`docs/index.html references missing file: ${u}`); }
+  }
+  if (!docBroken) ok(`${docRefs} docs/index.html references checked`);
+
+  const dIds = new Set([...dhtml.matchAll(/id="([^"]+)"/g)].map((m) => m[1]));
+  const siteJs = join(ROOT, 'docs', 'js', 'site.js');
+  const missingSite = [];
+  if (existsSync(siteJs)) {
+    const src = readFileSync(siteJs, 'utf8');
+    const refs = new Set();
+    for (const m of src.matchAll(/getElementById\(\s*'([^']+)'\s*\)/g)) refs.add(m[1]);
+    for (const m of src.matchAll(/\$\(\s*'#([A-Za-z0-9_-]+)'\s*\)/g)) refs.add(m[1]);
+    for (const id of refs) if (!dIds.has(id)) missingSite.push('#' + id);
+  }
+  if (missingSite.length) err('site.js references ids missing from docs/index.html: ' + missingSite.join(', '));
+  else ok(`site.js dom ids all present (${dIds.size} ids on the page)`);
+
+  const gameIndex = join(ROOT, 'docs', 'game', 'index.html');
+  if (!existsSync(gameIndex)) err('docs/game/index.html missing — the Play Online embed has no game');
+  else {
+    const ghtml = readFileSync(gameIndex, 'utf8');
+    let gBroken = 0;
+    for (const m of ghtml.matchAll(/(?:src|href)="([^"]+)"/g)) {
+      const u = m[1];
+      if (u.startsWith('http') || u.startsWith('#') || u.startsWith('data:')) continue;
+      if (!existsSync(resolve(join(ROOT, 'docs', 'game'), u.split('?')[0]))) { gBroken++; err(`docs/game/index.html references missing file: ${u}`); }
+    }
+    if (!gBroken) ok('embedded game references checked');
+    if (!existsSync(join(ROOT, 'index.html')) || readFileSync(join(ROOT, 'index.html'), 'utf8') !== ghtml)
+      err('docs/game/index.html is out of sync with the game at index.html — re-copy the game into docs/game/');
+    else ok('embedded game matches the tested source build');
+  }
+
+  const siteCss = join(ROOT, 'docs', 'css', 'site.css');
+  if (existsSync(siteCss)) {
+    const cssSrc = readFileSync(siteCss, 'utf8');
+    const cls = new Set([...cssSrc.matchAll(/\.([a-zA-Z][\w-]*)/g)].map((m) => m[1]));
+    const used = new Set();
+    for (const m of dhtml.matchAll(/class="([^"]+)"/g)) for (const c of m[1].split(/\s+/)) if (c && !c.includes('${')) used.add(c);
+    const missCls = [...used].filter((c) => /^[a-zA-Z][\w-]*$/.test(c) && !cls.has(c));
+    if (missCls.length) warn('classes used in docs/index.html with no site.css rule: ' + missCls.join(', '));
+    else ok(`all ${used.size} site classes have CSS`);
+  }
+}
 
 // -----------------------------------------------------------
 console.log(`\n${errors} errors, ${warnings} warnings\n`);

@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    name: Validate game + website APK integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Static validator (game + site references)
+        run: node tools/validate.mjs
+
+      - name: Website APK must match the published version, size and SHA-256
+        run: node tools/sync-apk.mjs --check
+
+      - name: Required deliverables present
+        run: |
+          test -f docs/index.html
+          test -f docs/game/index.html
+          test -f docs/ElementalLegends3.apk
+          test -f android-app/dist/ElementalLegends3.apk
+          echo "All deliverables present."
+
+  # The website itself deploys automatically: GitHub Pages is configured to
+  # serve /docs from the main branch, so every push to main republishes it.

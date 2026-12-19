@@ -66,3 +66,21 @@ apksigner verify --print-certs "$DIST/ElementalLegends.apk"
 aapt dump badging "$DIST/ElementalLegends.apk" | head -6
 ls -lh "$DIST/ElementalLegends.apk"
 echo "Built: $DIST/ElementalLegends.apk"
+
+echo "[7/7] Naming deliverables + syncing the website APK"
+cp "$DIST/ElementalLegends.apk" "$DIST/ElementalLegends3.apk"
+if [ ! -f "$ROOT/debug.keystore" ]; then
+  keytool -genkeypair -noprompt -keystore "$ROOT/debug.keystore" -alias androiddebugkey \
+    -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android \
+    -dname "CN=Android Debug, O=Android, C=US"
+fi
+apksigner sign --ks "$ROOT/debug.keystore" --ks-key-alias androiddebugkey \
+  --ks-pass pass:android --key-pass pass:android \
+  --out "$DIST/ElementalLegends3-Debug.apk" "$BUILD/aligned.apk"
+apksigner verify "$DIST/ElementalLegends3.apk" && apksigner verify "$DIST/ElementalLegends3-Debug.apk" \
+  && echo "release + debug signatures verified"
+if command -v node >/dev/null 2>&1; then
+  node "$GAME/tools/sync-apk.mjs"
+else
+  echo "node not found — run 'node tools/sync-apk.mjs' to refresh docs/ APK, version, size and SHA-256"
+fi

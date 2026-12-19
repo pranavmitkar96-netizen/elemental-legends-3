@@ -10,6 +10,25 @@ external asset files**, so the project is fully offline and self-contained.
 
 ---
 
+## 0. Live website & APK download
+
+| | |
+| --- | --- |
+| **Live website** | <https://pranavmitkar96-netizen.github.io/elemental-legends-3/> |
+| **Play Online** | <https://pranavmitkar96-netizen.github.io/elemental-legends-3/#play> |
+| **Direct APK download** | <https://pranavmitkar96-netizen.github.io/elemental-legends-3/ElementalLegends3.apk> |
+| **APK release mirror** | <https://github.com/pranavmitkar96-netizen/elemental-legends-3/releases/download/v1.0.0/ElementalLegends3.apk> |
+| **APK version / size** | `1.0.0` (versionCode 1) · 532,405 bytes (0.51 MB) · minSdk 23 (Android 6.0+) |
+| **APK SHA-256** | `52f817cdc6cc72a40cee52d47e89465579c7ab5e28f2f461c19bcedff99ef5f3` |
+| **Source** | <https://github.com/pranavmitkar96-netizen/elemental-legends-3> |
+
+The website lives in `docs/` and embeds a byte-identical copy of the game in
+`docs/game/`, so the **Play Now** button runs the real game (WebGL, touch +
+keyboard, fullscreen) inside the page. The download button streams the real
+APK from the same origin with a live progress bar and SHA-256 verification.
+
+---
+
 ## 1. Play / run (web build — no internet required)
 
 The game is plain ES modules + WebGL. Any static file server works:
@@ -151,3 +170,58 @@ template + SDK `platform-tools` (downloads this sandbox does not perform).
 * **Runtime (Godot):** `godot --headless --path godot res://tools/smoke.tscn`
   → **53/53** checks (data, world, movement, abilities, AI, boss phases,
   hero switch, save/load, all 7 modes).
+* **Website:** `docs/` is validated by `tools/validate.mjs` (section
+  `== website (docs/) ==` — page references, `site.js` DOM ids, CSS class
+  coverage, embedded-game references and an embedded-game-vs-source
+  byte comparison) plus `node tools/sync-apk.mjs --check` (the APK served
+  by the site must match the published version, size and SHA-256). A live
+  browser suite drives the deployed page end to end: landing content,
+  Play Online booting the real game in the iframe, starting a gameplay
+  session, the streaming download progress UI, and a 390×844 mobile pass
+  (no overflow, hamburger nav, touch launch).
+
+---
+
+## 7. Website, deployment & APK sync
+
+### Layout
+
+```
+docs/                     ← GitHub Pages site root
+├── index.html            ← landing page (hero, world, features, heroes, play,
+│                           screenshots, updates, download, FAQ)
+├── css/site.css  js/site.js
+├── img/  screenshots/    ← app icon + SVG key art + real menu capture
+├── ElementalLegends3.apk ← the APK the Download button serves
+├── ElementalLegends3-Debug.apk
+└── game/                 ← byte-identical copy of the playable game
+```
+
+### Deploying
+
+GitHub Pages is configured to serve **`/docs` from `main`**, so deployment is:
+
+```sh
+git add docs && git commit -m "Update site" && git push origin main
+# GitHub Pages rebuilds automatically (~30–60 s)
+```
+
+CI (`.github/workflows/ci.yml`) runs on every push/PR: static validator,
+website-vs-APK integrity check, and deliverable presence checks.
+
+### Keeping the APK download link correct
+
+`tools/sync-apk.mjs` runs automatically at the end of
+`android-app/build-apk.sh`. On every successful APK build it:
+
+1. copies `android-app/dist/ElementalLegends3*.apk` into `docs/`,
+2. rewrites `docs/index.html` — version, file size, SHA-256, and the
+   release-tag download URL (so the button never points at a stale file),
+3. refreshes the GitHub release asset (`gh release upload … --clobber`)
+   so the mirror link matches too,
+4. verifies every copy byte-for-byte.
+
+```sh
+node tools/sync-apk.mjs           # sync + rewrite + refresh release
+node tools/sync-apk.mjs --check   # CI guard: site must match the build
+```
