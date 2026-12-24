@@ -277,7 +277,7 @@ h2.section-title {
 .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
 .hero-meta .i { color: var(--gold-2); width: 1.05em; height: 1.05em; }
 
-.hero-stage { position: relative; display: flex; justify-content: center; perspective: 1200px; }
+.hero-stage { position: relative; display: flex; justify-content: center; perspective: 1200px; overflow: hidden; }
 .hero-ring {
   position: absolute; left: 50%; top: 50%; width: 128%; aspect-ratio: 1; transform: translate(-50%, -50%);
   border-radius: 50%; pointer-events: none; opacity: .85;
@@ -781,6 +781,7 @@ kbd {
   .updates-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
+  .hero-ring { width: 100%; }
   .heroes-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .hero-card { padding: 18px 8px 14px; }
   .hero-orb { width: 48px; height: 48px; margin-bottom: 11px; }
