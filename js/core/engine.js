@@ -144,8 +144,15 @@ export class Engine {
   }
 
   resize() {
-    const w = window.innerWidth || this.canvas.clientWidth || 1;
-    const h = window.innerHeight || this.canvas.clientHeight || 1;
+    // The canvas is constrained to a horizontal 16:9 area (see css),
+    // so size the renderer to the canvas element box. Fall back to the
+    // largest 16:9 rect that fits the window.
+    let w = this.canvas.clientWidth || 0;
+    let h = this.canvas.clientHeight || 0;
+    if (!w || !h) {
+      w = Math.min(window.innerWidth || 1, (window.innerHeight || 1) * (16 / 9));
+      h = Math.min(window.innerHeight || 1, (window.innerWidth || 1) * (9 / 16));
+    }
     const dpr = Math.min(window.devicePixelRatio || 1, this.preset.id === 'ultra' ? 2.5 : 1.75);
     const pr = dpr * this.renderScale;
     this.renderer.setPixelRatio(pr);

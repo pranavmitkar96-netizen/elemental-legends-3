@@ -111,6 +111,10 @@ Settings → Graphics: **Low / Medium / High / Ultra** (shadows, bloom, draw
 distance, resolution scale, particle density, post-processing), plus an
 adaptive resolution scaler that holds the frame budget on weaker devices.
 
+The WebGL canvas is constrained to a horizontal 16:9 area (letterboxed on
+tall screens), and the High/Ultra presets raise the resolution scale,
+particle multiplier, vegetation density and view distance.
+
 ---
 
 ## 5. Android APK (ready to install)
