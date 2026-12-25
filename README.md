@@ -23,8 +23,8 @@ external asset files**, so the project is fully offline and self-contained.
 | **Source** | <https://github.com/pranavmitkar96-netizen/elemental-legends-3> |
 
 The website lives in `docs/` and embeds a byte-identical copy of the game in
-`docs/game/`, so the **Play Now** button runs the real game (WebGL, touch +
-keyboard, fullscreen) inside the page. The download button streams the real
+`docs/game/`, so the **Play Now** buttons open the real game page (top-level,
+WebGL, touch + keyboard, fullscreen). The download button streams the real
 APK from the same origin with a live progress bar and SHA-256 verification.
 
 ---
@@ -176,9 +176,9 @@ template + SDK `platform-tools` (downloads this sandbox does not perform).
   byte comparison) plus `node tools/sync-apk.mjs --check` (the APK served
   by the site must match the published version, size and SHA-256). A live
   browser suite drives the deployed page end to end: landing content,
-  Play Online booting the real game in the iframe, starting a gameplay
-  session, the streaming download progress UI, and a 390×844 mobile pass
-  (no overflow, hamburger nav, touch launch).
+  Play Now / nav "Play free" linking to the game page, the streaming
+  download progress UI, and a 390×844 mobile pass (no overflow,
+  hamburger nav).
 
 ---
 
