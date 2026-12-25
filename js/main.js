@@ -979,7 +979,9 @@ class Game {
     if (act === 'back:menu') { ctx.ui.setScreen('menu'); ctx.ui.refreshMenu(ctx.save); return; }
     switch (act) {
       case 'continue':
-        if (!ctx.save.exists()) { ctx.ui.toast('No save found — start a new game', 'err'); return; }
+        // A hero may already be chosen via Character Selection; start the
+        // story game in that case even if no save has been flushed yet.
+        if (!ctx.save.exists() && !ctx.state.hero) { ctx.ui.toast('No save found — start a new game', 'err'); return; }
         this.startGame(ctx.state.lastKingdom || 'fire', 'story');
         break;
       case 'new':
